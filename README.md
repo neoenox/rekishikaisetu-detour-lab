@@ -40,6 +40,10 @@ The voice is plain and careful:
 - No made-up stories, no invented quotes, no invented dates.
 - "We checked" means a source was actually opened and read.
 
+## Before writing the next script
+
+Read `SPEC.md` §3–4 and `SHORTS_STRATEGY.md`, then copy `SCRIPT_TEMPLATE.md`. The strategy file records the decisions of the daily 23:30 competitor scan. The template turns them into a source check, a strategy check, and a place to record any decision that was not followed. `COMPETITOR_RESEARCH.md` holds the channel data behind those decisions.
+
 ## Files
 
 | File | What it is |
@@ -50,6 +54,9 @@ The voice is plain and careful:
 | `DESCRIPTION_TEMPLATE.md` | Template for the bottom of every video description |
 | `STYLE_GUIDE.md` | Plain-English writing rules and the Japanese-to-English term table |
 | `SAMPLE_SCRIPT.md` | One sample script, in English, with sources |
+| `SCRIPT_TEMPLATE.md` | Blank script template with the strategy check for each new episode |
+| `SHORTS_STRATEGY.md` | Decisions from the daily competitor scan and the reasons for them |
+| `COMPETITOR_RESEARCH.md` | Channel data collected by the daily 23:30 scan |
 | `VIDEO_OCEAN_BLUE.md` | Result and verification record for the first Short |
 | `VIDEO_SUNSET.md` | Result and verification record for the second Short |
 | `VIDEO_CLOUDS.md` | Result and verification record for the third Short |

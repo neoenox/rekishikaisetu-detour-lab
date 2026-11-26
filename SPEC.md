@@ -28,7 +28,7 @@ Status: design complete on 2026-11-24. Items marked OPEN need a decision before 
 
 ## 3. Episode structure
 
-1. First 0–3 seconds: state the common belief. Do not open with a question.
+1. First 0–3 seconds: state the common belief as a contradiction. Do not open with a question. If a source checked for this episode gives a number, put that number in the opening line. Do not add a number that the sources do not give. This rule was adopted on 2026-11-27 from the competitor scan (`SHORTS_STRATEGY.md`).
 2. Within 8 seconds: point to the answer's direction.
 3. Body: at most three claims. Each claim names its source.
 4. Last scene: separate "what we can say" from "what we cannot say yet".
@@ -149,6 +149,10 @@ Every reused source URL must be opened again and its wording confirmed before an
 - [ ] Fonts chosen, license URL recorded
 - [ ] Source URLs for the episode opened and confirmed
 - [ ] Script follows the episode structure in section 3
+- [ ] Opening line has a number only when a checked source gives one; no number was invented for the hook
+- [ ] Length is 30–45 seconds and the heading has no question mark
+- [ ] AI use is disclosed in the description and the synthetic-content answer matches what was used
+- [ ] Latest `SHORTS_STRATEGY.md` decision was read before writing the script; any decision not followed is noted in the script file
 - [ ] English subtitles made and checked against audio
 - [ ] "Altered or synthetic content" answered truthfully
 - [ ] Video watched end to end before upload

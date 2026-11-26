@@ -1,0 +1,46 @@
+# Shorts draft — "【working title】"
+
+Status: research draft only. No audio, captions, or video made. Sources opened and read on 【YYYY-MM-DD (JST)】.
+
+Read before writing: `SPEC.md` §3–4, `STYLE_GUIDE.md`, and the "今回採用する施策" section of `SHORTS_STRATEGY.md`. If a decision is not followed, record the reason in section 4.
+
+## 1. Source check
+
+| Organization | URL | Original wording (quoted) | Claim supported | Primary or secondary |
+| --- | --- | --- | --- | --- |
+| 【organization】 | 【URL】 | 【quoted wording】 | 【Scene n: claim】 | 【Secondary (explainer). Not the original paper.】 |
+
+URLs tried but not usable, so not used:
+
+- 【URL】 — 【reason】
+
+We did not check the original paper.
+
+## 2. Script (【n】 scenes, 【word count】 words)
+
+1. 【0–3 s: state the common belief as a contradiction. No question mark. If a checked source gives a number, put it here.】
+2. 【Within 8 s: point to the answer's direction.】
+3. 【Claim 1. Name the source.】
+4. 【Claim 2. Name the source.】
+5. 【Separate "what we can say" from "what we cannot say yet". Return to the opening idea.】
+
+## 3. On-screen keywords (two lines per scene, keywords only)
+
+1. "【keyword】" / "【keyword — source】"
+2. "【keyword】" / "【keyword — source】"
+3. "【keyword】" / "【keyword — source】"
+4. "【keyword】" / "【keyword — source】"
+5. "【keyword】" / "【keyword — source】"
+
+## 4. Strategy check (decisions of 2026-11-27)
+
+- [ ] The opening states a contradiction and has no question mark.
+- [ ] Any number in the opening appears in the quoted source wording above. If none does, no number was added.
+- [ ] Target length is 30–45 seconds and the heading has no question mark.
+- [ ] At most three claims, each with a named source.
+- [ ] AI use is disclosed in the description and matches the synthetic-content answer.
+- [ ] If a decision was not followed, the reason is recorded below.
+
+## 5. Remaining concerns
+
+- 【Unconfirmed points. Do not write guesses as facts.】
