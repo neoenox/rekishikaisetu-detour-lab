@@ -22,3 +22,4 @@ assets/branding/
 # Local environment
 .venv/
 .DS_Store
+secrets/

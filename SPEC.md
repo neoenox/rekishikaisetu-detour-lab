@@ -28,7 +28,7 @@ Status: design complete on 2026-11-24. Items marked OPEN need a decision before 
 
 ## 3. Episode structure
 
-1. First 0–3 seconds: state the common belief as a contradiction. Do not open with a question. If a source checked for this episode gives a number, put that number in the opening line. Do not add a number that the sources do not give. This rule was adopted on 2026-11-27 from the competitor scan (`SHORTS_STRATEGY.md`).
+1. First 0–3 seconds: state the common belief as a contradiction. Do not open with a question. If a source checked for this episode gives a number, put that number in the opening line. Do not add a number that the sources do not give. This rule was adopted on 2026-11-27 from the competitor scan (`SHORTS_STRATEGY.md`). From 2026-11-28, drop the "you may have heard" preamble: put the contradiction and the checked number in the same first sentence, and test a second hook at about 10 seconds, recording the 16–24 h result (`ASK_STUDIO_STRATEGY.md`). A 25–28 second episode is a test exception only; 30–45 seconds remains the rule.
 2. Within 8 seconds: point to the answer's direction.
 3. Body: at most three claims. Each claim names its source.
 4. Last scene: separate "what we can say" from "what we cannot say yet".
@@ -41,6 +41,7 @@ Status: design complete on 2026-11-24. Items marked OPEN need a decision before 
 - If the original paper was not checked, write "We did not check the original paper."
 - If a number is calculated by us, write "Our calculation".
 - If an image or video is AI-generated, say so. For a still image write "This is an illustration, not a real photo." For video write "This is AI-generated video, not real footage."
+- Background-media rule (adopted 2026-11-28): only AI-generated clips and AI-generated still images may be used as background media. Hand-drawn or Pillow diagrams, real footage, photos and stock images are not permitted as background. Heading cards and two-line keyword captions remain text overlays, not background media. This rule applies to new builds; the nine already scheduled private uploads are grandfathered because replacing their media would change video IDs and publication slots.
 - For news, write the full date and "Information as of YYYY-MM-DD".
 - Corrections go in the description and, if needed, a pinned comment.
 
@@ -150,9 +151,9 @@ Every reused source URL must be opened again and its wording confirmed before an
 - [ ] Source URLs for the episode opened and confirmed
 - [ ] Script follows the episode structure in section 3
 - [ ] Opening line has a number only when a checked source gives one; no number was invented for the hook
-- [ ] Length is 30–45 seconds and the heading has no question mark
+- [ ] Length is 30–45 seconds (25–28 only for the one recorded Ask Studio test) and the heading has no question mark
 - [ ] AI use is disclosed in the description and the synthetic-content answer matches what was used
-- [ ] Latest `SHORTS_STRATEGY.md` decision was read before writing the script; any decision not followed is noted in the script file
+- [ ] Latest `SHORTS_STRATEGY.md` and `ASK_STUDIO_STRATEGY.md` decisions were read before writing the script; any decision not followed is noted in the script file
 - [ ] English subtitles made and checked against audio
 - [ ] "Altered or synthetic content" answered truthfully
 - [ ] Video watched end to end before upload

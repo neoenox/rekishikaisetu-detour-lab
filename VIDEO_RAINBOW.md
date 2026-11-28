@@ -1,6 +1,6 @@
 # Produced Short — "Why rainbows appear after rain?"
 
-Status: built, machine-checked and uploaded to YouTube on 2026-11-26 as **private** (video ID `TtA1aMXxEIM`, URL https://youtube.com/shorts/TtA1aMXxEIM ). No publication date set yet. Fifth video for the channel.
+Status: built, machine-checked and uploaded to YouTube on 2026-11-26 as **private** (video ID `TtA1aMXxEIM`, URL https://youtube.com/shorts/TtA1aMXxEIM ). Scheduled with the YouTube Data API on 2026-11-27 for **2026-12-04 21:30 JST**. Fifth video for the channel.
 
 Files: `build_rainbow.py`, `out_en/rainbow_fv.mp4`, `out_en/rainbow_script.md`, `out_en/rainbow.srt`, `out_en/rainbow_scene_starts.json`, `out_en/rainbow_description.md`, `out_en/rainbow_disclosure.md`.
 
@@ -26,4 +26,4 @@ Verification: 31.458 s / 755 frames, 1080x1920 24 fps H.264 + AAC, full decode e
 
 ユーザーから「毎回、アップロード前に動画のレビューを Google AI モードに聞く」ルールを指示済み。`PUBLISHING_STRATEGY.md` に必須ルールとして記録。`VIDEO_RAINBOW.md` に指摘と判定を残したことで、QC 記録の1行は満たした。5本目はアップロード後に実施したが、公開前にもやり直した。
 
-Not performed: a human listen-through of the narration, a real-device check for this specific video, and a publication date.
+Not performed: a human listen-through of the narration and a real-device check for this specific video.

@@ -20,14 +20,46 @@ The markdown adapter turns each `##` heading into one scene and leaves the claim
 
 The sample script is a production note, not narration. Both reviewers flagged this; use a real narration script before acting on their comments.
 
-To review a finished video in Google AI:
+To review a finished video in Google AI, use the project-local prompt. It sends the English-channel rules in `AI_REVIEW_PROMPT.md` and, with `--script`, the source table and script text for claim-by-claim comparison. `script_review_video.py` sends the shared prompt meant for the Japanese channel and is not used for this gate.
 
 ```
-python script_review_video.py out_en/ocean_blue_fv.mp4 --slug ocean_blue
-python script_review_video.py out_en/ocean_blue_fv.mp4 --dry-run
+python review_video_local.py out_en/storm_cloud_fv.mp4 --slug storm_cloud --script out_en/storm_cloud_script.md
+python review_video_local.py out_en/storm_cloud_fv.mp4 --dry-run
 ```
 
-The reply is saved as `out_en/review_google_video_<slug>.md`. Uploading takes a few minutes.
+The reply is saved as `out_en/review_google_video_<slug>_local.md`. Uploading takes a few minutes. The final fact/source check stays manual: open the URLs listed in the script and compare them with the quoted wording.
+
+To ask YouTube Studio's Ask Studio about this channel, use the Chrome profile signed in to **The Detour Lab** and a dedicated bsk session. Confirm the Studio URL contains `UCVaaGEdA388lGHitFY9PNSw` before asking; another Chrome here is signed in to 寄り道ラボ.
+
+```
+bsk session start --scope detour-studio2 --browser <instance-id> --agent-name DetourLab --name "Ask Studio"
+bsk open "https://studio.youtube.com/" --scope detour-studio2
+```
+
+Click `Ask Studio`, type the question in the `質問する` box, click `送信`, wait for the answer, then save it with `bsk observe --json`. The 2026-11-28 run asked eight questions; raw replies are in `out_en/ask_studio_*_raw.txt` and the decisions are in `ASK_STUDIO_STRATEGY.md`.
+
+`ask_studio.py` does not work with the installed `ytkit.review` (no `studio` subcommand; argparse rejects it). Do not use it until that subcommand is implemented.
+
+## Video upload
+
+`upload_video.py` uploads with the YouTube Data API (`videos.insert`) instead of browser automation. It sets the title, description, tags, Education category, English language, `containsSyntheticMedia=true`, and not made for kids. The authenticated channel is checked against `channel.toml` before every upload.
+
+```
+python upload_video.py auth
+python upload_video.py whoami
+python upload_video.py upload moon --title "Why the Moon looks white #Shorts" --dry-run
+python upload_video.py upload moon --title "Why the Moon looks white #Shorts" --schedule "2026-11-30 21:30"
+```
+
+`auth` saves a local OAuth token. Set `YOUTUBE_CLIENT_SECRET` to the OAuth client JSON; the token path defaults to `secrets/youtube_token.json` and is gitignored. `upload` saves the video as private by default; `--schedule` (JST) keeps it private until the given time, and `--publish` publishes immediately. Successful uploads are recorded in `out_en/upload_ids.json`; `--replace` is required for a second upload with the same slug.
+
+The API cannot set comment moderation, and the SRT stays an accessibility document rather than a caption track (SPEC §2). A description containing `[VIDEO URL]` is rejected. A resumable upload costs about 1,600 API quota units.
+
+## Daily Google AI video review (23:55 JST)
+
+A scheduled task selects one unreviewed finished video made that day and asks Google AI Mode for a critical format review. `select_video_for_review.py` prints `SELECTED <path>` or `NONE`; it ignores scene clips, derived `*_reviewed.mp4` files, and videos already logged or reviewed that day. The browser work uses bsk only, as described in the personal skill `google-ai-video-review-bsk`. Each run writes a detailed record as `out_en/review_google_<name>.md` and appends one row to `out_en/video_review_log.md`.
+
+The first run reviewed an early build; its findings are in `out_en/review_google_moon.md` and produced the intermediate `out_en/moon_fv_reviewed.mp4`. The canonical upload source `out_en/moon_fv.mp4` was reviewed again on 2026-11-27 and recorded in `out_en/review_google_moon_fv.md`; its adjudication and scheduled upload are in `VIDEO_MOON.md`. Current schedule state is in `out_en/video_review_status.md`. Manual recovery steps are in `out_en/video_review_runbook.md`.
 
 ## What this project is
 
@@ -42,7 +74,7 @@ The voice is plain and careful:
 
 ## Before writing the next script
 
-Read `SPEC.md` §3–4 and `SHORTS_STRATEGY.md`, then copy `SCRIPT_TEMPLATE.md`. The strategy file records the decisions of the daily 23:30 competitor scan. The template turns them into a source check, a strategy check, and a place to record any decision that was not followed. `COMPETITOR_RESEARCH.md` holds the channel data behind those decisions.
+Read `SPEC.md` §3–4, `SHORTS_STRATEGY.md`, and `ASK_STUDIO_STRATEGY.md`, then copy `SCRIPT_TEMPLATE.md`. The strategy files record the daily competitor scan and the 2026-11-28 Ask Studio decisions. The template turns them into a source check, a strategy check, and a place to record any decision that was not followed. `COMPETITOR_RESEARCH.md` holds the channel data behind those decisions.
 
 ## Files
 
@@ -56,6 +88,9 @@ Read `SPEC.md` §3–4 and `SHORTS_STRATEGY.md`, then copy `SCRIPT_TEMPLATE.md`.
 | `SAMPLE_SCRIPT.md` | One sample script, in English, with sources |
 | `SCRIPT_TEMPLATE.md` | Blank script template with the strategy check for each new episode |
 | `SHORTS_STRATEGY.md` | Decisions from the daily competitor scan and the reasons for them |
+| `ASK_STUDIO_STRATEGY.md` | Decisions from the 2026-11-28 Ask Studio questions, with links to the raw replies |
+| `AI_REVIEW_PROMPT.md` | Scrutinised English-channel review prompt and the findings behind it |
+| `review_video_local.py` | Sends the project-local English review prompt (optionally with script/source quotes) to Google AI |
 | `COMPETITOR_RESEARCH.md` | Channel data collected by the daily 23:30 scan |
 | `VIDEO_OCEAN_BLUE.md` | Result and verification record for the first Short |
 | `VIDEO_SUNSET.md` | Result and verification record for the second Short |
@@ -64,6 +99,16 @@ Read `SPEC.md` §3–4 and `SHORTS_STRATEGY.md`, then copy `SCRIPT_TEMPLATE.md`.
 | `RETENTION_PLAN.md` | Viewer-retention plan and its current blockers |
 | `TRENDS.md` | Trend scan and how it maps to the channel |
 | `VIDEO_RAINBOW.md` | Result and verification record for the fifth Short |
+| `VIDEO_VIOLET.md` | Result and verification record for the sixth Short |
+| `VIDEO_MOON.md` | Result and verification record for the seventh Short |
+| `build_moon.py` | Build script for the seventh Short (moon) |
+| `build_storm_cloud.py` | Build script for the 25–28 s Ask Studio format test (storm cloud) |
+| `VIDEO_STORM_CLOUD.md` | Build and verification record for the storm-cloud Short; built, not uploaded |
+| `upload_video.py` | Upload entry point using the YouTube Data API |
+
+## Overnight build session (2026-11-26 18:00 → 2026-11-27 06:00 JST)
+
+Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sky background after a strict AI review flagged the ocean footage as a theme mismatch. Video 7 (moon) was researched, scripted, built with a new grey-cratered moon clip, and QC-checked (34.96 s, full decode exit 0, -15.6 LUFS / -1.4 dBTP). Video 8 (stars) reached the script stage (`out_en/stars_script.md`) but was not built before the window closed.
 | `build_rainbow.py` | Build script for the fifth Short (rainbow) |
 | `build_sunset.py` | Build script for the second Short (sunset red sky) |
 | `PREPUBLICATION_REVIEW.md` | Pre-publication review and response status |
@@ -98,8 +143,17 @@ Read `SPEC.md` §3–4 and `SHORTS_STRATEGY.md`, then copy `SCRIPT_TEMPLATE.md`.
 ## Publication status
 
 - Cadence is three Shorts per week (Mon/Wed/Fri) at 21:30 JST; see `PUBLISHING_STRATEGY.md`. Revise after two weeks of analytics.
-- Launch burst: four Shorts scheduled for 21:30 JST on consecutive days — 11/25 (ocean blue), 11/26 (sunset, `TIZC-zpz4Xc`), 11/27 (clouds, `pp5UjX3HSPQ`), 11/28 (deep sea, replacement upload). The cadence returns to three per week after the burst.
-- The deep-sea video was rebuilt with new dark-ocean clips after the user reported that the reused bright coral footage was unconvincing. The earlier upload (`wGuQ63JNCLk`) is no longer scheduled and remains private.
+- Launch burst (publish times verified with the Data API on 2026-11-28): ocean blue went public 2026-11-25 21:30 JST; clouds 2026-11-27 00:00 JST (`pp5UjX3HSPQ`); deep sea 2026-11-28 00:00 JST (`wGuQ63JNCLk`). The original 21:30 burst note did not match the API for clouds and deep sea.
+- The deep-sea video was rebuilt with new dark-ocean clips after the user reported that the reused bright coral footage was unconvincing. The API now reports `wGuQ63JNCLk` as public, so the older note that this ID "remains private" is stale. The rebuilt private copy's ID is not recorded in `out_en/upload_ids.json`.
+- Moon (#7) was uploaded with the YouTube Data API on 2026-11-27 and is private with a 2026-11-30 21:30 JST release: https://www.youtube.com/shorts/DaT8eXm58CM
+- Violet (#6) was uploaded with the YouTube Data API on 2026-11-27 and is private with a 2026-12-02 21:30 JST release: https://www.youtube.com/shorts/RradsxaW6fc
+- Rainbow (#5) was scheduled with the YouTube Data API on 2026-11-27 and is private with a 2026-12-04 21:30 JST release: https://www.youtube.com/shorts/TtA1aMXxEIM
+- Iceberg (#9) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-07 21:30 JST release: https://www.youtube.com/shorts/ciYJDDBXXGk
+- Blood moon (#10) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-09 21:30 JST release: https://www.youtube.com/shorts/Pliu8dKOB6I
+- Stars (#11) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-11 21:30 JST release: https://www.youtube.com/shorts/DhnegOx_XKM
+- Glass (#12) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-14 21:30 JST release: https://www.youtube.com/shorts/GKR0j0dyo18
+- Straw (#13) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-16 21:30 JST release: https://www.youtube.com/shorts/6sJnvYdmrBs
+- Storm cloud (#14) was rebuilt to a text-only layout over AI-generated imagery and uploaded with the YouTube Data API on 2026-11-28. It is private with a 2026-12-18 21:30 JST release: https://www.youtube.com/shorts/XrXRVg9euD0
 - The first Short is scheduled for 2026-11-25 21:30 JST: https://youtube.com/shorts/SEPK3A5vXOw?feature=share
 - Title: "Why Is the Ocean Blue? The Real Reason #Shorts"
 - Uploaded with bsk; AI use declared as yes (audio and visual), made-for-kids and paid promotion declared no.
@@ -107,11 +161,15 @@ Read `SPEC.md` §3–4 and `SHORTS_STRATEGY.md`, then copy `SCRIPT_TEMPLATE.md`.
 
 ## Not done yet
 
+Manual items for the nine scheduled Shorts (moon 11/30, violet 12/2, rainbow 12/4, iceberg 12/7, blood moon 12/9, stars 12/11, glass 12/14, straw 12/16, storm cloud 12/18; all private at 21:30 JST):
+
 - Full listen-through of the narration by a person
-- Google AI mode video review (done; see `GOOGLE_AI_REVIEW.md`)
-- Smartphone display check on a real device
-- SRT handling: the existing `.srt` still contains the full narration, not the two-line keywords
+- Smartphone safe-area check on a real device
 - Thumbnail design (auto-generated thumbnails are currently enabled)
+- Glass source pages were re-opened directly; original papers behind them were not checked.
+- One hand-drawn thumbnail prototype exists at `out_en/thumbnail_moon_proto.png`; it has not been applied to any video.
+- The neoenox Chrome profile was on The Detour Lab (`UCVaaGEdA388lGHitFY9PNSw`). Studio confirmed AI-use = yes and comments = Standard for the first eight Shorts and the earlier storm-cloud build; the final storm-cloud ID `XrXRVg9euD0` still needs that Studio check because the bsk CLI disappeared before the check.
+- Storm-cloud now uses only AI-generated FreeVideo / MiniMax H3 imagery plus text overlays; no vector graphics. Rejected IDs `Np8vrifnwVI`, `peP5Kj8Bik4` and `6xYkj1YvpDA` were deleted.
 
 ## Naming
 

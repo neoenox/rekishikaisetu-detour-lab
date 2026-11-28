@@ -32,11 +32,16 @@ We did not check the original paper.
 4. "【keyword】" / "【keyword — source】"
 5. "【keyword】" / "【keyword — source】"
 
-## 4. Strategy check (decisions of 2026-11-27)
+## 4. Strategy check (decisions of 2026-11-27 and 2026-11-28)
 
 - [ ] The opening states a contradiction and has no question mark.
 - [ ] Any number in the opening appears in the quoted source wording above. If none does, no number was added.
 - [ ] Target length is 30–45 seconds and the heading has no question mark.
+- [ ] The opening has no "you may have heard" preamble; the contradiction and checked number are in the first sentence.
+- [ ] A second hook at about 10 seconds is tested and its 16–24 h result recorded (hypothesis, not a proven drop-off point).
+- [ ] The title is a gap/unknown pattern, not a plain fact assertion.
+- [ ] If a checked source gives a number, the title carries it within the first 10 characters with the source's scope ("Up to", "as much as"); the title is 40–55 characters and has no question mark.
+- [ ] `ASK_STUDIO_STRATEGY.md` was read; a 25–28 second test, if used, is explained below.
 - [ ] At most three claims, each with a named source.
 - [ ] AI use is disclosed in the description and matches the synthetic-content answer.
 - [ ] If a decision was not followed, the reason is recorded below.
