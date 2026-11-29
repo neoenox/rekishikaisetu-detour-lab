@@ -85,16 +85,81 @@ def ai_background(idx):
     shade = Image.new("RGBA", (W, H), (3, 18, 44, 60))
     return Image.alpha_composite(img, shade)
 
+def arrow(d, p1, p2, color, width=12, head=26):
+    d.line([p1, p2], fill=color, width=width)
+    dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+    length = max(1.0, (dx * dx + dy * dy) ** 0.5)
+    ux, uy = dx / length, dy / length
+    px, py = -uy, ux
+    for s in (-1, 1):
+        q = (p2[0] - ux * head + s * px * head * 0.55,
+             p2[1] - uy * head + s * py * head * 0.55)
+        d.line([p2, q], fill=color, width=width)
+
+
+def draw_calm(d):
+    arrow(d, (540, 1180), (540, 760), (120, 220, 255, 235))
+    arrow(d, (330, 1150), (360, 850), (110, 200, 245, 200), 8, 18)
+    arrow(d, (750, 1150), (720, 850), (110, 200, 245, 200), 8, 18)
+    d.rounded_rectangle([380, 620, 700, 760], radius=20, fill=(2, 18, 45, 225))
+    fit_text(d, "280 km/h", 400, 660, 52, "Bold", (255, 240, 180, 255), 280)
+
+
+def draw_cell(d):
+    arrow(d, (390, 1230), (390, 620), (120, 220, 255, 235))
+    arrow(d, (700, 620), (700, 1230), (255, 180, 150, 210))
+    for x, y in [(300, 900), (340, 760), (470, 1000), (620, 830), (760, 1050)]:
+        d.ellipse([x - 10, y - 10, x + 10, y + 10], fill=(225, 245, 255, 230))
+    fit_text(d, "warm, moist air", 120, 1300, 38, "Regular", (205, 235, 255, 245), 390)
+
+
+def draw_speed(d):
+    d.line([(540, 1320), (540, 480)], fill=(255, 255, 255, 90), width=8)
+    for y in range(520, 1300, 130):
+        d.line([(510, y), (570, y)], fill=(255, 255, 255, 140), width=5)
+    arrow(d, (540, 1150), (540, 480), (255, 205, 120, 245), 16, 30)
+    d.rounded_rectangle([300, 900, 780, 1030], radius=24, fill=(2, 18, 45, 225))
+    fit_text(d, "280 km/h", 330, 930, 72, "Bold", (255, 240, 180, 255), 430)
+
+
+def draw_hold(d):
+    arrow(d, (540, 1300), (540, 620), (120, 220, 255, 235))
+    for x, y, r in [(420, 760, 16), (650, 820, 12), (500, 940, 14),
+                    (640, 1010, 18), (390, 1070, 11)]:
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(230, 245, 255, 240))
+    arrow(d, (250, 900), (250, 1160), (255, 170, 150, 225), 10, 22)
+    fit_text(d, "weight", 130, 1190, 34, "Regular", (255, 195, 175, 245), 240)
+
+
+def draw_summary(d):
+    d.rounded_rectangle([100, 700, 500, 1110], radius=28, fill=(10, 60, 90, 220))
+    d.rounded_rectangle([580, 700, 980, 1110], radius=28, fill=(55, 30, 55, 220))
+    fit_text(d, "We can say", 130, 760, 46, "Bold", (220, 245, 255, 255), 330)
+    fit_text(d, "Wind holds water up", 130, 860, 36, "Medium", (255, 255, 255, 245), 330)
+    fit_text(d, "Not in sources", 610, 760, 46, "Bold", (255, 225, 210, 255), 340)
+    fit_text(d, "Water amount", 610, 860, 36, "Medium", (255, 255, 255, 245), 340)
+
+
+def draw_final(d):
+    draw_calm(d)
+
+
+DRAW = {"calm": draw_calm, "cell": draw_cell, "speed": draw_speed,
+        "hold": draw_hold, "summary": draw_summary, "final": draw_final}
+
 
 def draw_scene_image(scene, path):
     idx = {"calm": 1, "cell": 2, "speed": 3, "hold": 4,
            "summary": 5, "final": 6}[scene["kind"]]
     img = ai_background(idx)
     d = ImageDraw.Draw(img, "RGBA")
+    DRAW[scene["kind"]](d)
+    d.rounded_rectangle([70, 110, W - 70, 430], radius=36, fill=(2, 18, 45, 205))
 
     fit_text(d, scene["big"], 110, 150, 76, "Bold", (255, 255, 255, 255), 880, stroke=3)
     fit_text(d, scene["sub"], 110, 270, 42, "Regular", (205, 230, 255, 255), 880, stroke=3)
     fit_text(d, scene["src"], 110, 350, 32, "Regular", (160, 200, 240, 255), 880, stroke=3)
+    d.rectangle([0, 1400, W, 1660], fill=(0, 10, 30, 215))
     y = 1440
     for line in scene["captions"][:2]:
         fit_text(d, line, 0, y, 58, "Medium", (255, 255, 255, 255), 1000, center=True, stroke=3)

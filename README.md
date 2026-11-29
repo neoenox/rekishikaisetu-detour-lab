@@ -103,7 +103,7 @@ Read `SPEC.md` §3–4, `SHORTS_STRATEGY.md`, and `ASK_STUDIO_STRATEGY.md`, then
 | `VIDEO_MOON.md` | Result and verification record for the seventh Short |
 | `build_moon.py` | Build script for the seventh Short (moon) |
 | `build_storm_cloud.py` | Build script for the 25–28 s Ask Studio format test (storm cloud) |
-| `VIDEO_STORM_CLOUD.md` | Build and verification record for the storm-cloud Short; built, not uploaded |
+| `VIDEO_STORM_CLOUD.md` | Build and verification record for the storm-cloud Short; uploaded as private for 2026-12-18 21:30 JST |
 | `upload_video.py` | Upload entry point using the YouTube Data API |
 
 ## Overnight build session (2026-11-26 18:00 → 2026-11-27 06:00 JST)
@@ -153,7 +153,10 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 - Stars (#11) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-11 21:30 JST release: https://www.youtube.com/shorts/DhnegOx_XKM
 - Glass (#12) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-14 21:30 JST release: https://www.youtube.com/shorts/GKR0j0dyo18
 - Straw (#13) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-16 21:30 JST release: https://www.youtube.com/shorts/6sJnvYdmrBs
-- Storm cloud (#14) was rebuilt to a text-only layout over AI-generated imagery and uploaded with the YouTube Data API on 2026-11-28. It is private with a 2026-12-18 21:30 JST release: https://www.youtube.com/shorts/XrXRVg9euD0
+- Storm cloud (#14) was rebuilt with an AI-generated background and explanatory overlays restored, then uploaded with the YouTube Data API on 2026-11-28. It is private with a 2026-12-18 21:30 JST release: https://www.youtube.com/shorts/C1i2N2w5wyc
+- Ice floats (#15) was uploaded with the YouTube Data API on 2026-11-29 and is private with a 2026-12-21 21:30 JST release: https://www.youtube.com/shorts/1o9XS-zc69E
+- Lightning and thunder (#16) was uploaded with the YouTube Data API on 2026-11-29 and is private with a 2026-12-23 21:30 JST release: https://www.youtube.com/shorts/pM_lwGot83c
+- Hot road mirage (#17) was uploaded with the YouTube Data API on 2026-11-29 and is private with a 2026-12-25 21:30 JST release: https://www.youtube.com/shorts/x69JYraWKWE
 - The first Short is scheduled for 2026-11-25 21:30 JST: https://youtube.com/shorts/SEPK3A5vXOw?feature=share
 - Title: "Why Is the Ocean Blue? The Real Reason #Shorts"
 - Uploaded with bsk; AI use declared as yes (audio and visual), made-for-kids and paid promotion declared no.
@@ -161,15 +164,15 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 
 ## Not done yet
 
-Manual items for the nine scheduled Shorts (moon 11/30, violet 12/2, rainbow 12/4, iceberg 12/7, blood moon 12/9, stars 12/11, glass 12/14, straw 12/16, storm cloud 12/18; all private at 21:30 JST):
+Manual items for the twelve scheduled Shorts (moon 11/30 through hot-road mirage 12/25; all private at 21:30 JST):
 
 - Full listen-through of the narration by a person
 - Smartphone safe-area check on a real device
 - Thumbnail design (auto-generated thumbnails are currently enabled)
 - Glass source pages were re-opened directly; original papers behind them were not checked.
 - One hand-drawn thumbnail prototype exists at `out_en/thumbnail_moon_proto.png`; it has not been applied to any video.
-- The neoenox Chrome profile was on The Detour Lab (`UCVaaGEdA388lGHitFY9PNSw`). Studio confirmed AI-use = yes and comments = Standard for the first eight Shorts and the earlier storm-cloud build; the final storm-cloud ID `XrXRVg9euD0` still needs that Studio check because the bsk CLI disappeared before the check.
-- Storm-cloud now uses only AI-generated FreeVideo / MiniMax H3 imagery plus text overlays; no vector graphics. Rejected IDs `Np8vrifnwVI`, `peP5Kj8Bik4` and `6xYkj1YvpDA` were deleted.
+- Studio visual checks were done for the first nine Shorts. For the three new IDs (`1o9XS-zc69E`, `pM_lwGot83c`, `x69JYraWKWE`) they remain unperformed: bsk is uninstalled, so there is no bsk session to retry. The API sets `containsSyntheticMedia=True`; a logged-in Chrome/CDP check would be needed before treating the Studio settings as visually verified.
+- Storm-cloud uses AI-generated FreeVideo / MiniMax H3 imagery as the background; arrows, labels and captions are overlays, not the background. Rejected IDs `Np8vrifnwVI`, `peP5Kj8Bik4`, `6xYkj1YvpDA` and `XrXRVg9euD0` were deleted.
 
 ## Naming
 
