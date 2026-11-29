@@ -111,7 +111,8 @@ def parse_schedule(when):
     """Convert a JST 'YYYY-MM-DD HH:MM' schedule to an API UTC timestamp."""
     local = datetime.strptime(when, "%Y-%m-%d %H:%M").replace(tzinfo=JST)
     if local <= datetime.now(JST):
-        raise ValueError("--schedule must be a future JST time")
+        now = datetime.now(JST).strftime("%Y-%m-%d %H:%M")
+        raise ValueError(f"--schedule must be a future JST time (got {when} JST; now {now} JST — check the year)")
     return local.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 

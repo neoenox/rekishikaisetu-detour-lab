@@ -41,7 +41,7 @@ Status: design complete on 2026-11-24. Items marked OPEN need a decision before 
 - If the original paper was not checked, write "We did not check the original paper."
 - If a number is calculated by us, write "Our calculation".
 - If an image or video is AI-generated, say so. For a still image write "This is an illustration, not a real photo." For video write "This is AI-generated video, not real footage."
-- Background-media rule (adopted 2026-11-28): only AI-generated clips and AI-generated still images may be used as background media. Hand-drawn or Pillow diagrams, real footage, photos and stock images are not permitted as background. Heading cards and two-line keyword captions remain text overlays, not background media. This rule applies to new builds; the nine already scheduled private uploads are grandfathered because replacing their media would change video IDs and publication slots.
+- Background-media rule (adopted 2026-11-28): only AI-generated clips and AI-generated still images may be used as the background layer. Hand-drawn or Pillow scenery, real footage, photos and stock images are not permitted as background. Heading/source cards, arrows, labels and two-line keyword captions are overlays, not background media, and remain allowed. FreeVideo generation is serialized: check `ytkit.freevideo.queue_state()` before submitting one job at a time; on a RAM-guard failure, reuse an already-checked AI-generated asset and record the deviation, never vector art. This rule applies to new builds; the nine already scheduled at adoption are grandfathered because replacing their media would change video IDs and publication slots.
 - For news, write the full date and "Information as of YYYY-MM-DD".
 - Corrections go in the description and, if needed, a pinned comment.
 
@@ -58,6 +58,7 @@ Voice candidates to evaluate before production:
 | Vocana + VOICEVOX (English through a Japanese voice bank) | License of both tools, intelligibility at normal speed |
 
 Decision recorded: Kokoro `af_heart`; the license URL is in `channel.toml` and the credit line is in `ABOUT.md` and `DESCRIPTION_TEMPLATE.md`.
+- TTS pronunciation rule: spell out acronyms in narration text when Kokoro is likely to misread them (for example "the United States Geological Survey", "the European Space Agency", "NOAA's satellite service" instead of "NESDIS"). Source tables may keep the official acronym. Re-synthesize only the affected scene and fit it to the original span.
 
 Music: 魔王魂 "Piano 12" (https://maou.audio/), the same track as the Japanese channel, used at low volume. License checked on the official site on 2026-11-24: commercial use OK, modification OK, no permission or report needed; credit "音楽：魔王魂" is sufficient. AI arrangement and training are prohibited; neither was done.
 

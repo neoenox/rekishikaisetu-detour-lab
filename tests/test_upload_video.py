@@ -79,6 +79,10 @@ class UploadVideoTest(unittest.TestCase):
         self.assertEqual(body["status"]["privacyStatus"], "private")
         self.assertTrue(body["status"]["publishAt"].endswith("Z"))
 
+    def test_past_schedule_error_checks_year(self):
+        with self.assertRaisesRegex(ValueError, "check the year"):
+            upload_video.parse_schedule("2026-01-01 21:30")
+
     def test_existing_video_id_blocks_a_second_upload(self):
         self.out.joinpath("upload_ids.json").write_text(
             json.dumps({"moon": {"video_id": "abc"}}), encoding="utf8"
