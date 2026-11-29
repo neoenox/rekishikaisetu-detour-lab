@@ -13,6 +13,10 @@ __pycache__/
 # Local outputs
 out_en/*
 !out_en/review_*.md
+!out_en/video_review_log.md
+!out_en/video_review_status.md
+!out_en/video_review_runbook.md
+!out_en/upload_ids.json
 
 # TTS models and large assets (downloaded separately)
 assets/tts/
