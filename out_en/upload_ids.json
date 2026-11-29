@@ -116,5 +116,29 @@
   "publish_at": "2027-01-01T12:30:00.000Z",
   "uploaded_at": "2026-11-29T09:03:53.936361+00:00",
   "via": "youtube-data-api"
+ },
+ "soap_bubble_colors": {
+  "video_id": "rnhq4g-diGA",
+  "title": "Soap Bubbles Get Color From Thin Films #Shorts",
+  "privacy": "private",
+  "publish_at": "2027-01-04T12:30:00.000Z",
+  "uploaded_at": "2026-11-29T14:34:52.351393+00:00",
+  "via": "youtube-data-api"
+ },
+ "star_twinkle": {
+  "video_id": "8OqtB65xKQI",
+  "title": "Stars Twinkle Because Air Moves #Shorts",
+  "privacy": "private",
+  "publish_at": "2027-01-06T12:30:00.000Z",
+  "uploaded_at": "2026-11-29T14:49:21.979055+00:00",
+  "via": "youtube-data-api"
+ },
+ "shadow_sharpness": {
+  "video_id": "XcFdmYRyAJg",
+  "title": "A Shadow Gets Sharper With a Smaller Light #Shorts",
+  "privacy": "private",
+  "publish_at": "2027-01-08T12:30:00.000Z",
+  "uploaded_at": "2026-11-29T15:36:38.441465+00:00",
+  "via": "youtube-data-api"
  }
 }

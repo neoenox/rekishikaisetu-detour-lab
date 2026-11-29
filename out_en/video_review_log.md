@@ -16,5 +16,8 @@
 | 2026-11-29 | `rainbow_order_fv.mp4` | 完了。冒頭の「Seven」矛盾を削除し、不確実カードを音声に合わせた再レビュー。判定「修正必要」だがブロック変更なし | ゲート記録を `VIDEO_RAINBOW_ORDER.md` に追加。API で非公開アップロード、12/28 21:30 JST 予約 | [review_google_rainbow_order.md](review_google_rainbow_order.md) |
 | 2026-11-29 | `mirror_flip_fv.mp4` | 完了。無関係な海背景をAI鏡背景へ差し替え、出典行とラベルを修正した再レビュー。判定「修正必要」だがブロック変更なし | ゲート記録を `VIDEO_MIRROR_FLIP.md` に追加。API で非公開アップロード、12/30 21:30 JST 予約 | [review_google_mirror_flip.md](review_google_mirror_flip.md) |
 | 2026-11-29 | `fog_cloud_fv.mp4` | 完了。NESDIS読み上げ・冒頭無音・霧背景・締め字幕を修正した再レビュー。判定「修正必要」だがブロック変更なし | ゲート記録を `VIDEO_FOG_CLOUD.md` に追加。API で非公開アップロード、2027/1/1 21:30 JST 予約 | [review_google_fog_cloud.md](review_google_fog_cloud.md) |
+| 2026-11-30 | `soap_bubble_colors_fv.mp4` | 完了。虹背景をAIシャボン膜背景へ差し替え、ラベル修正後の再レビュー。判定「修正必要」だがブロック変更なし | ゲート記録を `VIDEO_SOAP_BUBBLE_COLORS.md` に追加。API で非公開アップロード、2027/1/4 21:30 JST 予約 | [review_google_soap_bubble_colors.md](review_google_soap_bubble_colors.md) |
+| 2026-11-30 | `star_twinkle_fv.mp4` | 完了。月背景をAI星空へ差し替え、冒頭の過剰断定を修正した再レビュー。判定「修正必要」だがブロック変更なし | ゲート記録を `VIDEO_STAR_TWINKLE.md` に追加。API で非公開アップロード、2027/1/6 21:30 JST 予約 | [review_google_star_twinkle.md](review_google_star_twinkle.md) |
+| 2026-11-30 | `shadow_sharpness_fv.mp4` | 完了。鏡背景をAI光影背景へ差し替えた後の再レビュー。判定「修正必要」だがブロック変更なし | ゲート記録を `VIDEO_SHADOW_SHARPNESS.md` に追加。API で非公開アップロード、2027/1/8 21:30 JST 予約 | [review_google_shadow_sharpness.md](review_google_shadow_sharpness.md) |
 
 アップロード源: [moon_fv.mp4](moon_fv.mp4) (canonical)。[moon_fv_reviewed.mp4](moon_fv_reviewed.mp4) は旧字幕レイアウトの中間書き出し。
