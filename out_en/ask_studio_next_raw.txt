@@ -1,0 +1,72 @@
+**The Detour Lab** の実データ（2026年11月24日のチャンネル作成以降〜直近データ）に基づいた回答です。なお、正規動画は現在4本公開（うち深海テーマが重複2本）＋非公開予約22本の計26本が確認できました。
+
+-----
+
+### 1. 次の3本候補の順位付け（予想視聴維持率・検索流入の観点）
+
+直近の検索語句データ（「the ocean blue」6回、「types of clouds」1回など）と既存動画の実績から算出した順位は以下の通りです。
+
+1. **1位：極地の水が凍らない理由**
+   - **検索流入：** 直近のYouTube検索流入のトップは「the ocean blue」（検索流入全体の31.6%）で、現在「水・海」関連への検索需要が最も高い状態です。
+   - **予想視聴維持率：** 同じ「水・氷」カテゴリの既存公開作 What Really Happens in the Deepest Ocean #Shorts (wGuQ63JNCLk) が平均視聴率 33.07%（エンゲージ ビュー64回）とチャンネル最高実績を出しており、テーマの親和性が最も高いです。
+2. **2位：雲が落ちない理由**
+   - **検索流入：** 検索語句に「types of clouds」（1回）が入っており、雲に関する検索需要は実データとして確認できます。
+   - **予想視聴維持率：** 既存作 Why Clouds Turn Dark Before Rain #Shorts (pp5UjX3HSPQ) は視聴回数11回と母数が極端に少ないものの、平均視聴率は 84.20%（平均視聴時間26秒）を記録しており、興味を持った視聴者は最後まで見る傾向があります。
+3. **3位：月が追ってくる理由**
+   - **検索流入・視聴維持率：** 直近28日のYouTube検索語句データに「月（moon）」や天体関連のクエリは一切なく、月テーマの公開済みデータもゼロのため、実データ上は最も根拠が薄くなります。
+
+-----
+
+### 2. 次に作るShortsで最も有望な型
+
+- **選択：「未知・内部の解明型」**
+- **根拠となる動画と指標：**
+  - 該当動画：What Really Happens in the Deepest Ocean #Shorts (wGuQ63JNCLk)
+  - 指標：公開後累計 373回視聴（チャンネル全体の85.16%）、視聴を継続 14.75%、平均視聴時間 11秒（平均視聴率 33.07%）、エンゲージ ビュー 64回。
+  - 比較：疑問解消型の Why Is the Ocean Blue? The Real Reason #Shorts (SEPK3A5vXOw)（32回視聴・視聴を継続 2.13%・平均視聴時間 4秒）と比較して、視聴を継続の割合が約7倍高く、冒頭で「未知の領域の内部で何が起きているか」を提示する構成が最もスワイプされずに視聴されています。
+  - ※なお、「確認済み数字を入れた結論型」に近い予約動画 Up to 280 km/h Inside a Supercell #Shorts (C1i2N2w5wyc) は未公開のため、現時点での比較対象外としています。
+
+-----
+
+### 3. 尺の長さ（25〜28秒 vs 30〜45秒）と16時間後／24時間後の実数
+
+**結論：30〜45秒（特に32〜36秒帯）を継続・優先すべきです。**
+27秒の短尺動画よりも、32〜36秒の動画の方が「視聴を継続」の割合と平均視聴時間の両方で上回っています。
+
+| 動画タイトル | 尺 | 16時間後（視聴継続 / 平均視聴時間） | 24時間後（視聴継続 / 平均視聴時間） |
+| :-- | :-: | :-: | :-: |
+| What Really Happens in the Deepest Ocean #Shorts (wGuQ63JNCLk) | 36秒 | 13.90% / 11秒 | 14.75% / 11秒 |
+| Why Is the Ocean Blue? The Real Reason #Shorts (SEPK3A5vXOw) | 27秒 | 2.13% / 4秒 | 2.13% / 4秒 |
+| What Really Happens in the Deepest Ocean #Shorts (Mt3G67V7xGI)（重複公開分） | 36秒 | 6.06% / 7秒 | 6.06% / 7秒 |
+| Why Clouds Turn Dark Before Rain #Shorts (pp5UjX3HSPQ) | 32秒 | 0.00% / 0秒（母数少） | 6.67% / 26秒 |
+
+-----
+
+### 4. wGuQ63JNCLk の主な流入源
+
+What Really Happens in the Deepest Ocean #Shorts (wGuQ63JNCLk) の主な流入源は **Shorts フィード** です（動画別のトラフィック ソースデータは取得済みです）。
+
+- Shorts フィード：364回視聴（約97.6%／平均視聴時間 11秒）
+- YouTube 検索：8回視聴（約2.1%／平均視聴時間 7秒）
+- その他の YouTube 機能：1回視聴
+
+-----
+
+### 5. 今後3本の公開順（予約済み22本との競合を考慮）
+
+予約済みの22本を確認すると、以下の通り「氷」「雲」「月」の類似テーマがすでに多数控えています。
+
+- 氷関連の予約：Ice Floats Because Water Expands When It Freezes #Shorts (1o9XS-zc69E)、Icebergs Look Blue Even Though Snow Looks White #Shorts (ciYJDDBXXGk)
+- 雲・霧関連の予約：Fog Is a Cloud You Can Walk Through #Shorts (FLRw2FsLUmA)
+- 月関連の予約：Moon Rock Is Grey, Yet the Moon Looks White #Shorts (DaT8eXm58CM)、A Total Lunar Eclipse Turns the Moon Red #Shorts (Pliu8dKOB6I)
+
+これらとのテーマ被りと、現在のチャンネル実績を踏まえた最適な公開順は以下の通りです。
+
+1. **1番目：雲が落ちない理由**
+   - 理由：予約リスト内の雲関連は「霧（Fog）」の1本のみで競合が最も少ないです。また、直近の海・深海テーマの連続投稿から話題を切り替えつつ、検索需要（types of clouds）も拾えます。
+2. **2番目：月が追ってくる理由**
+   - 理由：予約済みの月テーマ2本はどちらも「月の色（白・赤）」に関する内容のため、「動き・錯覚」を扱う本テーマは切り口が被りません。2番目に挟むことで「水・氷」の連続をさらに避けられます。
+3. **3番目：極地の水が凍らない理由**
+   - 理由：すでに公開済みの「海」2本に加え、予約リストにも「氷（Ice）」が2本あるため、すぐに出すとチャンネル内が水・氷テーマで飽和します。間隔を空けて3番目に配置するのが最も効果的です。
+
+※補足：現在、全く同じタイトル・内容の What Really Happens in the Deepest Ocean #Shorts (wGuQ63JNCLk) と What Really Happens in the Deepest Ocean #Shorts (Mt3G67V7xGI) が2本公開されている状態ですので、視聴者の分散を防ぐため片方の非公開化をおすすめします。
