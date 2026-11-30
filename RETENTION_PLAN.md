@@ -42,7 +42,7 @@ Studio には Shorts 用の関連動画／終了画面の設定が見つから�
 
 - ocean blue `SEPK3A5vXOw`: 43 public views
 - clouds `pp5UjX3HSPQ`: 15 public views
-- deep sea `wGuQ63JNCLk`: 386 public views
+- deep sea `wGuQ63JNCLk`: 386 public views (canonical; duplicate `Mt3G67V7xGI` was set private on 2026-11-30 per Ask Studio guidance)
 - sunset `TIZC-zpz4Xc`: private; no public page metrics
 
 Public watch pages expose view count only. Average view duration, stayed-to-watch percentage and 16/24 h retention require YouTube Studio/Analytics, which is currently blocked: bsk is uninstalled and the logged-in Chrome cannot expose a CDP endpoint on this machine. Record these views as a partial signal, not a retention result.

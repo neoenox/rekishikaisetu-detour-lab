@@ -149,6 +149,7 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 - Sound in water (#25) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-13 21:30 JST release: https://www.youtube.com/shorts/3lhMT4G0qss
 - Dark sky (#26) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-15 21:30 JST release: https://www.youtube.com/shorts/FqN4Dqo-dng
 - As of 2026-11-30 there are 25 canonical Shorts on YouTube: 22 scheduled private (including sunset) plus three public launch uploads.
+- Duplicate deep-sea ID `Mt3G67V7xGI` was set to private on 2026-11-30 with user approval; `wGuQ63JNCLk` remains the canonical public upload.
 - The first Short went public at 2026-11-25 21:30 JST: https://youtube.com/shorts/SEPK3A5vXOw
 - Title: "Why Is the Ocean Blue? The Real Reason #Shorts"
 - Uploaded with bsk; AI use declared as yes (audio and visual), made-for-kids and paid promotion declared no.
