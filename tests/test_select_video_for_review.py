@@ -67,6 +67,14 @@ class SelectionTest(unittest.TestCase):
             f"# review {today}\n", encoding="utf8"
         )
         self.assertEqual(self.run_main(), "NONE")
+    def test_date_suffixed_record_is_excluded_without_date_in_content(self):
+        self.touch("new_fv.mp4")
+        today = date.today().isoformat()
+        (self.out / f"review_google_new_fv_{today}.md").write_text(
+            "# review\n", encoding="utf8"
+        )
+        self.assertEqual(self.run_main(), "NONE")
+
 
     def test_raw_file_is_excluded(self):
         self.touch("new_fv.mp4")
