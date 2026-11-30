@@ -163,6 +163,9 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 - Soap bubble colors (#21) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-04 21:30 JST release: https://www.youtube.com/shorts/rnhq4g-diGA
 - Star twinkle (#22) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-06 21:30 JST release: https://www.youtube.com/shorts/8OqtB65xKQI
 - Shadow sharpness (#23) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-08 21:30 JST release: https://www.youtube.com/shorts/XcFdmYRyAJg
+- Dew point (#24) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-11 21:30 JST release: https://www.youtube.com/shorts/cMay7_cKSvI
+- Sound in water (#25) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-13 21:30 JST release: https://www.youtube.com/shorts/3lhMT4G0qss
+- Dark sky (#26) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-15 21:30 JST release: https://www.youtube.com/shorts/FqN4Dqo-dng
 - The first Short is scheduled for 2026-11-25 21:30 JST: https://youtube.com/shorts/SEPK3A5vXOw?feature=share
 - Title: "Why Is the Ocean Blue? The Real Reason #Shorts"
 - Uploaded with bsk; AI use declared as yes (audio and visual), made-for-kids and paid promotion declared no.
@@ -170,14 +173,14 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 
 ## Not done yet
 
-Manual items for the eighteen scheduled Shorts (moon 11/30 through shadow 2027-01-08; all private at 21:30 JST):
+Manual items for the twenty-one scheduled Shorts (moon 11/30 through dark sky 2027-01-15; all private at 21:30 JST):
 
 - Full listen-through of the narration by a person
 - Smartphone safe-area check on a real device
 - Thumbnail design (auto-generated thumbnails are currently enabled)
 - Glass source pages were re-opened directly; original papers behind them were not checked.
 - One hand-drawn thumbnail prototype exists at `out_en/thumbnail_moon_proto.png`; it has not been applied to any video.
-- Studio visual checks were done for the first nine Shorts. For the nine later IDs (`1o9XS-zc69E`, `pM_lwGot83c`, `x69JYraWKWE`, `xwu1pbOtZ6U`, `KK4YRyjao7k`, `FLRw2FsLUmA`, `rnhq4g-diGA`, `8OqtB65xKQI`, `XcFdmYRyAJg`) they remain unperformed: bsk is uninstalled, so there is no bsk session to retry. The API sets `containsSyntheticMedia=True`; a logged-in Chrome/CDP check would be needed before treating the Studio settings as visually verified.
+- Studio visual checks were done for the first nine Shorts. For the twelve later IDs (`1o9XS-zc69E`, `pM_lwGot83c`, `x69JYraWKWE`, `xwu1pbOtZ6U`, `KK4YRyjao7k`, `FLRw2FsLUmA`, `rnhq4g-diGA`, `8OqtB65xKQI`, `XcFdmYRyAJg`, `cMay7_cKSvI`, `3lhMT4G0qss`, `FqN4Dqo-dng`) they remain unperformed: bsk is uninstalled, and restarting the logged-in Chrome with a CDP port did not expose an endpoint. The API sets `containsSyntheticMedia=True`; a working logged-in Chrome/CDP check is needed before treating the Studio settings as visually verified.
 - Storm-cloud uses AI-generated FreeVideo / MiniMax H3 imagery as the background; arrows, labels and captions are overlays, not the background. Rejected IDs `Np8vrifnwVI`, `peP5Kj8Bik4`, `6xYkj1YvpDA` and `XrXRVg9euD0` were deleted.
 
 ## Naming
