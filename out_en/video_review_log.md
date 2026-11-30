@@ -21,6 +21,9 @@
 | 2026-11-30 | `shadow_sharpness_fv.mp4` | 完了。鏡背景をAI光影背景へ差し替えた後の再レビュー。判定「修正必要」だがブロック変更なし | ゲート記録を `VIDEO_SHADOW_SHARPNESS.md` に追加。API で非公開アップロード、2027/1/8 21:30 JST 予約 | [review_google_shadow_sharpness.md](review_google_shadow_sharpness.md) |
 | 2026-11-30 | `dew_point_fv.mp4` | 完了。霧背景をAI朝露クローズアップへ差し替え、ラベルと温度記号を修正した再レビュー。判定「修正必要」だがブロック変更なし | ゲート記録を `VIDEO_DEW_POINT.md` に追加。API で非公開アップロード、2027/1/11 21:30 JST 予約 | [review_google_dew_point.md](review_google_dew_point.md) |
 | 2026-11-30 | `sound_in_water_fv.mp4` | 完了。曖昧な否定字幕・温度記号・免責表示の时机を修正した再レビュー。判定「修正必要」だがブロック変更なし | ゲート記録を `VIDEO_SOUND_IN_WATER.md` に追加。API で非公開アップロード、2027/1/13 21:30 JST 予約 | [review_google_sound_in_water.md](review_google_sound_in_water.md) |
+| 2026-11-30 | `moon_follow_fv.mp4` | 完了。チャット内レビューで出典・AI星空背景・キーワード字幕を確認。ブロック変更なし | ゲート記録を `VIDEO_MOON_FOLLOW.md` に追加。API で非公開アップロード、2027/1/22 21:30 JST 予約 | [review_chat_moon_follow.md](review_chat_moon_follow.md) |
+| 2026-11-30 | `polar_water_fv.mp4` | 完了。チャット内レビューで数値・出典・AI海氷背景を確認。ブロック変更なし | ゲート記録を `VIDEO_POLAR_WATER.md` に追加。API で非公開アップロード、2027/1/25 21:30 JST 予約 | [review_chat_polar_water.md](review_chat_polar_water.md) |
+| 2026-11-30 | `cloud_float_fv.mp4` | 完了。霧背景をAI空／雲背景へ差し替えた後のチャット内レビュー。ブロック変更なし | ゲート記録を `VIDEO_CLOUD_FLOAT.md` に追加。API で非公開アップロード、2027/1/20 21:30 JST 予約 | [review_chat_cloud_float.md](review_chat_cloud_float.md) |
 | 2026-11-30 | `dark_sky_fv.mp4` | 完了。星空背景と出典を確認したレビュー。判定「修正必要」だがブロック変更なし（膨張・赤方偏移の追加は未出典で不採用） | ゲート記録を `VIDEO_DARK_SKY.md` に追加。API で非公開アップロード、2027/1/15 21:30 JST 予約 | [review_google_dark_sky.md](review_google_dark_sky.md) |
 
 アップロード源: [moon_fv.mp4](moon_fv.mp4) (canonical)。[moon_fv_reviewed.mp4](moon_fv_reviewed.mp4) は旧字幕レイアウトの中間書き出し。

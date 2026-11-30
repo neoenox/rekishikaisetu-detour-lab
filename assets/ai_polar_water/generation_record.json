@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "prompt": "vertical 9:16 cinematic close-up of dark polar seawater at the edge of thin floating sea ice, cold deep blue water, soft overcast polar light, gentle ripples and small Ice fragments, calm still camera, no people, no animals, no text, no letters, no watermark, no logos, no buildings",
+  "seed": 20270125,
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "queue_before": [
+    0,
+    0
+  ],
+  "prompt_id": "739d43f3-a249-4180-b989-339cfe8a65ed",
+  "status": "success",
+  "clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_polar_water\\polar_water_clip.mp4",
+  "fallback": null,
+  "error": null
+}

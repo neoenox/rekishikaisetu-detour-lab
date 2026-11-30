@@ -148,7 +148,10 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 - Dew point (#24) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-11 21:30 JST release: https://www.youtube.com/shorts/cMay7_cKSvI
 - Sound in water (#25) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-13 21:30 JST release: https://www.youtube.com/shorts/3lhMT4G0qss
 - Dark sky (#26) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-15 21:30 JST release: https://www.youtube.com/shorts/FqN4Dqo-dng
-- As of 2026-11-30 there are 25 canonical Shorts on YouTube: 22 scheduled private (including sunset) plus three public launch uploads.
+- Cloud float (#27) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-20 21:30 JST release: https://www.youtube.com/shorts/LpS9M3IPxJI
+- Moon follow (#28) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-22 21:30 JST release: https://www.youtube.com/shorts/5qqTWBQAMr4
+- Polar water (#29) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-25 21:30 JST release: https://www.youtube.com/shorts/d6x_LoShMPc
+- As of 2026-11-30 there are 28 canonical Shorts on YouTube: 25 scheduled private (including sunset) plus three public launch uploads.
 - Duplicate deep-sea ID `Mt3G67V7xGI` was set to private on 2026-11-30 with user approval; `wGuQ63JNCLk` remains the canonical public upload.
 - The first Short went public at 2026-11-25 21:30 JST: https://youtube.com/shorts/SEPK3A5vXOw
 - Title: "Why Is the Ocean Blue? The Real Reason #Shorts"
@@ -157,7 +160,7 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 
 ## Not done yet
 
-Manual items for the twenty-two scheduled Shorts (moon 11/30 through sunset 2027-01-18; all private at 21:30 JST):
+Manual items for the twenty-five scheduled Shorts (moon 11/30 through polar water 2027-01-25; all private at 21:30 JST):
 
 - Full listen-through of the narration by a person
 - Smartphone safe-area check on a real device
