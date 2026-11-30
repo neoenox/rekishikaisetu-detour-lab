@@ -1,6 +1,6 @@
 # Produced Short — "Why sunsets turn red instead of the usual blue sky"
 
-Status: built and machine-checked on 2026-11-25. Uploaded to YouTube the same day and scheduled for **2026-11-26 21:30 JST** (video ID `TIZC-zpz4Xc`, URL https://youtube.com/shorts/TIZC-zpz4Xc ). Second video for the channel, following the same format as `VIDEO_OCEAN_BLUE.md`.
+Status: built and machine-checked on 2026-11-25; uploaded as `TIZC-zpz4Xc`. The original 2026-11-26 schedule did not publish and the video stayed private; it was rescheduled via the YouTube Data API on 2026-11-30 for **2027-01-18 21:30 JST** (`publishAt=2027-01-18T12:30:00Z`, `privacyStatus=private`, `uploadStatus=processed`).
 
 ## Files
 
@@ -53,6 +53,6 @@ Both are secondary explainer pages. The original papers were not checked; the sc
 
 ## Not performed
 
-- Publication will happen at the scheduled time; nothing else is pending
+- Publication will happen at the rescheduled time 2027-01-18 21:30 JST; nothing else is pending.
 - Human listen-through by ear
 - Real-device check for this specific video

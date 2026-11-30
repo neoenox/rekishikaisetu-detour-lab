@@ -143,7 +143,7 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 ## Publication status
 
 - Cadence is three Shorts per week (Mon/Wed/Fri) at 21:30 JST; see `PUBLISHING_STRATEGY.md`. Revise after two weeks of analytics.
-- Launch burst (publish times verified with the Data API on 2026-11-28): ocean blue went public 2026-11-25 21:30 JST; clouds 2026-11-27 00:00 JST (`pp5UjX3HSPQ`); deep sea 2026-11-28 00:00 JST (`wGuQ63JNCLk`). The original 21:30 burst note did not match the API for clouds and deep sea.
+- Launch burst (publish times verified with the Data API on 2026-11-28): ocean blue went public 2026-11-25 21:30 JST; clouds 2026-11-27 00:00 JST (`pp5UjX3HSPQ`); deep sea 2026-11-28 00:00 JST (`wGuQ63JNCLk`). Sunset `TIZC-zpz4Xc` remained private after its original date and was rescheduled on 2026-11-30 for 2027-01-18 21:30 JST.
 - The deep-sea video was rebuilt with new dark-ocean clips after the user reported that the reused bright coral footage was unconvincing. The API now reports `wGuQ63JNCLk` as public, so the older note that this ID "remains private" is stale. The rebuilt private copy's ID is not recorded in `out_en/upload_ids.json`.
 - Moon (#7) was uploaded with the YouTube Data API on 2026-11-27 and is private with a 2026-11-30 21:30 JST release: https://www.youtube.com/shorts/DaT8eXm58CM
 - Violet (#6) was uploaded with the YouTube Data API on 2026-11-27 and is private with a 2026-12-02 21:30 JST release: https://www.youtube.com/shorts/RradsxaW6fc
@@ -166,7 +166,7 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 - Dew point (#24) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-11 21:30 JST release: https://www.youtube.com/shorts/cMay7_cKSvI
 - Sound in water (#25) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-13 21:30 JST release: https://www.youtube.com/shorts/3lhMT4G0qss
 - Dark sky (#26) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-15 21:30 JST release: https://www.youtube.com/shorts/FqN4Dqo-dng
-- As of 2026-11-30 there are 25 canonical Shorts on YouTube: 21 scheduled private plus four launch uploads (three public, one private).
+- As of 2026-11-30 there are 25 canonical Shorts on YouTube: 22 scheduled private (including sunset) plus three public launch uploads.
 - The first Short is scheduled for 2026-11-25 21:30 JST: https://youtube.com/shorts/SEPK3A5vXOw?feature=share
 - Title: "Why Is the Ocean Blue? The Real Reason #Shorts"
 - Uploaded with bsk; AI use declared as yes (audio and visual), made-for-kids and paid promotion declared no.
@@ -174,7 +174,7 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 
 ## Not done yet
 
-Manual items for the twenty-one scheduled Shorts (moon 11/30 through dark sky 2027-01-15; all private at 21:30 JST):
+Manual items for the twenty-two scheduled Shorts (moon 11/30 through sunset 2027-01-18; all private at 21:30 JST):
 
 - Full listen-through of the narration by a person
 - Smartphone safe-area check on a real device
