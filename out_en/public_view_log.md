@@ -11,6 +11,7 @@ Snapshot date: 2026-11-30. Source: public YouTube watch pages read directly (no 
 
 The moon watch page returned only a generic YouTube shell with no title, view count, or video content, consistent with the scheduled private release at 2026-11-30 21:30 JST. No public view count is available for it yet.
 Parent API recheck: `DaT8eXm58CM` still `privacyStatus=private`, `publishAt=2026-11-30T12:30:00Z`, `uploadStatus=processed`; no public count yet.
+Second recheck (user request): `DaT8eXm58CM` still `privacyStatus=private`, `publishAt=2026-11-30T12:30:00Z`; no public page metrics yet.
 
 ## Comparison with the existing 2026-11-30 snapshot
 
