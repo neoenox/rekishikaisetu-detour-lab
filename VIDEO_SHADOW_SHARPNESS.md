@@ -2,10 +2,10 @@
 
 ## Result
 
-- Title: **"A Shadow Gets Sharper With a Smaller Light #Shorts"** (no question mark; 50 characters). Planned slot: **2027-01-08 21:30 JST**.
+- Title: **"A Shadow Gets Sharper With a Smaller Light #Shorts"** (no question mark; 50 characters). Uploaded and private, scheduled for **2027-01-08 21:30 JST**; video ID `XcFdmYRyAJg`.
 - File: `out_en/shadow_sharpness_fv.mp4`. Build: `build_shadow_sharpness.py`. Script: `out_en/shadow_sharpness_script.md`. Description / disclosure drafts: `out_en/shadow_sharpness_description.md`, `out_en/shadow_sharpness_disclosure.md`.
 - Narration: 91 words, local Kokoro-82M `af_heart` at speed 0.88. Music: 魔王魂 "Piano 12" at 0.06 volume, not synthetic.
-- Background: seven different frames from one parent-supplied AI clip generated with FreeVideo (MiniMax H3), `assets/ai_shadow_sharpness/shadow_sharpness_clip.mp4` (ComfyUI prompt `e7ece610-a07f-47ed-a00f-96752bfedf49`, 320x576, 4 s, `fastest`): a small bright source and a dark object silhouette/shadow on a pale wall. Heading/source cards, arrows, small labels, the can-say / cannot-say panels and two-line keyword captions are overlays on those frames. No vector artwork, photo, stock image or real footage is background. Rebuilt and re-verified; ready for parent review, not published.
+- Background: seven different frames from one parent-supplied AI clip generated with FreeVideo (MiniMax H3), `assets/ai_shadow_sharpness/shadow_sharpness_clip.mp4` (ComfyUI prompt `e7ece610-a07f-47ed-a00f-96752bfedf49`, 320x576, 4 s, `fastest`): a small bright source and a dark object silhouette/shadow on a pale wall. Heading/source cards, arrows, small labels, the can-say / cannot-say panels and two-line keyword captions are overlays on those frames. No vector artwork, photo, stock image or real footage is background. Rebuilt and re-verified.
 
 ## Sources opened directly with `read`
 

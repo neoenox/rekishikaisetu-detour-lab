@@ -3,7 +3,7 @@
 ## Result
 
 - Title: **"Stars Twinkle Because Air Moves #Shorts"** — suggested title used verbatim, no question mark.
-- Target publication slot: 2027-01-06 21:30 JST. Final build reviewed by parent; upload pending.
+- Uploaded and private, scheduled for 2027-01-06 21:30 JST; video ID `8OqtB65xKQI`.
 - File: `out_en/star_twinkle_fv.mp4`. Build: `build_star_twinkle.py`. Script: `out_en/star_twinkle_script.md`. Description / disclosure drafts: `out_en/star_twinkle_description.md`, `out_en/star_twinkle_disclosure.md`.
 - Narration: 95 words, local Kokoro-82M `af_heart` (scenes 2–6 at speed 0.88; the re-synthesized opening at 0.96, fitted to its original span). Music: 魔王魂 "Piano 12" at 0.06 volume, not synthetic.
 - Background: seven frames from a purpose-made AI-generated FreeVideo / MiniMax H3 star-field clip (point-like stars, no Moon, people or text). Heading/source cards, small star markers, arrows, hot/cold labels, the can-say split and two-line keyword captions are overlays on those frames. No vector artwork, hand-drawn scenery, photo, stock image or real footage is background.

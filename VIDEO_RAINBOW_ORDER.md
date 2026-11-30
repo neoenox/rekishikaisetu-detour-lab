@@ -2,7 +2,7 @@
 
 ## Result
 
-- Working title: **"A Rainbow Keeps Its Colors in Order #Shorts"** (no question mark). Parent slot: 2026-12-28 21:30 JST (`2026-12-28T12:30:00Z`). Final build reviewed by parent; upload pending.
+- Working title: **"A Rainbow Keeps Its Colors in Order #Shorts"** (no question mark). Parent slot: 2026-12-28 21:30 JST (`2026-12-28T12:30:00Z`). Uploaded and private, scheduled for that slot; video ID `xwu1pbOtZ6U`.
 - File: `out_en/rainbow_order_fv.mp4`. Build: `build_rainbow_order.py`. Script: `out_en/rainbow_order_script.md`. Description / disclosure drafts: `out_en/rainbow_order_description.md`, `out_en/rainbow_order_disclosure.md`. Accessibility narration: `out_en/rainbow_order.srt`.
 - Narration: 90 words, local Kokoro-82M `af_heart` at speed 0.88. Music: 魔王魂 "Piano 12" at 0.06 volume, not synthetic.
 - Background: seven 1080x1920 frames extracted from one AI-generated FreeVideo / MiniMax H3 rainbow clip (see deviation below). Heading/source cards, wavelength/reversal label panels, one legend arrow inside a panel and two-line keyword captions are overlays on those frames. No vector artwork, photo, stock image or real footage is background.

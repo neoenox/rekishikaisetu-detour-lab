@@ -3,7 +3,7 @@
 ## Result
 
 - Title: "Soap Bubbles Get Color From Thin Films #Shorts" — no question mark. The assignment's suggested wording is used verbatim; the checked number is in the opening sentence instead of the title.
-- Target publication slot: 2027-01-04 21:30 JST. Final build reviewed by parent; upload pending.
+- Uploaded and private, scheduled for 2027-01-04 21:30 JST; video ID `rnhq4g-diGA`.
 - Script: `out_en/soap_bubble_colors_script.md`. Build: `build_soap_bubble_colors.py`.
 - Final file: `out_en/soap_bubble_colors_fv.mp4`.
 - Description and synthetic-content wording: `out_en/soap_bubble_colors_description.md`, `out_en/soap_bubble_colors_disclosure.md`.

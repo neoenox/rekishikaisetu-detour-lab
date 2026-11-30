@@ -3,7 +3,7 @@
 ## Result
 
 - Title: **"Sound Travels Faster in Water #Shorts"** — suggested title used verbatim, no question mark.
-- Target publication slot: 2027-01-13 21:30 JST. Final build awaiting parent review; **not uploaded, not scheduled, not committed**.
+- Uploaded and private, scheduled for 2027-01-13 21:30 JST; video ID `3lhMT4G0qss`.
 - File: `out_en/sound_in_water_fv.mp4`. Build: `build_sound_in_water.py`. Script: `out_en/sound_in_water_script.md`. Description / disclosure drafts: `out_en/sound_in_water_description.md`, `out_en/sound_in_water_disclosure.md`. Accessibility SRT: `out_en/sound_in_water.srt`.
 - Narration: 100 words, local Kokoro-82M `af_heart` (`en-us`, speed 0.96). Numbers spelled out for TTS; digits appear only in captions and documents. Music: 魔王魂 "Piano 12" at 0.06 volume, not synthetic.
 - Background: seven frames from an **already checked AI-generated** FreeVideo / MiniMax H3 underwater clip (deep blue water, light shafts from the surface), reused after the clip generated for this episode failed on the RAM guard. Heading/source cards, speed arrows, labels, the can-say split and two-line keyword captions are overlays on those frames. No vector artwork, hand-drawn scenery, photo, stock image or real footage is background.

@@ -20,25 +20,9 @@ The markdown adapter turns each `##` heading into one scene and leaves the claim
 
 The sample script is a production note, not narration. Both reviewers flagged this; use a real narration script before acting on their comments.
 
-To review a finished video in Google AI, use the project-local prompt. It sends the English-channel rules in `AI_REVIEW_PROMPT.md` and, with `--script`, the source table and script text for claim-by-claim comparison. `script_review_video.py` sends the shared prompt meant for the Japanese channel and is not used for this gate.
+Video review is performed in this chat. Show the local final MP4 with `read` (six-frame contact sheet), extract key frames, and ask for a critical review against SPEC.md §3–4, SHORTS_STRATEGY.md and ASK_STUDIO_STRATEGY.md. Save the verdict and adjudication as `out_en/review_chat_<slug>.md`. Do not upload videos to Google AI; existing `review_google_*` files are historical evidence from the retired workflow.
 
-```
-python review_video_local.py out_en/storm_cloud_fv.mp4 --slug storm_cloud --script out_en/storm_cloud_script.md
-python review_video_local.py out_en/storm_cloud_fv.mp4 --dry-run
-```
-
-The reply is saved as `out_en/review_google_video_<slug>_local.md`. Uploading takes a few minutes. The final fact/source check stays manual: open the URLs listed in the script and compare them with the quoted wording.
-
-To ask YouTube Studio's Ask Studio about this channel, use the Chrome profile signed in to **The Detour Lab** and a dedicated bsk session. Confirm the Studio URL contains `UCVaaGEdA388lGHitFY9PNSw` before asking; another Chrome here is signed in to 寄り道ラボ.
-
-```
-bsk session start --scope detour-studio2 --browser <instance-id> --agent-name DetourLab --name "Ask Studio"
-bsk open "https://studio.youtube.com/" --scope detour-studio2
-```
-
-Click `Ask Studio`, type the question in the `質問する` box, click `送信`, wait for the answer, then save it with `bsk observe --json`. The 2026-11-28 run asked eight questions; raw replies are in `out_en/ask_studio_*_raw.txt` and the decisions are in `ASK_STUDIO_STRATEGY.md`.
-
-`ask_studio.py` does not work with the installed `ytkit.review` (no `studio` subcommand; argparse rejects it). Do not use it until that subcommand is implemented.
+Ask Studio decisions from the 2026-11-28 run are recorded in `ASK_STUDIO_STRATEGY.md` and `out_en/ask_studio_*_raw.txt`. bsk is uninstalled, so do not repeat those sessions. `ask_studio.py` is unsupported by the installed `ytkit.review` and remains unused.
 
 ## Video upload
 
@@ -55,11 +39,9 @@ python upload_video.py upload moon --title "Why the Moon looks white #Shorts" --
 
 The API cannot set comment moderation, and the SRT stays an accessibility document rather than a caption track (SPEC §2). A description containing `[VIDEO URL]` is rejected. A resumable upload costs about 1,600 API quota units.
 
-## Daily Google AI video review (23:55 JST)
+## Video review status (2026-11-30)
 
-A scheduled task selects one unreviewed finished video made that day and asks Google AI Mode for a critical format review. `select_video_for_review.py` prints `SELECTED <path>` or `NONE`; it ignores scene clips, derived `*_reviewed.mp4` files, and videos already logged or reviewed that day. The browser work uses bsk only, as described in the personal skill `google-ai-video-review-bsk`. Each run writes a detailed record as `out_en/review_google_<name>.md` and appends one row to `out_en/video_review_log.md`.
-
-The first run reviewed an early build; its findings are in `out_en/review_google_moon.md` and produced the intermediate `out_en/moon_fv_reviewed.mp4`. The canonical upload source `out_en/moon_fv.mp4` was reviewed again on 2026-11-27 and recorded in `out_en/review_google_moon_fv.md`; its adjudication and scheduled upload are in `VIDEO_MOON.md`. Current schedule state is in `out_en/video_review_status.md`. Manual recovery steps are in `out_en/video_review_runbook.md`.
+`select_video_for_review.py` chooses unreviewed finished videos and ignores scene clips, derived `*_reviewed.mp4` files, and videos already logged that day. Reviews happen in chat with local frames; results go to `out_en/review_chat_<slug>.md`, `out_en/video_review_log.md` and `out_en/video_review_status.md`. Historical Google AI records such as `out_en/review_google_moon_fv.md` remain evidence but are no longer produced. Manual recovery is in `out_en/video_review_runbook.md`.
 
 ## What this project is
 
@@ -167,7 +149,7 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 - Sound in water (#25) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-13 21:30 JST release: https://www.youtube.com/shorts/3lhMT4G0qss
 - Dark sky (#26) was uploaded with the YouTube Data API on 2026-11-30 and is private with a 2027-01-15 21:30 JST release: https://www.youtube.com/shorts/FqN4Dqo-dng
 - As of 2026-11-30 there are 25 canonical Shorts on YouTube: 22 scheduled private (including sunset) plus three public launch uploads.
-- The first Short is scheduled for 2026-11-25 21:30 JST: https://youtube.com/shorts/SEPK3A5vXOw?feature=share
+- The first Short went public at 2026-11-25 21:30 JST: https://youtube.com/shorts/SEPK3A5vXOw
 - Title: "Why Is the Ocean Blue? The Real Reason #Shorts"
 - Uploaded with bsk; AI use declared as yes (audio and visual), made-for-kids and paid promotion declared no.
 - The on-screen captions were changed from full narration sentences to two keyword lines before upload. The old file is kept as `out_en/ocean_blue_fv_before_caption_fix.mp4`.
@@ -181,7 +163,7 @@ Manual items for the twenty-two scheduled Shorts (moon 11/30 through sunset 2027
 - Thumbnail design (auto-generated thumbnails are currently enabled)
 - Glass source pages were re-opened directly; original papers behind them were not checked.
 - One hand-drawn thumbnail prototype exists at `out_en/thumbnail_moon_proto.png`; it has not been applied to any video.
-- Studio visual checks were done for the first nine Shorts. For the later twelve IDs they are formally waived in this environment: bsk is uninstalled and the logged-in Chrome cannot expose a CDP endpoint. The API sets `containsSyntheticMedia=True` for every upload, and that API declaration is accepted as sufficient. These IDs are not claimed as visually verified.
+- Studio visual checks were done for the first nine Shorts. For the remaining thirteen currently scheduled Shorts they are formally waived in this environment: bsk is uninstalled and the logged-in Chrome cannot expose a CDP endpoint. The API sets `containsSyntheticMedia=True` for every upload, and that API declaration is accepted as sufficient. These IDs are not claimed as visually verified.
 - Storm-cloud uses AI-generated FreeVideo / MiniMax H3 imagery as the background; arrows, labels and captions are overlays, not the background. Rejected IDs `Np8vrifnwVI`, `peP5Kj8Bik4`, `6xYkj1YvpDA` and `XrXRVg9euD0` were deleted.
 
 ## Naming

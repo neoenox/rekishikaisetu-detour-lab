@@ -3,7 +3,7 @@
 ## Result
 
 - Title: "A Mirror Does Not Swap Left and Right #Shorts" — no question mark. Suggested title used verbatim; the checked number is in the opening sentence instead of the title.
-- Target publication slot: 2026-12-30 21:30 JST. Final build reviewed by parent; upload pending.
+- Uploaded and private, scheduled for 2026-12-30 21:30 JST; video ID `KK4YRyjao7k`.
 - Script: `out_en/mirror_flip_script.md`. Build: `build_mirror_flip.py`.
 - Final file: `out_en/mirror_flip_fv.mp4`.
 

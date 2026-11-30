@@ -3,7 +3,7 @@
 ## Result
 
 - Title: **"Dew Forms When Air Hits Its Dew Point #Shorts"** — suggested title used verbatim, no question mark.
-- Target publication slot: 2027-01-11 21:30 JST. Review requested fixes; revised build pending parent re-review, upload pending.
+- Uploaded and private, scheduled for 2027-01-11 21:30 JST; video ID `cMay7_cKSvI` (https://www.youtube.com/shorts/cMay7_cKSvI).
 - File: `out_en/dew_point_fv.mp4`. Build: `build_dew_point.py`. Script: `out_en/dew_point_script.md`. Description / disclosure drafts: `out_en/dew_point_description.md`, `out_en/dew_point_disclosure.md`.
 - Narration: 93 words, local Kokoro-82M `af_heart` at speed 0.90. Music: 魔王魂 "Piano 12" at 0.06 volume, not synthetic.
 - Background: seven frames from a purpose-made AI-generated FreeVideo / MiniMax H3 macro dew-on-grass clip in `assets/ai_dew_point/`; the earlier fog clip was removed after review. Heading/source cards, droplet markers, arrows, labels, the can-say split and two-line keyword captions are overlays on those frames. No vector artwork, hand-drawn scenery, photo, stock image or real footage is background.

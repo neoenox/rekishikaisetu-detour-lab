@@ -2,7 +2,7 @@
 
 ## Result
 
-- Working title: **"Fog Is a Cloud You Can Walk Through #Shorts"** (no question mark). Final build reviewed by parent; upload pending for the 2027-01-01 21:30 JST slot.
+- Working title: **"Fog Is a Cloud You Can Walk Through #Shorts"** (no question mark). Uploaded and private, scheduled for the 2027-01-01 21:30 JST slot; video ID `FLRw2FsLUmA`.
 - File: `out_en/fog_cloud_fv.mp4`. Build: `build_fog_cloud.py`. Script: `out_en/fog_cloud_script.md`. Description / disclosure drafts: `out_en/fog_cloud_description.md`, `out_en/fog_cloud_disclosure.md`.
 - Narration: 87 words, local Kokoro-82M `af_heart` at speed 0.88. Music: 魔王魂 "Piano 12" at 0.06 volume, not synthetic.
 - Background: seven frames extracted from one purpose-made AI fog clip generated with FreeVideo (MiniMax H3) in `assets/ai_fog_cloud/fv_clip.mp4`. Heading/source cards, arrows, label dots, can-say / cannot-say panels and two-line keyword captions are overlays on those frames. No vector artwork, photo, stock image or real footage is background.

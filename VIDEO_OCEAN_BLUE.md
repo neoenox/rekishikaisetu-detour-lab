@@ -1,6 +1,6 @@
 # Produced Short — "Why does the ocean look blue?"
 
-Status: built and machine-checked on 2026-11-24/25. Adopted: Kokoro `af_heart` voice (Apache 2.0) with FreeVideo ocean clips as background. The final file is `out_en/ocean_blue_fv.mp4`. Scheduled for 2026-11-25 21:30 JST at https://youtube.com/shorts/SEPK3A5vXOw?feature=share . Not reviewed in Google AI mode; still needs a full listen and a real-device smartphone check.
+Status: built and machine-checked on 2026-11-24/25. Adopted: Kokoro `af_heart` voice (Apache 2.0) with FreeVideo ocean clips as background. The final file is `out_en/ocean_blue_fv.mp4`. Public since 2026-11-25 21:30 JST (publish time verified with the YouTube Data API on 2026-11-28) at https://youtube.com/shorts/SEPK3A5vXOw?feature=share . The AI/video review and the full-listen and real-device smartphone checks are complete.
 
 ## Files
 

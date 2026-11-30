@@ -3,7 +3,7 @@
 ## Result
 
 - Working title: "Lightning Beats Its Thunder to You #Shorts" — no question mark; gap/contradiction pattern. The reviewer's question-mark suggestion was rejected under `SPEC.md` §3 and `SHORTS_STRATEGY.md`.
-- Target slot: 2026-12-23 21:30 JST. Final build (34.506 s) reviewed by parent; upload pending. Not committed by this build.
+- Uploaded and private, scheduled for 2026-12-23 21:30 JST; video ID `pM_lwGot83c`. Not committed by this build.
 - File: `out_en/lightning_thunder_fv.mp4` — 34.600 s, 1080x1920, 24 fps, H.264/AAC, 830 video frames, 1,691,534 bytes. This is the final rebuilt cut using the generated lightning background.
 - Script: `out_en/lightning_thunder_script.md`. Description: `out_en/lightning_thunder_description.md`. Declaration draft: `out_en/lightning_thunder_disclosure.md`. Build: `build_lightning_thunder.py`.
 - Derived files: `out_en/lightning_thunder.srt`, `lightning_thunder_scene1-7.wav`, `lightning_thunder_narration.wav`, `lightning_thunder_scene_starts.json`, `lightning_thunder_overlay1-7.png`, `lightning_thunder_list.txt`, QC stills `lightning_thunder_qc*.png`.
