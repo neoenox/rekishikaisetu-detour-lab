@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-02",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "A massive thunderstorm cloud towering into the stratosphere, dark anvil top spreading, overshooting tops bubbling, violent convection, cinematic lighting, 8k, photorealistic",
+      "seed": 20271201,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "73973c7d-7287-499e-9b11-4afefa2e436d",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-02\\26e3b403176a4895966a6c4c82bad18b\\video.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "Inside a thunderstorm: powerful updraft core, warm moist air rocketing upward, condensing water droplets, turbulent motion, dramatic lighting, 8k, photorealistic",
+      "seed": 20271202,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "817f3e92-3dd5-4958-86a5-90d191747aac",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-02\\0d8c55f747544dfd8f5806b254f38855\\video.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "Thunderstorm cloud top at 12-18 km altitude, anvil spreading at tropopause boundary, cirrus clouds fanning out, edge of space visible, 8k, photorealistic",
+      "seed": 20271203,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "cb3bd8c4-e290-47a1-9e23-91ef0a6ac8ea",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-02\\7eba8ef975c3460498f88f41b04c88fc\\video.mp4"
+    }
+  ],
+  "result": "in_progress"
+}
