@@ -1,11 +1,6 @@
 """Build the Short: dew forms when a cool surface brings air to its dew point.
 
-Narration: local Kokoro-82M ``af_heart``. Background: seven frames from one
-AI-generated FreeVideo / MiniMax H3 dew-on-grass clip in ``assets/ai_dew_point/``.
-Heading/source cards, arrows, labels, the can-say split and two-line keyword
-captions are overlays on those AI frames; no vector artwork, hand-drawn scenery,
-photo, stock image or real footage is the background. Music: 魔王魂 "Piano 12"
-at 0.06 volume, not synthetic.
+Narration: local Kokoro-82M ``af_heart``. The background layer must be moving AI-generated video: one distinct ``clipN.mp4`` per scene. The ``bgN.png`` files are only sample frames for the distinctness gate, never the on-screen background. The current seven frames in ``assets/ai_dew_point/`` come from one clip and fail the no-reuse audit, so a compliant rebuild needs distinct moving clips. Heading/source cards, arrows, labels, the can-say split and two-line keyword captions are transparent overlays; no vector artwork, hand-drawn scenery, photo, stock image or real footage is the background. Music: 魔王魂 "Piano 12" at 0.06 volume, not synthetic.
 
 Sources opened directly with ``read`` on 2026-11-30:
   NOAA / National Weather Service, Central Illinois, "Severe Weather Topics,
@@ -19,7 +14,7 @@ Sources opened directly with ``read`` on 2026-11-30:
       https://forecast.weather.gov/glossary.php?word=DEW
 
 Script: out_en/dew_point_script.md
-Target slot: 2027-01-11 21:30 JST. This build does not upload or schedule.
+Target slot: 2027-03-01 21:30 JST (held for the background rebuild). This build does not upload or schedule.
 
 Optional commands (run in this order):
   PYTHONPATH=E:\\yt-shorts-kit python build_dew_point.py --generate-bg
@@ -27,13 +22,14 @@ Optional commands (run in this order):
   PYTHONPATH=E:\\yt-shorts-kit python build_dew_point.py
 """
 import json
-import shutil
 import subprocess
 import sys
 import wave
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+from check_backgrounds import assert_distinct_backgrounds
+from background_generator import generate_backgrounds
 
 from detour_ffmpeg import ffmpeg as _ffmpeg
 FFMPEG = _ffmpeg()
@@ -41,7 +37,6 @@ FFMPEG = _ffmpeg()
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out_en"
 AI_BG = ROOT / "assets" / "ai_dew_point"
-FV_OUTPUT = Path(r"E:\FreeVideo\runtime\ComfyUI\output")
 W, H, FPS = 1080, 1920, 24
 
 MODEL = ROOT / "assets" / "tts" / "kokoro" / "kokoro-v1.0.int8.onnx"
@@ -49,16 +44,16 @@ VOICES = ROOT / "assets" / "tts" / "kokoro" / "voices-v1.0.bin"
 VOICE_NAME = "af_heart"
 LANG = "en-us"
 SPEED = 0.90
-FRAME_TIMES = [0.2, 0.7, 1.2, 1.7, 2.2, 2.7, 3.2]
-# One low-memory one-pass FreeVideo profile only: 320x576, 4 s, 4 steps.
-AI_SEED = 20270112
-AI_PROMPT = (
-    "vertical 9:16 cinematic extreme close-up of dew droplets on green grass "
-    "blades at dawn, many tiny clear water beads clinging to cool green blades, "
-    "shallow depth of field, soft cool morning light, blurred green background, "
-    "calm still camera, no people, no animals, no text, no letters, no watermark, "
-    "no logos, no rain, no forest path, no fog"
-)
+AI_PROMPTS = [
+    "vertical 9:16 macro close-up of dew droplets on tall green grass blades at dawn, low angle along the blades, soft cool backlight, blurred green field, calm still camera, no people, no animals, no text, no watermark",
+    "vertical 9:16 wide low-angle view of a dew-covered lawn at sunrise, long shadows across many grass tips, pale gold light, thin mist near the ground, no people, no text, no watermark",
+    "vertical 9:16 extreme close-up of one large dew drop hanging from a grass tip, dark green blurred field behind, cool morning light, no people, no text, no watermark",
+    "vertical 9:16 side view of several grass blades beaded with tiny water drops, strong side lighting, deep green and silver tones, no people, no text, no watermark",
+    "vertical 9:16 top-down macro of wet grass blades crossing diagonally, many small droplets, cool blue-green color, soft focus edges, no people, no text, no watermark",
+    "vertical 9:16 close-up of droplets reflecting a pale sky on bent grass blades, warm dawn light from the left, dark foreground, no people, no text, no watermark",
+    "vertical 9:16 wide sunrise field of dew-covered grass, low horizon and soft golden sky, delicate mist, calm still camera, no people, no text, no watermark",
+]
+AI_SEEDS = [20271101, 20271102, 20271103, 20271104, 20271105, 20271106, 20271107]
 
 SCENES = [
     {"narr": "Grass does not leak water. Dew comes from air. National Weather Service: air at fifteen degrees Celsius cools to five.",
@@ -108,16 +103,39 @@ def fit_text(d, text, x, y, size, variation, fill, max_w, center=False, stroke=0
            stroke_width=stroke, stroke_fill=(2, 18, 45, 255))
 
 
-def ai_background(idx):
-    path = AI_BG / f"bg{idx}.png"
-    if not path.exists():
-        raise FileNotFoundError(
-            f"missing AI background frame: {path}. Run --generate-bg first; "
-            "no vector or photo substitute is allowed."
-        )
-    img = Image.open(path).convert("RGBA").resize((W, H), Image.LANCZOS)
+def overlay_base():
+    """Transparent overlay; the moving AI clip is the background layer (SPEC.md §4)."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     shade = Image.new("RGBA", (W, H), (4, 16, 38, 66))
     return Image.alpha_composite(img, shade)
+
+
+def ensure_scene_clips(count):
+    """Each scene needs its own moving clip; bgN.png are only gate samples."""
+    for i in range(1, count + 1):
+        clip = AI_BG / f"clip{i}.mp4"
+        if not clip.is_file():
+            raise FileNotFoundError(
+                f"missing moving AI background clip: {clip}. Run --generate-bg first; "
+                "a still frame cannot be a background (SPEC.md §4)."
+            )
+
+
+def render_scene(clip_idx, length, overlay, scene_out):
+    """Composite one scene's moving clip under its transparent text overlay."""
+    clip = AI_BG / f"clip{clip_idx}.mp4"
+    if not clip.is_file():
+        raise FileNotFoundError(f"missing moving AI background clip: {clip}")
+    cmd = [
+        FFMPEG, "-y", "-stream_loop", "-1", "-i", str(clip),
+        "-i", str(overlay),
+        "-filter_complex",
+        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        f"fps={FPS},trim=duration={length:.3f}[bg];[bg][1:v]overlay=0:0[v]",
+        "-map", "[v]", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+        "-r", str(FPS), str(scene_out),
+    ]
+    subprocess.run(cmd, check=True, capture_output=True)
 
 
 def arrow(d, p1, p2, color, width=12, head=26):
@@ -206,10 +224,8 @@ DRAW = {"hook": draw_hook, "vapor": draw_vapor, "rh": draw_rh, "mirror": draw_mi
 
 
 def draw_scene_image(scene, path):
-    idx = {"hook": 1, "vapor": 2, "rh": 3, "mirror": 4,
-           "split": 5, "final": 6, "finalcard": 7}
     kind = scene["kind"]
-    img = ai_background(7 if kind == "finalcard" else idx[kind])
+    img = overlay_base()
     d = ImageDraw.Draw(img, "RGBA")
     DRAW["final" if kind == "finalcard" else kind](d)
     d.rounded_rectangle([70, 110, W - 70, 430], radius=36, fill=(2, 18, 45, 210))
@@ -290,74 +306,17 @@ def make_srt(starts, duration):
     (OUT / "dew_point.srt").write_text("\n".join(lines), encoding="utf8")
 
 
-def extract_frames(dest):
-    AI_BG.mkdir(parents=True, exist_ok=True)
-    for idx, t in enumerate(FRAME_TIMES, 1):
-        target = AI_BG / f"bg{idx}.png"
-        cmd = [FFMPEG, "-y", "-ss", f"{t:.2f}", "-i", str(dest),
-               "-frames:v", "1", "-vf", f"scale={W}:{H}", str(target)]
-        subprocess.run(cmd, check=True, capture_output=True)
-    print("AI_CLIP", dest)
-    print("AI_FRAMES", [str(AI_BG / f"bg{i}.png") for i in range(1, 8)])
-
-
 def generate_background():
-    """Queue exactly one low-memory FreeVideo dew-on-grass clip; no fallback."""
-    sys.path.insert(0, r"E:\yt-shorts-kit")
-    from ytkit import freevideo
-    AI_BG.mkdir(parents=True, exist_ok=True)
-    # Remove old fog-derived assets so a failure cannot silently reuse them.
-    old_assets = [AI_BG / "dew_point_clip.mp4", AI_BG / "generation_record.json"]
-    old_assets += [AI_BG / f"bg{i}.png" for i in range(1, 8)]
-    for old in old_assets:
-        if old.exists():
-            old.unlink()
-    record = {"date": "2026-11-30", "prompt": AI_PROMPT, "seed": AI_SEED,
-              "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
-              "queue_before": None, "prompt_id": None, "status": None,
-              "clip": None, "error": None}
-    running, pending = freevideo.queue_state()
-    record["queue_before"] = [running, pending]
-    print("QUEUE_BEFORE", running, pending)
-    if running or pending:
-        message = f"FreeVideo queue busy ({running} running, {pending} pending); no job submitted"
-        record["error"] = message
-        (AI_BG / "generation_record.json").write_text(json.dumps(record, indent=2), encoding="utf8")
-        raise RuntimeError(message)
-    graph = freevideo.graph(AI_PROMPT, 320, 576, 4.0, seed=AI_SEED,
-                            quality="fastest", base_steps=4)
-    response = freevideo.post("/prompt", {"prompt": graph}, timeout=90)
-    pid = response.get("prompt_id")
-    record["prompt_id"] = pid
-    if not pid:
-        message = f"FreeVideo did not return a prompt id: {response}"
-        record["error"] = message
-        (AI_BG / "generation_record.json").write_text(json.dumps(record, indent=2), encoding="utf8")
-        raise RuntimeError(message)
-    print("PROMPT_ID", pid)
-    entry, status = freevideo.wait(pid, limit=1800, poll=15)
-    record["status"] = status
-    if entry is None:
-        message = f"FreeVideo generation failed: {status}; no fallback will be used"
-        record["error"] = message
-        (AI_BG / "generation_record.json").write_text(json.dumps(record, indent=2), encoding="utf8")
-        raise RuntimeError(message)
-    clip = freevideo.video_of(entry, output_root=FV_OUTPUT)
-    if clip is None or not Path(clip).exists():
-        message = f"FreeVideo produced no mp4: status={status}, outputs={entry.get('outputs')}"
-        record["error"] = message
-        (AI_BG / "generation_record.json").write_text(json.dumps(record, indent=2), encoding="utf8")
-        raise RuntimeError(message)
-    dest = AI_BG / "dew_point_clip.mp4"
-    shutil.copyfile(clip, dest)
-    extract_frames(dest)
-    record["clip"] = str(dest)
-    (AI_BG / "generation_record.json").write_text(json.dumps(record, indent=2), encoding="utf8")
-    print("BACKGROUND_NEW", dest, "from", clip)
-    print("GENERATION_RECORD", record)
+    """Generate seven distinct moving AI clips and their gate sample frames."""
+    entries = generate_backgrounds(AI_PROMPTS, AI_SEEDS, AI_BG, FFMPEG)
+    print("BACKGROUND_CLIPS", [str(AI_BG / f"clip{i}.mp4") for i in range(1, 8)])
+    print("GENERATION_RECORD", str(AI_BG / "generation_record.json"))
+    return entries
 
 
 def build():
+    assert_distinct_backgrounds([AI_BG / f"bg{i}.png" for i in range(1, 8)])
+    ensure_scene_clips(7)
     audio, starts, duration = make_audio()
     make_srt(starts, duration)
     ends = list(starts[1:]) + [duration]
@@ -367,18 +326,22 @@ def build():
             raise RuntimeError(f"scene {i} length {length:.3f}s outside 3-9s")
     final_at = starts[5] + 1.8
     assert starts[5] < final_at < duration
-    final_card = OUT / "dew_point_overlay7.png"
-    draw_scene_image(dict(FINAL_CARD, kind="finalcard"), final_card)
-    lines = []
+    scene_videos = []
     for i, scene in enumerate(SCENES):
-        img = OUT / f"dew_point_overlay{i + 1}.png"
-        draw_scene_image(scene, img)
+        overlay = OUT / f"dew_point_overlay{i + 1}.png"
+        draw_scene_image(scene, overlay)
+        scene_out = OUT / f"dew_point_scene{i + 1}.mp4"
         if i + 1 < len(SCENES):
-            lines += [f"file '{img}'", f"duration {ends[i] - starts[i]:.3f}"]
+            render_scene(i + 1, ends[i] - starts[i], overlay, scene_out)
         else:
-            lines += [f"file '{img}'", f"duration {final_at - starts[i]:.3f}",
-                      f"file '{final_card}'", f"duration {ends[i] - final_at:.3f}"]
-    lines.append(f"file '{final_card}'")
+            render_scene(i + 1, final_at - starts[i], overlay, scene_out)
+            final_overlay = OUT / "dew_point_overlay7.png"
+            draw_scene_image(dict(FINAL_CARD, kind="finalcard"), final_overlay)
+            final_scene = OUT / "dew_point_scene7.mp4"
+            render_scene(7, ends[i] - final_at, final_overlay, final_scene)
+            scene_videos.append(final_scene)
+        scene_videos.append(scene_out)
+    lines = [f"file '{p}'" for p in scene_videos]
     (OUT / "dew_point_list.txt").write_text("\n".join(lines), encoding="utf8")
 
     bgm = ROOT / "assets" / "bgm_maou" / "maou_bgm_piano12.mp3"

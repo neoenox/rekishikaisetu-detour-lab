@@ -1,8 +1,6 @@
 """Build the Short: what really happens inside a storm cloud.
 
-Narration: local Kokoro-82M `af_heart`. Visuals: purpose-drawn Pillow diagrams.
-No FreeVideo clip, AI-generated image, real footage or photo is used. Music:
-魔王魂 "Piano 12" at 0.06 volume.
+Narration: local Kokoro-82M `af_heart`. The background layer must be moving AI-generated video: one distinct `clipN.mp4` per scene. The `bgN.png` files are only sample frames for the distinctness gate, never the on-screen background. The current `assets/ai_storm/bg1-6.png` come from one clip and fail the no-reuse audit, so a compliant rebuild needs distinct moving clips. Text and small arrows are transparent overlays, not the background. Music: 魔王魂 "Piano 12" at 0.06 volume.
 
 Sources opened directly on 2026-11-28:
   UCAR Center for Science Education, Thunderstorms
@@ -13,13 +11,17 @@ Sources opened directly on 2026-11-28:
       https://www.noaa.gov/jetstream/ll-h2ocontent
 Script: out_en/storm_cloud_script.md
 This cut is the single 25-28 s length test allowed by ASK_STUDIO_STRATEGY.md.
+Replacement slot: 2027-03-01 21:30 JST (held pending the background rebuild). This build does not upload or schedule.
 """
 import json
+import sys
 import subprocess
 import wave
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+from check_backgrounds import assert_distinct_backgrounds
+from background_generator import generate_backgrounds
 
 from detour_ffmpeg import ffmpeg as _ffmpeg
 FFMPEG = _ffmpeg()
@@ -34,6 +36,15 @@ VOICES = ROOT / "assets" / "tts" / "kokoro" / "voices-v1.0.bin"
 VOICE_NAME = "af_heart"
 LANG = "en-us"
 SPEED = 0.88
+STORM_PROMPTS = [
+    "vertical 9:16 cinematic wide view of a dark supercell thundercloud over a flat prairie at dusk, a tiny distant person standing in the field, low horizon, dramatic blue-grey light, no text, no watermark",
+    "vertical 9:16 extreme close-up of a turbulent dark cloud wall rotating above, heavy layers and a soft rain shaft, no ground, no people, no text, no watermark",
+    "vertical 9:16 low-angle view looking straight up into a towering storm cloud column, broad grey updraft shape, faint lightning inside, no people, no text, no watermark",
+    "vertical 9:16 storm base with a dense rain shaft falling over dark fields, distant hills, cool blue light, no people, no text, no watermark",
+    "vertical 9:16 close-up of swelling cumulonimbus towers lit from behind by late sun, silver edges, deep shadows, no ground, no people, no text, no watermark",
+    "vertical 9:16 cinematic fading supercell at twilight over an empty field, a tiny distant person at the edge of the frame, warm horizon glow, no text, no watermark",
+]
+STORM_SEEDS = [20271201, 20271202, 20271203, 20271204, 20271205, 20271206]
 
 SCENES = [
     {"narr": "A supercell can look calm while its updraft reaches 280 kilometers per hour.",
@@ -77,13 +88,39 @@ def fit_text(d, text, x, y, size, variation, fill, max_w, center=False, stroke=0
            stroke_fill=(2, 18, 45, 255))
 
 
-def ai_background(idx):
-    path = AI_BG / f"bg{idx}.png"
-    if not path.exists():
-        raise FileNotFoundError(f"missing AI background frame: {path}")
-    img = Image.open(path).convert("RGBA").resize((W, H), Image.LANCZOS)
+def overlay_base():
+    """Transparent overlay; the moving AI clip is the background layer (SPEC.md §4)."""
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     shade = Image.new("RGBA", (W, H), (3, 18, 44, 60))
     return Image.alpha_composite(img, shade)
+
+
+def ensure_scene_clips(count):
+    """Each scene needs its own moving clip; bgN.png are only gate samples."""
+    for i in range(1, count + 1):
+        clip = AI_BG / f"clip{i}.mp4"
+        if not clip.is_file():
+            raise FileNotFoundError(
+                f"missing moving AI background clip: {clip}. Run --generate-bg first; "
+                "a still frame cannot be a background (SPEC.md §4)."
+            )
+
+
+def render_scene(clip_idx, length, overlay, scene_out):
+    """Composite one scene's moving clip under its transparent text overlay."""
+    clip = AI_BG / f"clip{clip_idx}.mp4"
+    if not clip.is_file():
+        raise FileNotFoundError(f"missing moving AI background clip: {clip}")
+    cmd = [
+        FFMPEG, "-y", "-stream_loop", "-1", "-i", str(clip),
+        "-i", str(overlay),
+        "-filter_complex",
+        f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+        f"fps={FPS},trim=duration={length:.3f}[bg];[bg][1:v]overlay=0:0[v]",
+        "-map", "[v]", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+        "-r", str(FPS), str(scene_out),
+    ]
+    subprocess.run(cmd, check=True, capture_output=True)
 
 def arrow(d, p1, p2, color, width=12, head=26):
     d.line([p1, p2], fill=color, width=width)
@@ -149,9 +186,7 @@ DRAW = {"calm": draw_calm, "cell": draw_cell, "speed": draw_speed,
 
 
 def draw_scene_image(scene, path):
-    idx = {"calm": 1, "cell": 2, "speed": 3, "hold": 4,
-           "summary": 5, "final": 6}[scene["kind"]]
-    img = ai_background(idx)
+    img = overlay_base()
     d = ImageDraw.Draw(img, "RGBA")
     DRAW[scene["kind"]](d)
     d.rounded_rectangle([70, 110, W - 70, 430], radius=36, fill=(2, 18, 45, 205))
@@ -227,24 +262,38 @@ def make_srt(starts, duration):
     (OUT / "storm_cloud.srt").write_text("\n".join(lines), encoding="utf8")
 
 
+def generate_background():
+    """Generate six distinct moving AI clips and their gate sample frames."""
+    entries = generate_backgrounds(STORM_PROMPTS, STORM_SEEDS, AI_BG, FFMPEG)
+    print("BACKGROUND_CLIPS", [str(AI_BG / f"clip{i}.mp4") for i in range(1, 7)])
+    print("GENERATION_RECORD", str(AI_BG / "generation_record.json"))
+    return entries
+
+
 def build():
+    assert_distinct_backgrounds([AI_BG / f"bg{i}.png" for i in range(1, 7)])
+    ensure_scene_clips(6)
     audio, starts, duration = make_audio()
     make_srt(starts, duration)
     ends = list(starts[1:]) + [duration]
     final_at = starts[4] + 1.8
     assert starts[4] < final_at < duration
-    final_card = OUT / "storm_cloud_overlay6.png"
-    draw_scene_image(FINAL_CARD, final_card)
-    lines = []
+    scene_videos = []
     for i, scene in enumerate(SCENES):
-        img = OUT / f"storm_cloud_overlay{i + 1}.png"
-        draw_scene_image(scene, img)
+        overlay = OUT / f"storm_cloud_overlay{i + 1}.png"
+        draw_scene_image(scene, overlay)
+        scene_out = OUT / f"storm_cloud_scene{i + 1}.mp4"
         if i + 1 < len(SCENES):
-            lines += [f"file '{img}'", f"duration {ends[i] - starts[i]:.3f}"]
+            render_scene(i + 1, ends[i] - starts[i], overlay, scene_out)
         else:
-            lines += [f"file '{img}'", f"duration {final_at - starts[i]:.3f}",
-                      f"file '{final_card}'", f"duration {ends[i] - final_at:.3f}"]
-    lines.append(f"file '{final_card}'")
+            render_scene(i + 1, final_at - starts[i], overlay, scene_out)
+            final_overlay = OUT / "storm_cloud_overlay6.png"
+            draw_scene_image(FINAL_CARD, final_overlay)
+            final_scene = OUT / "storm_cloud_scene6.mp4"
+            render_scene(6, ends[i] - final_at, final_overlay, final_scene)
+            scene_videos.append(final_scene)
+        scene_videos.append(scene_out)
+    lines = [f"file '{p}'" for p in scene_videos]
     (OUT / "storm_cloud_list.txt").write_text("\n".join(lines), encoding="utf8")
 
     bgm = ROOT / "assets" / "bgm_maou" / "maou_bgm_piano12.mp3"
@@ -270,4 +319,7 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    if "--generate-bg" in sys.argv:
+        generate_background()
+    else:
+        build()
