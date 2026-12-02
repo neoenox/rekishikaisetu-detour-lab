@@ -46,7 +46,7 @@ def reviewed_today(stem: str, today: str) -> bool:
         if name.endswith("_raw.txt"):
             if artifact_date(path) == today:
                 return True
-        elif today in path.read_text(encoding="utf8"):
+        elif name == f"review_google_{stem}_{today}.md" or today in path.read_text(encoding="utf8"):
             return True
     return False
 

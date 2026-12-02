@@ -2,6 +2,8 @@
 
 An independent English-language explainer channel. This is a separate project from the Japanese channel "寄り道ラボ" (`E:\rekishikaisetu-honnoji`). It has its own directory, assets, voice, and build scripts. No file in the Japanese project is modified by this work.
 
+Shared production norms: `E:\yt-shorts-kit\docs\VIDEO_PRODUCTION_STANDARD.md` is the master document. Channel-specific rules stay in `SPEC.md` and `channel.toml`.
+
 Build scripts use `detour_ffmpeg.py`, which resolves ffmpeg through `ytkit.ffmpeg_tools` in `E:\yt-shorts-kit`. The voice (Kokoro / Piper) and subtitle text stay local to this project.
 
 ## Script review
