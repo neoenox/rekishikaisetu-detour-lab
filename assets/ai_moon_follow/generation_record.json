@@ -1,0 +1,14 @@
+{
+  "attempt": "moon_follow_only",
+  "seed": 20270122,
+  "prompt": "vertical 9:16 cinematic deep blue night sky, many small sharp stars, faint milky way haze, a calm dark sky with no Moon in frame, still camera, no horizon, no people, no text, no letters, no watermark, no logos, no buildings",
+  "profile": "320x576, 4.0 s, fastest, 4 steps",
+  "queue_state": null,
+  "prompt_id": null,
+  "status": null,
+  "result": "fallback_reused",
+  "reason": "<urlopen error [WinError 10061] \u5bfe\u8c61\u306e\u30b3\u30f3\u30d4\u30e5\u30fc\u30bf\u30fc\u306b\u3088\u3063\u3066\u62d2\u5426\u3055\u308c\u305f\u305f\u3081\u3001\u63a5\u7d9a\u3067\u304d\u307e\u305b\u3093\u3067\u3057\u305f\u3002>",
+  "fallback_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_star_twinkle\\star_twinkle_clip.mp4",
+  "copied_to": "E:\\rekishikaisetu-detour-lab\\assets\\ai_moon_follow\\moon_follow_reused_clip.mp4",
+  "deviation": "One low-memory FreeVideo job could not be submitted; an already checked AI-generated FreeVideo / MiniMax H3 star-field clip was reused. No vector art, photo, stock image or real footage was used."
+}

@@ -2,7 +2,7 @@
 
 ## 結論
 
-次にやるのは、深海の新版IDの確定と、その後の説明文リンクの追加。公開順の backlog は ocean → sunset → clouds → deepsea → ocean のループ。
+公開順の backlog は ocean → clouds → deepsea → ocean のループ。sunset は 2027-01-18 まで private なので回遊チェーンからは外す。
 
 Studio には Shorts 用の関連動画／終了画面の設定が見つからず、再生リスト「The Detour Lab — Shorts」（公開日：古い順）を作成したものの、1本目の加入状態を UI で確認できなかった。回遊の主手段は説明文の `Next:` 行にする。
 
@@ -10,7 +10,7 @@ Studio には Shorts 用の関連動画／終了画面の設定が見つから�
 
 | 担当 | 結論 |
 | --- | --- |
-| evidence | まず深海の新版IDを確定させる。リンク順は ocean → sunset → clouds → deepsea → ocean |
+| evidence | リンク順は ocean → clouds → deepsea → ocean。sunset は公開後に組み込む |
 | credits | 予約済み説明文は今は触らず、IDと再生リスト加入を確認してから公開後に1行だけ足す |
 | techqc | UI 側は一覧エラーと検索ref未取得が続く。回遊は説明文リンクで実現するのが先 |
 | display | 説明文のリンクが確実。4本すべての "[VIDEO URL]" プレースホルダを確認すること |
@@ -20,11 +20,11 @@ Studio には Shorts 用の関連動画／終了画面の設定が見つから�
 
 各動画の説明文から "[VIDEO URL]" を消し、"Next: [URL]" 1行に置き換えて YouTube に保存した。保存後、保存ボタンが無効になることを確認済み。
 
-- ocean blue → sunset: https://youtube.com/shorts/TIZC-zpz4Xc
+- ocean blue → clouds: https://youtube.com/shorts/pp5UjX3HSPQ
 - sunset → clouds: https://youtube.com/shorts/pp5UjX3HSPQ
 - clouds → rainbow: https://youtube.com/shorts/TtA1aMXxEIM（5本目を追加したので更新）
 - rainbow → ocean blue: https://youtube.com/shorts/SEPK3A5vXOw
-- deepsea → ocean blue: 未設定（新版IDが取れたら設定する）
+- deepsea → ocean blue: https://youtube.com/shorts/SEPK3A5vXOw
 
 ## 残る作業
 
@@ -37,3 +37,12 @@ Studio には Shorts 用の関連動画／終了画面の設定が見つから�
 - 全員の意見は「ID確定」と「説明文リンク」に分かれたが、リンクには相手先のIDが要るので実は同一の流れ
 - Studio の一覧エラーが予約データそのものに及ぶかは判断材料がなく、未確認
 - 今回の議論で team は解散
+
+## Public snapshot (2026-11-30)
+
+- ocean blue `SEPK3A5vXOw`: 43 public views
+- clouds `pp5UjX3HSPQ`: 15 public views
+- deep sea `wGuQ63JNCLk`: 386 public views (canonical; duplicate `Mt3G67V7xGI` was set private on 2026-11-30 per Ask Studio guidance)
+- sunset `TIZC-zpz4Xc`: private; no public page metrics
+
+Public watch pages expose view count only. Average view duration, stayed-to-watch percentage and 16/24 h retention require YouTube Studio/Analytics, which is currently blocked: bsk is uninstalled and the logged-in Chrome cannot expose a CDP endpoint on this machine. Record these views as a partial signal, not a retention result.

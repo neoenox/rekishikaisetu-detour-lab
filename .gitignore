@@ -13,6 +13,14 @@ __pycache__/
 # Local outputs
 out_en/*
 !out_en/review_*.md
+!out_en/video_review_log.md
+!out_en/video_review_status.md
+!out_en/video_review_runbook.md
+!out_en/upload_ids.json
+!out_en/public_view_log.md
+!out_en/review_chat_*.md
+!out_en/ask_studio_next_raw.txt
+!out_en/ocean_blue_description.md
 
 # TTS models and large assets (downloaded separately)
 assets/tts/
@@ -22,3 +30,4 @@ assets/branding/
 # Local environment
 .venv/
 .DS_Store
+secrets/

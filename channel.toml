@@ -9,6 +9,9 @@ about = "The Detour Lab checks the things you think you know, using real sources
 language = "en"
 category = "Education"
 
+[youtube]
+channel_id = "UCVaaGEdA388lGHitFY9PNSw"
+
 [voice]
 # Adopted for the final video: Kokoro af_heart (Kokoro-82M), Apache 2.0.
 # Piper en_US-kristin-medium (public domain, LibriVox recordings) is an earlier draft only.

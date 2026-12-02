@@ -28,7 +28,7 @@ Status: design complete on 2026-11-24. Items marked OPEN need a decision before 
 
 ## 3. Episode structure
 
-1. First 0–3 seconds: state the common belief. Do not open with a question.
+1. First 0–3 seconds: state the common belief as a contradiction. Do not open with a question. If a source checked for this episode gives a number, put that number in the opening line. Do not add a number that the sources do not give. This rule was adopted on 2026-11-27 from the competitor scan (`SHORTS_STRATEGY.md`). From 2026-11-28, drop the "you may have heard" preamble: put the contradiction and the checked number in the same first sentence, and test a second hook at about 10 seconds, recording the 16–24 h result (`ASK_STUDIO_STRATEGY.md`). A 25–28 second episode is a test exception only; 30–45 seconds remains the rule.
 2. Within 8 seconds: point to the answer's direction.
 3. Body: at most three claims. Each claim names its source.
 4. Last scene: separate "what we can say" from "what we cannot say yet".
@@ -41,6 +41,7 @@ Status: design complete on 2026-11-24. Items marked OPEN need a decision before 
 - If the original paper was not checked, write "We did not check the original paper."
 - If a number is calculated by us, write "Our calculation".
 - If an image or video is AI-generated, say so. For a still image write "This is an illustration, not a real photo." For video write "This is AI-generated video, not real footage."
+- Background-media rule (adopted 2026-11-28): only AI-generated clips and AI-generated still images may be used as the background layer. Hand-drawn or Pillow scenery, real footage, photos and stock images are not permitted as background. Heading/source cards, arrows, labels and two-line keyword captions are overlays, not background media, and remain allowed. FreeVideo generation is serialized: check `ytkit.freevideo.queue_state()` before submitting one job at a time; on a RAM-guard failure, reuse an already-checked AI-generated asset and record the deviation, never vector art. This rule applies to new builds; the nine already scheduled at adoption are grandfathered because replacing their media would change video IDs and publication slots.
 - For news, write the full date and "Information as of YYYY-MM-DD".
 - Corrections go in the description and, if needed, a pinned comment.
 
@@ -57,6 +58,7 @@ Voice candidates to evaluate before production:
 | Vocana + VOICEVOX (English through a Japanese voice bank) | License of both tools, intelligibility at normal speed |
 
 Decision recorded: Kokoro `af_heart`; the license URL is in `channel.toml` and the credit line is in `ABOUT.md` and `DESCRIPTION_TEMPLATE.md`.
+- TTS pronunciation rule: spell out acronyms in narration text when Kokoro is likely to misread them (for example "the United States Geological Survey", "the European Space Agency", "NOAA's satellite service" instead of "NESDIS"). Source tables may keep the official acronym. Re-synthesize only the affected scene and fit it to the original span.
 
 Music: 魔王魂 "Piano 12" (https://maou.audio/), the same track as the Japanese channel, used at low volume. License checked on the official site on 2026-11-24: commercial use OK, modification OK, no permission or report needed; credit "音楽：魔王魂" is sufficient. AI arrangement and training are prohibited; neither was done.
 
@@ -149,6 +151,10 @@ Every reused source URL must be opened again and its wording confirmed before an
 - [ ] Fonts chosen, license URL recorded
 - [ ] Source URLs for the episode opened and confirmed
 - [ ] Script follows the episode structure in section 3
+- [ ] Opening line has a number only when a checked source gives one; no number was invented for the hook
+- [ ] Length is 30–45 seconds (25–28 only for the one recorded Ask Studio test) and the heading has no question mark
+- [ ] AI use is disclosed in the description and the synthetic-content answer matches what was used
+- [ ] Latest `SHORTS_STRATEGY.md` and `ASK_STUDIO_STRATEGY.md` decisions were read before writing the script; any decision not followed is noted in the script file
 - [ ] English subtitles made and checked against audio
 - [ ] "Altered or synthetic content" answered truthfully
 - [ ] Video watched end to end before upload

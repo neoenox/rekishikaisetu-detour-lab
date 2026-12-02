@@ -21,7 +21,7 @@ FFMPEG = _ffmpeg()
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out_en"
-FVF = ROOT / "assets" / "ocean2500" / "fv"
+FVF = ROOT / "assets" / "ocean2500" / "sky"
 W, H, FPS = 1080, 1920, 24
 
 
@@ -34,11 +34,24 @@ SPEED = 0.88
 
 SCENES = [
     {"narr":"Violet is in sunlight. The sky should look violet, but it looks blue.","big":"Violet in sunlight","sub":"Sky looks blue","src":"NASA","clip":1,"captions":["Violet in sunlight","Sky looks blue"]},
-    {"narr":"The answer sits in the air above us and in our eyes.","big":"Air + eyes","sub":"Two reasons","src":"JMA / HKO","clip":2,"captions":["Air + eyes","Two reasons"]},
-    {"narr":"NASA says sunlight looks white but holds all the colors.","big":"White sunlight","sub":"All colors — NASA","src":"NASA","clip":3,"captions":["White sunlight","All colors — NASA"]},
+    {"narr":"The answer sits in the air above us and in our eyes.","big":"Air + eyes","sub":"Two reasons","src":"JMA / HKO","clip":1,"captions":["Air + eyes","Two reasons"]},
+    {"narr":"NASA says sunlight looks white but holds all the colors.","big":"White sunlight","sub":"All colors — NASA","src":"NASA","clip":1,"captions":["White sunlight","All colors — NASA"]},
     {"narr":"The Japan Meteorological Agency says violet scatters high up, so little reaches us.","big":"Violet high up","sub":"Little reaches us — JMA","src":"JMA","clip":1,"captions":["Violet high up","Little reaches us — JMA"]},
-    {"narr":"Hong Kong Observatory says our eyes are less sensitive to violet than blue. We cannot say yet how much each part adds. We did not check the original paper. Violet in, blue out.","big":"Eyes favor blue","sub":"Original paper: not checked","src":"HKO","clip":2,"captions":["Eyes favor blue","Original paper: not checked"]},
+    {"narr":"Hong Kong Observatory says our eyes are less sensitive to violet than blue. We cannot say yet how much each part adds. We did not check the original paper. Violet in, blue out.","big":"Eyes favor blue","sub":"Original paper: not checked","src":"HKO","clip":1,"captions":["Eyes favor blue","Original paper: not checked"]},
 ]
+
+# Scene 5's narration has natural silent gaps at +4.68 s and +10.64 s from its
+# start (measured in violet_scene5.wav). Both the heading card and the caption
+# strip switch at these cuts; the narration audio is generated exactly as before.
+CAPTION_CUTS = {
+    5: [
+        (4.68, {"big": "Each part's share", "sub": "Still unknown",
+                "src": "HKO", "captions": ["Each part's share", "Still unknown"]}),
+        (10.64, {"big": "Violet in", "sub": "Blue out",
+                 "src": "HKO", "captions": ["Violet in", "Blue out"]}),
+    ],
+}
+
 
 
 def font(size, variation):
@@ -73,6 +86,20 @@ def synth_scene(text, wav_path):
     )
     sf.write(str(wav_path), samples, sr, subtype="PCM_16")
 
+
+
+def load_existing_audio():
+    """Reuse the shipped narration so rebuilds never change the spoken audio."""
+    audio = OUT / "violet_narration.wav"
+    meta_path = OUT / "violet_scene_starts.json"
+    if not (audio.exists() and meta_path.exists()):
+        return None
+    meta = json.loads(meta_path.read_text(encoding="utf8"))
+    with wave.open(str(audio), "rb") as wf:
+        duration = wf.getnframes() / wf.getframerate()
+    if abs(duration - meta["audio_duration"]) > 0.01:
+        return None
+    return audio, meta["scene_starts"], duration
 
 def make_audio():
     wavs = []
@@ -124,26 +151,36 @@ def make_srt(starts, duration):
 
 
 def build():
-    audio, starts, duration = make_audio()
+    audio, starts, duration = load_existing_audio() or make_audio()
     make_srt(starts, duration)
-    ends = list(starts[1:]) + [duration]
     clips = []
     for i, scene in enumerate(SCENES):
-        overlay = OUT / f"violet_overlay{i + 1}.png"
-        make_overlay(scene, overlay)
-        clip = FVF / f"clip{scene['clip']}.mp4"
-        out_clip = OUT / f"violet_scene{i + 1}.mp4"
-        dur = ends[i] - starts[i]
-        cmd = [
-            FFMPEG, "-y", "-stream_loop", "-1", "-i", str(clip),
-            "-i", str(overlay),
-            "-filter_complex",
-            f"[0:v]scale={W}:{H},fps={FPS},trim=duration={dur:.3f}[bg];[bg][1:v]overlay=0:0[v]",
-            "-map", "[v]", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
-            str(out_clip),
-        ]
-        subprocess.run(cmd, check=True, capture_output=True)
-        clips.append(f"file '{out_clip}'")
+        scene_end = starts[i + 1] if i + 1 < len(starts) else duration
+        parts = [(starts[i], scene_end, scene)]
+        for offset, change in CAPTION_CUTS.get(i + 1, ()):
+            part_start, part_end, part_scene = parts[-1]
+            cut = starts[i] + offset
+            variant = dict(part_scene)
+            variant.update(change)
+            parts[-1] = (part_start, cut, part_scene)
+            parts.append((cut, part_end, variant))
+        for part_no, (part_start, part_end, part_scene) in enumerate(parts):
+            suffix = "" if part_no == 0 else chr(ord("b") + part_no - 1)
+            overlay = OUT / f"violet_overlay{i + 1}{suffix}.png"
+            out_clip = OUT / f"violet_scene{i + 1}{suffix}.mp4"
+            make_overlay(part_scene, overlay)
+            clip = FVF / f"clip{part_scene['clip']}.mp4"
+            dur = part_end - part_start
+            cmd = [
+                FFMPEG, "-y", "-stream_loop", "-1", "-i", str(clip),
+                "-i", str(overlay),
+                "-filter_complex",
+                f"[0:v]scale={W}:{H},fps={FPS},trim=duration={dur:.3f}[bg];[bg][1:v]overlay=0:0[v]",
+                "-map", "[v]", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
+                str(out_clip),
+            ]
+            subprocess.run(cmd, check=True, capture_output=True)
+            clips.append(f"file '{out_clip}'")
     (OUT / "violet_list.txt").write_text("\n".join(clips), encoding="utf8")
     bgm = ROOT / "assets" / "bgm_maou" / "maou_bgm_piano12.mp3"
     final = OUT / "violet_fv.mp4"
@@ -161,6 +198,7 @@ def build():
 
 if __name__ == "__main__":
     build()
+
 
 
 

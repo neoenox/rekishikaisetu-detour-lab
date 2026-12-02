@@ -1,6 +1,6 @@
 # Produced Short — "Uncovering What Really Happens at the Deepest and Darkest Point of the Ocean"
 
-Status: built, machine-checked and re-built on 2026-11-25. The replacement upload is scheduled for **2026-11-28 21:30 JST**. Fourth video for the channel. The earlier upload (`wGuQ63JNCLk`) had its schedule cancelled and remains private; its video ID for the replacement was not recorded because the Studio content list returned an error.
+Status: built, machine-checked and re-built on 2026-11-25. Public since 2026-11-28 00:00 JST (publish time verified with the YouTube Data API on 2026-11-28; video ID `wGuQ63JNCLk`, URL https://youtube.com/shorts/wGuQ63JNCLk ). Fourth video for the channel. The duplicate public ID `Mt3G67V7xGI` was set private on 2026-11-30 with user approval; `wGuQ63JNCLk` remains canonical.
 
 Files: `build_deepsea.py`, `out_en/deepsea_fv.mp4`, `out_en/deep_sea_script.md`, `out_en/deepsea.srt`, `out_en/deepsea_scene_starts.json`, `out_en/deepsea_description.md`, `out_en/deepsea_disclosure.md`.
 

@@ -1,6 +1,6 @@
 # Produced Short — "Why clouds turn dark before rain"
 
-Status: built and machine-checked on 2026-11-25. Uploaded and scheduled for **2026-11-27 21:30 JST** (video ID `pp5UjX3HSPQ`, URL https://youtube.com/shorts/pp5UjX3HSPQ ). Third video for the channel.
+Status: built and machine-checked on 2026-11-25. Public since 2026-11-27 00:00 JST (publish time verified with the YouTube Data API on 2026-11-28; video ID `pp5UjX3HSPQ`, URL https://youtube.com/shorts/pp5UjX3HSPQ ). Third video for the channel.
 
 Files: `build_clouds.py`, `out_en/clouds_fv.mp4`, `out_en/clouds_script.md`, `out_en/clouds.srt`, `out_en/clouds_scene_starts.json`, `out_en/clouds_description.md`, `out_en/clouds_disclosure.md`.
 
