@@ -1,6 +1,6 @@
 # Shorts draft — "1-3 Day Atmosphere Lag: 500 km X-ray CubeSat #Shorts"
 
-Status: research draft only. No audio, captions, or video made. English-language sources only. Sources opened and read on 2026-12-02 (JST). This is news: the description must carry "Information as of 2026-12-02."
+Status: built draft, not declared or uploaded. Audio, captions and video exist. English-language sources only. Sources opened and read on 2026-12-02 (JST). This is news: the description must carry "Information as of 2026-12-02."
 
 Read before writing: `SPEC.md` §3–4, `STYLE_GUIDE.md`, and the "今回採用する施策" section of `SHORTS_STRATEGY.md`. Also read `ASK_STUDIO_STRATEGY.md` (2026-11-28 and 2026-11-30 additions). Decisions not followed are recorded in section 4.
 
@@ -67,10 +67,10 @@ Timing note: 97 words at 130–150 words per minute is 38.8–44.8 seconds. Fina
 - [x] A second hook at about 10 seconds (scene 3: named 6U CubeSat and 500 km scale) is planned; its 16–24 h result must be recorded if the video is built and published. This is a hypothesis, not a proven drop-off point.
 - [x] The title is a gap/unknown pattern, not a plain fact assertion: an X-ray instrument used as an atmosphere sensor.
 - [x] The checked number is in the title at character 1 with the source's scope ("1-3 Day"). Title is 52 characters, no question mark.
-- [ ] The background will use AI-generated video or images only, with a perceptually different asset per scene. Not applicable yet: no video was made.
+- [x] The background uses AI-generated images only, with a perceptually different asset per scene. One frame was generated for this video; five are pre-vetted AI fallback frames after FreeVideo errors or a busy queue. No second job was submitted after a failure.
 - [x] `ASK_STUDIO_STRATEGY.md` was read. The 25–28 second test was not used; 30–45 seconds (target about 38–44 s) was kept per the 2026-11-30 decision.
 - [x] At most three claims, each with a named source: Ibaraki University (opening caption and scene 2), *Earth, Planets and Space* (scenes 3–4), *Scientific Reports* (scene 5). No unnamed "experts say".
-- [ ] AI use must be disclosed in the description and match the synthetic-content answer when a video is built. No audio or video exists yet.
+- [ ] AI use is described in out_en/ninjasat_thermosphere_description.md and out_en/ninjasat_thermosphere_disclosure.md, but the YouTube synthetic-content declaration has not been made. No upload has occurred.
 - [x] News date rule: "Information as of 2026-12-02." belongs in the description, with the October paper dates stated explicitly.
 
 ## 5. Remaining concerns
@@ -84,4 +84,4 @@ Timing note: 97 words at 130–150 words per minute is 38.8–44.8 seconds. Fina
 - The description must list the Ibaraki University English page and both journal DOIs (10.1186/s40623-026-02557-x and 10.1038/s41598-026-72547-2). Keep the "PDF not downloaded" note in the source record, not on a public frame.
 - The *Scientific Reports* page is early access and states that the version will be replaced automatically by the Version of Record. Re-check r ≳ 0.8 and "up to ~3 h" after that replacement.
 - The *Earth, Planets and Space* abstract gives central lag estimates of roughly 30–70 h, while its Results section reports different peak values. None of these is spoken; do not tighten the caveat without reading the full Results section.
-- Background assets are not chosen. They must be AI-generated and perceptually different per scene (orbit/X-ray instrument, receiver signal, CubeSat scale, two reference satellites, polar-cap/aurora, open question).
+- Background assets are chosen and built: six perceptually different AI frames in assets/ai_ninjasat_thermosphere/, one generated for this video and five pre-vetted fallback frames used after FreeVideo errors or a busy queue. See VIDEO_NINJASAT_THERMOSPHERE.md. Some fallback frames are off-topic (clouds, storm clouds); they are illustrations, not evidence.
