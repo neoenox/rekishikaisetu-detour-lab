@@ -1,28 +1,30 @@
-import json, os, shutil, struct, subprocess, sys, wave
+import json
+import os
+import shutil
+import subprocess
+import sys
 from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
-from detour_ffmpeg import ffmpeg as _ffmpeg
+import shorts_pipeline as sp
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out_en"
 AI_BG = ROOT / "assets" / "ai_red_sprite"
 OUT.mkdir(exist_ok=True)
 AI_BG.mkdir(parents=True, exist_ok=True)
-W, H, FPS = 1080, 1920, 24
-MODEL = ROOT / "assets" / "tts" / "kokoro" / "kokoro-v1.0.int8.onnx"
-VOICES = ROOT / "assets" / "tts" / "kokoro" / "voices-v1.0.bin"
-VOICE_NAME = "af_heart"
-LANG = "en-us"
+W, H, FPS = sp.W, sp.H, sp.FPS
+
+
 def clip_duration(path):
     import re
-    result = subprocess.run([FFMPEG, "-i", str(path)], capture_output=True, text=True)
+    result = subprocess.run([sp.ffmpeg(), "-i", str(path)], capture_output=True, text=True)
     m = re.search(r"Duration:\s*(\d+):(\d+):(\d+\.\d+)", result.stderr)
     if not m:
         raise RuntimeError("could not parse duration of " + str(path))
     h, mm, ss = m.groups()
     return int(h) * 3600 + int(mm) * 60 + float(ss)
-SPEED = 1.03
 FALLBACK = AI_BG / "fallback_pool"
 CHECKED_CLIP = ROOT / "assets" / "ai_lightning_thunder" / "lightning_source.mp4"
 FONT_BOLD = "C:/Windows/Fonts/arialbd.ttf"
@@ -101,10 +103,10 @@ AI_PROMPTS = [s["prompt"] for s in ALL_NARR]
 AI_SEEDS = [2026120201 + i * 7 for i in range(len(ALL_NARR))]
 
 
-FFMPEG = _ffmpeg()
+SPEED = 1.03
 
 
-def font(size, bold=False):
+def scene_font(size, bold=False):
     path = FONT_BOLD if bold else FONT_REG
     if os.path.exists(path):
         return ImageFont.truetype(path, size)
@@ -125,14 +127,14 @@ def draw_scene_image(scene, out_png):
         d.line([(0, y), (W, y)], fill=(0, 0, 0, a))
 
     hdr = scene.get("header", "RED SPRITES")
-    hf = font(42, bold=True)
+    hf = scene_font(42, bold=True)
     hw = d.textlength(hdr, font=hf)
     d.rounded_rectangle([60, 170, 60 + hw + 50, 235], radius=28, fill=(0, 0, 0, 150))
     d.text((85, 182), hdr, font=hf, fill=scene.get("color", (255, 120, 120)))
 
     y = H - 470
     for line in scene.get("lines", []):
-        lf = font(64, bold=True)
+        lf = scene_font(64, bold=True)
         bbox = d.textbbox((0, 0), line, font=lf)
         tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
         x = (W - tw) // 2
@@ -142,81 +144,11 @@ def draw_scene_image(scene, out_png):
 
     src = scene.get("src", "")
     if src:
-        sf = font(26)
+        sf = scene_font(26)
         sw = d.textlength(src, font=sf)
         d.text(((W - sw) / 2, H - 245), src, font=sf, fill=(220, 220, 220))
 
     img.save(out_png)
-
-
-def synth_scene(text, wav_path):
-    from kokoro_onnx import Kokoro
-    samples, sr = Kokoro(str(MODEL), str(VOICES)).create(text, voice=VOICE_NAME, lang=LANG, speed=SPEED)
-    # kokoro_onnx returns float32 samples in [-1,1]
-    import numpy as np
-    audio = np.clip(samples * 32767, -32768, 32767).astype(np.int16)
-    with wave.open(str(wav_path), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(sr)
-        w.writeframes(audio.tobytes())
-
-
-def wav_duration(path):
-    with wave.open(str(path), "rb") as w:
-        return w.getnframes() / w.getframerate()
-
-
-def concat_wavs(wavs, out_wav, gap=0.2, tail=1.0):
-    params = None
-    chunks = []
-    for i, wp in enumerate(wavs):
-        with wave.open(str(wp), "rb") as w:
-            p = w.getparams()
-            if params is None:
-                params = p
-            data = w.readframes(w.getnframes())
-        chunks.append(data)
-        if i < len(wavs) - 1:
-            ns = int(params.framerate * gap)
-            chunks.append(struct.pack("<" + "h" * params.nchannels * ns, *([0] * params.nchannels * ns)))
-    ns = int(params.framerate * tail)
-    chunks.append(struct.pack("<" + "h" * params.nchannels * ns, *([0] * params.nchannels * ns)))
-    with wave.open(str(out_wav), "wb") as w:
-        w.setparams(params)
-        for c in chunks:
-            w.writeframes(c)
-
-
-def make_audio():
-    wavs = []
-    starts = []
-    t = 0.0
-    for i, scene in enumerate(ALL_NARR):
-        wp = OUT / f"red_sprite_{i+1}.wav"
-        synth_scene(scene["narr"], wp)
-        d = wav_duration(wp)
-        starts.append(t)
-        wavs.append(wp)
-        t += d + (0.2 if i < len(ALL_NARR) - 1 else 1.0)
-    audio = OUT / "red_sprite_narr.wav"
-    concat_wavs(wavs, audio, gap=0.2, tail=1.0)
-    return audio, starts, wav_duration(audio)
-
-
-def make_srt(starts, duration):
-    ends = list(starts[1:]) + [duration]
-    def fmt(s):
-        h = int(s // 3600); m = int((s % 3600) // 60); sec = s % 60
-        return f"{h:02d}:{m:02d}:{sec:06.3f}".replace(".", ",")
-    lines = []
-    for i, scene in enumerate(ALL_NARR):
-        e = min(max(starts[i] + 0.2, ends[i] - 0.05), duration)
-        lines.append(str(i + 1))
-        lines.append(f"{fmt(starts[i])} --> {fmt(e)}")
-        lines.append(scene["narr"])
-        lines.append("")
-    (OUT / "red_sprite.srt").write_text("\n".join(lines), encoding="utf8")
 
 
 def prepare_fallback():
@@ -240,7 +172,7 @@ def prepare_fallback():
         clip = FALLBACK / ("%02d.mp4" % i)
         shutil.copyfile(src, clip)
         sample = FALLBACK / ("%02d.png" % i)
-        subprocess.run([FFMPEG, "-y", "-ss", "1.0", "-i", str(clip), "-frames:v", "1",
+        subprocess.run([sp.ffmpeg(), "-y", "-ss", "1.0", "-i", str(clip), "-frames:v", "1",
                         "-vf", f"scale={W}:{H}", str(sample)],
                        check=True, capture_output=True)
         samples.append(sample)
@@ -252,7 +184,7 @@ def prepare_fallback():
 def generate_background():
     """One serialized FreeVideo job per scene. One clip for all seven scenes is not allowed (SPEC §4)."""
     from background_generator import generate_backgrounds
-    entries = generate_backgrounds(AI_PROMPTS, AI_SEEDS, AI_BG, FFMPEG,
+    entries = generate_backgrounds(AI_PROMPTS, AI_SEEDS, AI_BG, sp.ffmpeg(),
                                    fallback_pool=FALLBACK, frame_seconds=1.0)
     for e in entries:
         print("BG", e["index"], e.get("source"), e.get("error") or "")
@@ -298,17 +230,15 @@ def stage_scene_clips():
 
 def build():
     ensure_backgrounds()
-    audio, starts, duration = make_audio()
-    make_srt(starts, duration)
+    audio, starts, duration = sp.make_audio(
+        ALL_NARR, "red_sprite", force=True, speed=SPEED, trim=False)
+    sp.make_srt(ALL_NARR, starts, duration, OUT / "red_sprite.srt")
     ends = list(starts[1:]) + [duration]
-    scene_lengths = [ends[i] - starts[i] for i in range(len(ALL_NARR))]
+    scene_lengths = sp.scene_lengths(starts, duration)
     print("DURATION", duration)
     print("SCENE_LENGTHS", [round(x, 3) for x in scene_lengths])
-    if not (30 <= duration <= 45):
-        print(f"WARN duration {duration:.3f}s outside 30-45s")
-    for i, length in enumerate(scene_lengths, 1):
-        if not (2.5 <= length <= 12):
-            print(f"WARN scene {i} length {length:.3f}s")
+    sp.check_scene_lengths(starts, duration, min_s=2.5, max_s=12.0)
+    sp.check_duration(duration)
 
     for i, scene in enumerate(SCENES, 1):
         draw_scene_image(scene, OUT / f"red_sprite_overlay{i}.png")
@@ -324,7 +254,7 @@ def build():
         # No loop: a clip shorter than the scene is slowed to fill it instead.
         factor = max(1.0, length / source_length)
         cmd = [
-            FFMPEG, "-y", "-i", str(clip),
+            sp.ffmpeg(), "-y", "-i", str(clip),
             "-i", str(overlay),
             "-filter_complex",
             f"[0:v]setpts={factor:.6f}*PTS,scale={W}:{H}:force_original_aspect_ratio=increase,"
@@ -343,10 +273,10 @@ def build():
         lines += ["file '" + scene_mp4.as_posix() + "'"]
     list_path.write_text("\n".join(lines), encoding="utf8")
 
-    bgm = ROOT / "assets" / "bgm_maou" / "maou_bgm_piano12.mp3"
+    bgm = sp.BGM
     final = OUT / "red_sprite.mp4"
     cmd = [
-        FFMPEG, "-y",
+        sp.ffmpeg(), "-y",
         "-f", "concat", "-safe", "0", "-i", str(list_path),
         "-i", str(audio),
         "-stream_loop", "-1", "-i", str(bgm),
@@ -368,7 +298,8 @@ if __name__ == "__main__":
     elif "--generate-bg" in sys.argv:
         generate_background()
     elif "--audio-check" in sys.argv:
-        _, starts, duration = make_audio()
+        _, starts, duration = sp.make_audio(
+            ALL_NARR, "red_sprite", force=True, speed=SPEED, trim=False)
         ends = list(starts[1:]) + [duration]
         print("DURATION", duration)
         print("SCENE_LENGTHS", [round(ends[i]-starts[i], 3) for i in range(len(ALL_NARR))])
