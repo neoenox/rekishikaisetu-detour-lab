@@ -70,7 +70,11 @@ is the intended bug fix (B1-a), not a regression.
 - Compliance flag (TASK_POOL.md): single-clip background episodes may violate
   the 2026-11-30 background rule; publication decisions are human-owned.
 
-## Agent eval (substitute — no subagent API available)
+## Agent eval (substitute — subagent API unavailable, reconfirmed 2026-12-03)
+
+Attempted fresh-session eval via `run_subagent` (4 parallel probes:
+independent diff review + 3 requirement traces); all four failed with
+"no API providers are available". The doc-trace below remains the eval.
 
 Traced three typical requirements as a newcomer would, starting from
 README.md / AGENT_TEAM.md:
