@@ -22,7 +22,7 @@ Studio には Shorts 用の関連動画／終了画面の設定が見つから�
 
 - ocean blue → clouds: https://youtube.com/shorts/pp5UjX3HSPQ
 - sunset → clouds: https://youtube.com/shorts/pp5UjX3HSPQ
-- clouds → rainbow: https://youtube.com/shorts/TtA1aMXxEIM（5本目を追加したので更新）
+- clouds → rainbow: https://youtube.com/shorts/jT_c7yoGSgU（2026-12-03 に再構築・差し替え）
 - rainbow → ocean blue: https://youtube.com/shorts/SEPK3A5vXOw
 - deepsea → ocean blue: https://youtube.com/shorts/SEPK3A5vXOw
 

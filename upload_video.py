@@ -6,7 +6,7 @@ usage:
   python upload_video.py upload moon --title "Why the Moon looks white #Shorts" --dry-run
   python upload_video.py upload moon --title "Why the Moon looks white #Shorts" \
       --schedule "2026-11-30 21:30"
-  python upload_video.py schedule TtA1aMXxEIM "2026-12-04 21:30"
+  python upload_video.py schedule jT_c7yoGSgU "2026-12-11 21:30"
 
 OAuth client and token paths come from YOUTUBE_CLIENT_SECRET / YOUTUBE_TOKEN.
 The default token is private to this project and gitignored. Uploads are

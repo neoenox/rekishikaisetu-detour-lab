@@ -1,7 +1,7 @@
 """Build the fifth Short: why rainbows appear after rain.
 
 Rebuilt on 2026-12-03 for the held 2026-12-11 21:30 JST slot. The background
-layer is six distinct moving AI-generated clips (one per scene plus a second
+layer is seven distinct moving AI-generated clips (six scenes plus a second
 opening shot); bgN.png files are only samples for the distinctness gate. The
 first scene cuts from rain to the bow at 1.2 s so the first visual change lands
 before 2 s. The two-line keyword caption layout is unchanged.
@@ -34,15 +34,17 @@ AI_PROMPTS = [
     "vertical 9:16 close-up of light bending and reflecting inside a transparent water droplet, bright internal reflection, dark blue background, macro, no people, no text, no watermark",
     "vertical 9:16 full rainbow arc over a wet field after rain, red band on the outside and violet inside, dark storm clouds behind, low horizon, no people, no text, no watermark",
     "vertical 9:16 wide view of a rainbow rising over a calm wet meadow, soft rain still falling in the distance, dark clouds parting, no people, no text, no watermark",
+    "vertical 9:16 close-up of a rainbow's color bands over a dark wet field, red on the outer edge and violet inside, soft rain, no people, no text, no watermark",
 ]
-AI_SEEDS = [20271211, 20271212, 20271213, 20271214, 20271215, 20271216]
+AI_SEEDS = [20271211, 20271212, 20271213, 20271214, 20271215, 20271216, 20271217]
 
 SCENES = [
     {"narr":"A rainbow needs the Sun behind you. Yet the bow appears in front.","big":"Sun behind you","sub":"Bow in front","src":"NOAA","clips":(1, 6),"cut":1.2,"captions":["Sun behind you","Bow in front"]},
     {"narr":"This is bending, not scattering — a different trick from the sky.","big":"Bending","sub":"Not scattering","src":"NOAA","clip":2,"captions":["Bending not scattering","A different trick"]},
     {"narr":"Met Office says sunlight holds many colors. Combined, they look white to us.","big":"Many colors","sub":"White when combined","src":"Met Office","clip":3,"captions":["Many colors","White together — Met Office"]},
     {"narr":"NOAA says light bends in the drop, bounces inside, and splits into colors.","big":"Bend and bounce","sub":"Colors split in the drop","src":"NOAA","clip":4,"captions":["Bend + bounce","Colors split — NOAA"]},
-    {"narr":"NOAA says red sits on top and violet below. We cannot say yet how many colors there are. We did not check the original paper. Same rain, new colors.","big":"What we cannot say","sub":"How many colors?","src":"NOAA / Met Office","clip":5,"captions":["Red top / violet below","Original paper: not checked"]},
+    {"narr":"NOAA says red sits on top and violet below.","big":"Red top / violet below","sub":"NOAA","src":"NOAA","clip":5,"captions":["Red top / violet below","NOAA"]},
+    {"narr":"We cannot say yet how many colors there are. We did not check the original paper. Same rain, new colors.","big":"What we cannot say","sub":"How many colors?","src":"NOAA / Met Office","clip":7,"captions":["Colors: not counted","Original paper: not checked"]},
 ]
 
 
@@ -67,16 +69,20 @@ def render_two_shot(first_idx, second_idx, cut, length, overlay, scene_out):
 
 
 def generate_background():
-    """Generate six distinct moving AI clips and their gate sample frames."""
+    """Generate seven distinct moving AI clips and their gate sample frames."""
     entries = generate_backgrounds(AI_PROMPTS, AI_SEEDS, AI_BG, sp.ffmpeg())
-    print("BACKGROUND_CLIPS", [str(AI_BG / f"clip{i}.mp4") for i in range(1, 7)])
+    print("BACKGROUND_CLIPS", [str(AI_BG / f"clip{i}.mp4") for i in range(1, 8)])
     print("GENERATION_RECORD", str(AI_BG / "generation_record.json"))
     return entries
 
 
 def build():
-    clips = sp.check_background_gate(AI_BG, 6)
-    audio, starts, duration = sp.make_audio(SCENES, SLUG, speed=SPEED)
+    clips = sp.check_background_gate(AI_BG, 7)
+    # The script changed, so cached per-scene WAVs and timings are stale.
+    for wav in OUT.glob(f"{SLUG}_scene*.wav"):
+        wav.unlink()
+    (OUT / f"{SLUG}_scene_starts.json").unlink(missing_ok=True)
+    audio, starts, duration = sp.make_audio(SCENES, SLUG, speed=SPEED, force=True)
     sp.make_srt(SCENES, starts, duration, OUT / f"{SLUG}.srt")
     lengths = sp.check_scene_lengths(starts, duration)
     scene_videos = []
