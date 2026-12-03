@@ -28,7 +28,7 @@
 
 ## 運用上の約束
 
-- **標準実装は `IMPLEMENTATION_MAP.md` に一覧化してある。** 新規Shortのビルドは `short_build.py` を使い、`build_<slug>.py` には台本データ（SCENES・AI_PROMPTS・SEEDS）とエピソード固有の注釈描画だけを書く。パイプライン部品（音声合成・SRT・字幕カード・背景ゲート・最終mux）をスクリプト内に再実装しない。`tests/test_build_scripts.py` が機械的に止める。既存の `build_*.py` のうち LEGACY 指定のものは公開済みエピソードの記録であり、コピーも実行もしない。
+- **標準実装は `entropy/AUTHORITY.md` に一覧化してある。** 新規Shortのビルドは `shorts_pipeline.py` を使い、`build_<slug>.py` には台本データ（SCENES・AI_PROMPTS・SEEDS）とエピソード固有の注釈描画だけを書く。パイプライン部品（音声合成・SRT・字幕カード・背景ゲート・最終mux）をスクリプト内に再実装しない。`tests/test_architecture.py` が機械的に止める。既存の `build_*.py` のうち LEGACY 指定のものは公開済みエピソードの記録であり、コピーも実行もしない。
 - 役割は固定せず、タスクごとに必要な人だけ招集する。
 - 同じ作業を2人で重複させない。情報はファイル経由で渡す。
 - 外部情報（AIレビュー、競合ページ、推定値）は事実として扱わず、出典と実データに照らしてから採用する。

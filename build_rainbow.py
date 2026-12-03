@@ -6,7 +6,7 @@ opening shot); bgN.png files are only samples for the distinctness gate. The
 first scene cuts from rain to the bow at 1.2 s so the first visual change lands
 before 2 s. The two-line keyword caption layout is unchanged.
 
-Narration and assembly go through ``short_build`` (the standard pipeline —
+Narration and assembly go through ``shorts_pipeline`` (the standard pipeline —
 see IMPLEMENTATION_MAP.md).
 
 Sources re-opened on 2026-12-03:
@@ -18,7 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-import short_build as sb
+import shorts_pipeline as sp
 from background_generator import generate_backgrounds
 
 ROOT = Path(__file__).resolve().parent
@@ -52,53 +52,51 @@ def render_two_shot(first_idx, second_idx, cut, length, overlay, scene_out):
     second = AI_BG / f"clip{second_idx}.mp4"
     second_length = max(0.1, length - cut)
     cmd = [
-        sb.ffmpeg(), "-y", "-stream_loop", "-1", "-i", str(first),
+        sp.ffmpeg(), "-y", "-stream_loop", "-1", "-i", str(first),
         "-stream_loop", "-1", "-i", str(second), "-i", str(overlay),
         "-filter_complex",
-        f"[0:v]scale={sb.W}:{sb.H}:force_original_aspect_ratio=increase,crop={sb.W}:{sb.H},"
-        f"fps={sb.FPS},trim=duration={cut:.3f},setpts=PTS-STARTPTS[a];"
-        f"[1:v]scale={sb.W}:{sb.H}:force_original_aspect_ratio=increase,crop={sb.W}:{sb.H},"
-        f"fps={sb.FPS},trim=duration={second_length:.3f},setpts=PTS-STARTPTS[b];"
+        f"[0:v]scale={sp.W}:{sp.H}:force_original_aspect_ratio=increase,crop={sp.W}:{sp.H},"
+        f"fps={sp.FPS},trim=duration={cut:.3f},setpts=PTS-STARTPTS[a];"
+        f"[1:v]scale={sp.W}:{sp.H}:force_original_aspect_ratio=increase,crop={sp.W}:{sp.H},"
+        f"fps={sp.FPS},trim=duration={second_length:.3f},setpts=PTS-STARTPTS[b];"
         f"[a][b]concat=n=2:v=1:a=0[bg];[bg][2:v]overlay=0:0[v]",
         "-map", "[v]", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
-        "-r", str(sb.FPS), str(scene_out),
+        "-r", str(sp.FPS), str(scene_out),
     ]
     subprocess.run(cmd, check=True, capture_output=True)
 
 
 def generate_background():
     """Generate six distinct moving AI clips and their gate sample frames."""
-    entries = generate_backgrounds(AI_PROMPTS, AI_SEEDS, AI_BG, sb.ffmpeg())
+    entries = generate_backgrounds(AI_PROMPTS, AI_SEEDS, AI_BG, sp.ffmpeg())
     print("BACKGROUND_CLIPS", [str(AI_BG / f"clip{i}.mp4") for i in range(1, 7)])
     print("GENERATION_RECORD", str(AI_BG / "generation_record.json"))
     return entries
 
 
 def build():
-    clips = sb.check_background_gate(AI_BG, 6)
-    audio, starts, duration = sb.make_narration(SCENES, SLUG, speed=SPEED)
-    sb.write_srt(SCENES, starts, duration, OUT / f"{SLUG}.srt")
-    lengths = sb.scene_lengths(starts, duration)
-    sb.check_lengths(lengths)
+    clips = sp.check_background_gate(AI_BG, 6)
+    audio, starts, duration = sp.make_audio(SCENES, SLUG, speed=SPEED)
+    sp.make_srt(SCENES, starts, duration, OUT / f"{SLUG}.srt")
+    lengths = sp.check_scene_lengths(starts, duration)
     scene_videos = []
     for i, scene in enumerate(SCENES):
         overlay = OUT / f"{SLUG}_overlay{i + 1}.png"
-        sb.draw_scene_overlay(scene, overlay)
+        sp.scene_overlay_png(scene, overlay)
         out_clip = OUT / f"{SLUG}_scene{i + 1}.mp4"
         dur = lengths[i]
         if "clips" in scene:
             render_two_shot(scene["clips"][0], scene["clips"][1], scene["cut"],
                             dur, overlay, out_clip)
         else:
-            sb.render_scene(clips[scene["clip"] - 1], overlay, dur, out_clip)
+            sp.render_scene(clips[scene["clip"] - 1], overlay, dur, out_clip)
         scene_videos.append(out_clip)
-    list_path = OUT / f"{SLUG}_list.txt"
-    sb.write_concat_list(scene_videos, list_path)
     final = OUT / f"{SLUG}_fv.mp4"
-    sb.mux_final(list_path, audio, final)
+    sp.mux_final(scene_videos, audio, final,
+                 list_path=OUT / f"{SLUG}_list.txt")
     print("VIDEO", final)
-    print("WORDS", sb.word_count(SCENES))
-    sb.check_duration(duration)
+    print("WORDS", sp.word_count(SCENES))
+    sp.check_duration(duration)
 
 
 if __name__ == "__main__":

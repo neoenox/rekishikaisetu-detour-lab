@@ -1,6 +1,6 @@
 """Build the Short: dew forms when a cool surface brings air to its dew point.
 
-Narration: local Kokoro-82M ``af_heart`` via ``short_build`` (the standard
+Narration: local Kokoro-82M ``af_heart`` via ``shorts_pipeline`` (the standard
 pipeline — see IMPLEMENTATION_MAP.md). The background layer must be moving
 AI-generated video: one distinct ``clipN.mp4`` per scene. The ``bgN.png``
 files are only sample frames for the distinctness gate, never the on-screen
@@ -31,7 +31,7 @@ Optional commands (run in this order):
 import sys
 from pathlib import Path
 
-import short_build as sb
+import shorts_pipeline as sp
 from background_generator import generate_backgrounds
 
 ROOT = Path(__file__).resolve().parent
@@ -98,58 +98,58 @@ def vapor_dots(d, xs, y, color=(190, 225, 255, 220)):
 def draw_hook(d):
     droplet(d, 165, 545, 13)
     d.rounded_rectangle([90, 700, 470, 840], radius=24, fill=(5, 30, 60, 225))
-    sb.fit_text(d, "air 15°C", 110, 730, 44, "Bold", (255, 240, 190, 255), 340, center=True)
-    sb.arrow(d, (300, 700), (240, 585), (255, 220, 140, 235), 12, 26)
+    sp.fit_text(d, "air 15°C", 110, 730, 44, "Bold", (255, 240, 190, 255), 340, center=True)
+    sp.arrow(d, (300, 700), (240, 585), (255, 220, 140, 235), 12, 26)
     d.rounded_rectangle([585, 700, 990, 840], radius=24, fill=(12, 48, 92, 225))
-    sb.fit_text(d, "cools to 5°C", 605, 730, 44, "Bold", (215, 240, 255, 255), 360, center=True)
-    sb.arrow(d, (765, 700), (215, 585), (150, 215, 255, 235), 10, 24)
-    sb.fit_text(d, "not leaking", 700, 600, 34, "Regular", (210, 235, 255, 245), 260, center=True)
+    sp.fit_text(d, "cools to 5°C", 605, 730, 44, "Bold", (215, 240, 255, 255), 360, center=True)
+    sp.arrow(d, (765, 700), (215, 585), (150, 215, 255, 235), 10, 24)
+    sp.fit_text(d, "not leaking", 700, 600, 34, "Regular", (210, 235, 255, 245), 260, center=True)
 
 
 def draw_vapor(d):
     vapor_dots(d, [150, 260, 370], 790)
-    sb.fit_text(d, "vapor", 190, 855, 34, "Regular", (190, 230, 255, 245), 240, center=True)
-    sb.arrow(d, (420, 800), (620, 670), (255, 220, 140, 235), 12, 26)
+    sp.fit_text(d, "vapor", 190, 855, 34, "Regular", (190, 230, 255, 245), 240, center=True)
+    sp.arrow(d, (420, 800), (620, 670), (255, 220, 140, 235), 12, 26)
     droplet(d, 720, 610, 12)
-    sb.fit_text(d, "liquid drops", 620, 490, 38, "Medium", (255, 245, 210, 250), 360, center=True)
+    sp.fit_text(d, "liquid drops", 620, 490, 38, "Medium", (255, 245, 210, 250), 360, center=True)
 
 
 def draw_rh(d):
     droplet(d, 185, 560, 12)
     d.rounded_rectangle([515, 730, 990, 930], radius=28, fill=(8, 40, 80, 230))
-    sb.fit_text(d, "100%", 545, 755, 66, "Bold", (255, 245, 200, 255), 410, center=True)
-    sb.fit_text(d, "relative humidity", 535, 850, 36, "Medium", (215, 240, 255, 250), 430, center=True)
-    sb.arrow(d, (750, 730), (230, 600), (150, 215, 255, 235), 11, 26)
+    sp.fit_text(d, "100%", 545, 755, 66, "Bold", (255, 245, 200, 255), 410, center=True)
+    sp.fit_text(d, "relative humidity", 535, 850, 36, "Medium", (215, 240, 255, 250), 430, center=True)
+    sp.arrow(d, (750, 730), (230, 600), (150, 215, 255, 235), 11, 26)
 
 
 def draw_mirror(d):
     d.rounded_rectangle([90, 760, 500, 1140], radius=28, fill=(10, 55, 85, 225))
     d.rounded_rectangle([580, 760, 990, 1140], radius=28, fill=(22, 42, 82, 225))
-    sb.fit_text(d, "grass", 110, 800, 46, "Bold", (220, 245, 255, 255), 360, center=True)
-    sb.fit_text(d, "cool mirror", 600, 800, 44, "Bold", (225, 235, 255, 255), 360, center=True)
+    sp.fit_text(d, "grass", 110, 800, 46, "Bold", (220, 245, 255, 255), 360, center=True)
+    sp.fit_text(d, "cool mirror", 600, 800, 44, "Bold", (225, 235, 255, 255), 360, center=True)
     droplet(d, 295, 970, 13)
     droplet(d, 785, 970, 13)
-    sb.fit_text(d, "from vapor", 110, 1060, 36, "Medium", (255, 245, 205, 250), 360, center=True)
-    sb.fit_text(d, "from vapor", 600, 1060, 36, "Medium", (255, 245, 205, 250), 360, center=True)
-    sb.arrow(d, (500, 950), (580, 950), (255, 210, 130, 235), 10, 22)
+    sp.fit_text(d, "from vapor", 110, 1060, 36, "Medium", (255, 245, 205, 250), 360, center=True)
+    sp.fit_text(d, "from vapor", 600, 1060, 36, "Medium", (255, 245, 205, 250), 360, center=True)
+    sp.arrow(d, (500, 950), (580, 950), (255, 210, 130, 235), 10, 22)
 
 
 def draw_split(d):
     d.rounded_rectangle([90, 760, 500, 1200], radius=28, fill=(10, 60, 90, 225))
     d.rounded_rectangle([580, 760, 990, 1200], radius=28, fill=(55, 30, 55, 225))
-    sb.fit_text(d, "We can say", 120, 820, 46, "Bold", (220, 245, 255, 255), 350)
-    sb.fit_text(d, "cooled air", 120, 920, 38, "Medium", (255, 255, 255, 245), 350)
-    sb.fit_text(d, "makes dew", 120, 1000, 38, "Medium", (255, 255, 255, 245), 350)
-    sb.fit_text(d, "Not in sources", 610, 820, 44, "Bold", (255, 225, 210, 255), 350)
-    sb.fit_text(d, "grass leaking", 610, 920, 36, "Medium", (255, 255, 255, 245), 350)
-    sb.fit_text(d, "water", 610, 1000, 36, "Medium", (255, 255, 255, 245), 350)
+    sp.fit_text(d, "We can say", 120, 820, 46, "Bold", (220, 245, 255, 255), 350)
+    sp.fit_text(d, "cooled air", 120, 920, 38, "Medium", (255, 255, 255, 245), 350)
+    sp.fit_text(d, "makes dew", 120, 1000, 38, "Medium", (255, 255, 255, 245), 350)
+    sp.fit_text(d, "Not in sources", 610, 820, 44, "Bold", (255, 225, 210, 255), 350)
+    sp.fit_text(d, "grass leaking", 610, 920, 36, "Medium", (255, 255, 255, 245), 350)
+    sp.fit_text(d, "water", 610, 1000, 36, "Medium", (255, 255, 255, 245), 350)
 
 
 def draw_final(d):
     vapor_dots(d, [150, 235, 320], 770)
-    sb.arrow(d, (360, 780), (600, 630), (255, 220, 140, 235), 12, 26)
+    sp.arrow(d, (360, 780), (600, 630), (255, 220, 140, 235), 12, 26)
     droplet(d, 720, 570, 12)
-    sb.fit_text(d, "air → dew", 600, 450, 38, "Medium", (200, 235, 255, 245), 350, center=True)
+    sp.fit_text(d, "air → dew", 600, 450, 38, "Medium", (200, 235, 255, 245), 350, center=True)
 
 
 DRAW = {"hook": draw_hook, "vapor": draw_vapor, "rh": draw_rh, "mirror": draw_mirror,
@@ -160,53 +160,51 @@ DRAW = {"hook": draw_hook, "vapor": draw_vapor, "rh": draw_rh, "mirror": draw_mi
 
 def generate_background():
     """Generate seven distinct moving AI clips and their gate sample frames."""
-    entries = generate_backgrounds(AI_PROMPTS, AI_SEEDS, AI_BG, sb.ffmpeg())
+    entries = generate_backgrounds(AI_PROMPTS, AI_SEEDS, AI_BG, sp.ffmpeg())
     print("BACKGROUND_CLIPS", [str(AI_BG / f"clip{i}.mp4") for i in range(1, 8)])
     print("GENERATION_RECORD", str(AI_BG / "generation_record.json"))
     return entries
 
 
 def build():
-    clips = sb.check_background_gate(AI_BG, 7)
-    audio, starts, duration = sb.make_narration(SCENES, SLUG, speed=SPEED)
-    sb.write_srt(SCENES, starts, duration, OUT / f"{SLUG}.srt")
-    lengths = sb.scene_lengths(starts, duration)
-    sb.check_lengths(lengths)
+    clips = sp.check_background_gate(AI_BG, 7)
+    audio, starts, duration = sp.make_audio(SCENES, SLUG, speed=SPEED)
+    sp.make_srt(SCENES, starts, duration, OUT / f"{SLUG}.srt")
+    lengths = sp.check_scene_lengths(starts, duration)
     final_at = starts[5] + 1.8
     assert starts[5] < final_at < duration
     scene_videos = []
     for i, scene in enumerate(SCENES):
         overlay = OUT / f"{SLUG}_overlay{i + 1}.png"
-        sb.draw_scene_overlay(scene, overlay, draw=DRAW[scene["kind"]])
+        sp.scene_overlay_png(scene, overlay, draw=DRAW[scene["kind"]])
         scene_out = OUT / f"{SLUG}_scene{i + 1}.mp4"
         if i + 1 < len(SCENES):
-            sb.render_scene(clips[i], overlay, lengths[i], scene_out)
+            sp.render_scene(clips[i], overlay, lengths[i], scene_out)
             scene_videos.append(scene_out)
         else:
             # Last narration line splits at final_at: scene clip first, then
             # the restated final card (concat order = playback order).
-            sb.render_scene(clips[i], overlay, final_at - starts[i], scene_out)
+            sp.render_scene(clips[i], overlay, final_at - starts[i], scene_out)
             scene_videos.append(scene_out)
             final_overlay = OUT / f"{SLUG}_overlay7.png"
-            sb.draw_scene_overlay(dict(FINAL_CARD, kind="finalcard"), final_overlay,
+            sp.scene_overlay_png(dict(FINAL_CARD, kind="finalcard"), final_overlay,
                                   draw=DRAW["final"])
             final_scene = OUT / f"{SLUG}_scene7.mp4"
-            sb.render_scene(clips[6], final_overlay, duration - final_at, final_scene)
+            sp.render_scene(clips[6], final_overlay, duration - final_at, final_scene)
             scene_videos.append(final_scene)
     list_path = OUT / f"{SLUG}_list.txt"
-    sb.write_concat_list(scene_videos, list_path)
     final = OUT / f"{SLUG}_fv.mp4"
-    sb.mux_final(list_path, audio, final)
-    sb.report_audio(SCENES, starts, duration, lengths)
+    sp.mux_final(scene_videos, audio, final, list_path=list_path)
+    sp.report_audio(SCENES, starts, duration, lengths)
     print("FINAL_CARD_AT", final_at)
-    sb.check_duration(duration)
+    sp.check_duration(duration)
 
 
 if __name__ == "__main__":
     if "--generate-bg" in sys.argv:
         generate_background()
     elif "--audio-check" in sys.argv:
-        _, starts, duration = sb.make_narration(SCENES, SLUG, speed=SPEED)
-        sb.report_audio(SCENES, starts, duration, sb.scene_lengths(starts, duration))
+        _, starts, duration = sp.make_audio(SCENES, SLUG, speed=SPEED)
+        sp.report_audio(SCENES, starts, duration, sp.scene_lengths(starts, duration))
     else:
         build()
