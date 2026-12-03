@@ -42,32 +42,24 @@ Usage:
   python build_rainbow_order.py                 # build_final video once
 """
 import argparse
-import json
 import shutil
 import subprocess
-import wave
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
+import shorts_pipeline as sp
 from detour_ffmpeg import ffmpeg as _ffmpeg
 FFMPEG = _ffmpeg()
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out_en"
 AI_BG = ROOT / "assets" / "ai_rainbow_order"
-W, H, FPS = 1080, 1920, 24
+W, H, FPS = sp.W, sp.H, sp.FPS
 # A checked, previously generated FreeVideo / MiniMax H3 rainbow clip. Used only
 # when FreeVideo generation is blocked by the RAM guard (recorded in VIDEO_RAINBOW_ORDER.md).
 REUSED_CLIP = ROOT / "assets" / "ocean2500" / "rainbow" / "clip1.mp4"
 
-MODEL = ROOT / "assets" / "tts" / "kokoro" / "kokoro-v1.0.int8.onnx"
-VOICES = ROOT / "assets" / "tts" / "kokoro" / "voices-v1.0.bin"
-VOICE_NAME = "af_heart"
-LANG = "en-us"
-SPEED = 0.88
-
-KIT = Path(r"E:\yt-shorts-kit")
 FV_OUTPUT = Path(r"E:\FreeVideo\runtime\ComfyUI\output")
 AI_PROMPT = (
     "Cinematic vertical view of one natural primary rainbow spanning a dark "
@@ -115,23 +107,8 @@ FINAL_CARD = {
 }
 
 
-def font(size, variation):
-    f = ImageFont.truetype("C:/Windows/Fonts/NotoSansJP-VF.ttf", size)
-    f.set_variation_by_name(variation)
-    return f
-
-
-def fit_text(d, text, x, y, size, variation, fill, max_w, center=False, stroke=0):
-    while size > 24:
-        f = font(size, variation)
-        if d.textbbox((0, 0), text, font=f)[2] <= max_w:
-            break
-        size -= 4
-    f = font(size, variation)
-    if center:
-        x = (W - d.textbbox((0, 0), text, font=f)[2]) // 2
-    d.text((x, y), text, font=f, fill=fill, stroke_width=stroke,
-           stroke_fill=(2, 18, 45, 255))
+fit_text = sp.fit_text
+arrow = sp.arrow
 
 
 def reuse_checked_clip(reason):
@@ -147,10 +124,7 @@ def reuse_checked_clip(reason):
 
 def generate_ai_background():
     """Try one low-memory FreeVideo clip; on RAM/queue failure reuse a checked AI clip."""
-    sys_path = str(KIT)
-    import sys
-    if sys_path not in sys.path:
-        sys.path.insert(0, sys_path)
+    sp.ensure_ytkit()
     from ytkit import freevideo
     AI_BG.mkdir(parents=True, exist_ok=True)
     try:
@@ -199,18 +173,6 @@ def ai_background(idx):
     img = Image.open(path).convert("RGBA").resize((W, H), Image.LANCZOS)
     shade = Image.new("RGBA", (W, H), (6, 12, 28, 62))
     return Image.alpha_composite(img, shade)
-
-
-def arrow(d, p1, p2, color, width=10, head=24):
-    d.line([p1, p2], fill=color, width=width)
-    dx, dy = p2[0] - p1[0], p2[1] - p1[1]
-    length = max(1.0, (dx * dx + dy * dy) ** 0.5)
-    ux, uy = dx / length, dy / length
-    px, py = -uy, ux
-    for s in (-1, 1):
-        q = (p2[0] - ux * head + s * px * head * 0.55,
-             p2[1] - uy * head + s * py * head * 0.55)
-        d.line([p2, q], fill=color, width=width)
 
 
 def draw_hook(d):
@@ -277,122 +239,42 @@ def draw_scene_image(scene, path):
     img = ai_background(idx)
     d = ImageDraw.Draw(img, "RGBA")
     DRAW[scene["kind"]](d)
-    d.rounded_rectangle([70, 470, W - 70, 750], radius=36, fill=(2, 18, 45, 210))
-    fit_text(d, scene["big"], 110, 510, 76, "Bold", (255, 255, 255, 255), 880, stroke=3)
-    fit_text(d, scene["sub"], 110, 620, 42, "Regular", (215, 235, 255, 255), 880, stroke=3)
-    fit_text(d, scene["src"], 110, 690, 32, "Regular", (170, 210, 245, 255), 880, stroke=3)
-    d.rectangle([0, 1400, W, 1660], fill=(0, 10, 30, 215))
-    y = 1440
-    for line in scene["captions"][:2]:
-        fit_text(d, line, 0, y, 58, "Medium", (255, 255, 255, 255), 1000,
-                 center=True, stroke=3)
-        y += 72
-    d.text((70, 1875), "THE DETOUR LAB", font=font(32, "Regular"),
-           fill=(255, 255, 255, 255))
+    sp.draw_chrome(d, scene["big"], scene["sub"], scene["src"],
+                   scene["captions"], panel="lower")
     img.save(path)
 
 
-_KOKORO = None
-
-
-def synth_scene(text, wav_path):
-    global _KOKORO
-    import soundfile as sf
-    if _KOKORO is None:
-        from kokoro_onnx import Kokoro
-        _KOKORO = Kokoro(str(MODEL), str(VOICES))
-    samples, sr = _KOKORO.create(text, voice=VOICE_NAME, lang=LANG, speed=SPEED)
-    sf.write(str(wav_path), samples, sr, subtype="PCM_16")
-
-
-def make_audio():
-    OUT.mkdir(parents=True, exist_ok=True)
-    wavs = []
-    for i, scene in enumerate(SCENES, 1):
-        wav = OUT / f"rainbow_order_scene{i}.wav"
-        synth_scene(scene["narr"], wav)
-        wavs.append(wav)
-    frames, starts = [], []
-    acc = 0.0
-    for i, p in enumerate(wavs):
-        with wave.open(str(p), "rb") as w:
-            rate = w.getframerate()
-            dur = w.getnframes() / rate
-            frames.append(w.readframes(w.getnframes()))
-        starts.append(acc)
-        acc += dur
-        if i < len(wavs) - 1:
-            frames.append(b"\x00\x00" * int(rate * 0.2))
-            acc += 0.2
-    frames.append(b"\x00\x00" * int(rate * 1.0))
-    audio = OUT / "rainbow_order_narration.wav"
-    with wave.open(str(audio), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(rate)
-        w.writeframes(b"".join(frames))
-    with wave.open(str(audio), "rb") as wf:
-        duration = wf.getnframes() / wf.getframerate()
-    (OUT / "rainbow_order_scene_starts.json").write_text(
-        json.dumps({"scene_starts": starts, "audio_duration": duration}), encoding="utf8"
-    )
-    return audio, starts, duration
-
-
-def stamp(t):
-    ms = int(round(t * 1000))
-    h, ms = divmod(ms, 3600000)
-    m, ms = divmod(ms, 60000)
-    s, ms = divmod(ms, 1000)
-    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
-
-
-def make_srt(starts, duration):
-    ends = [starts[i + 1] - 0.1 for i in range(len(starts) - 1)] + [duration - 0.1]
-    lines = []
-    for i, scene in enumerate(SCENES):
-        lines += [str(i + 1), f"{stamp(starts[i])} --> {stamp(ends[i])}", scene["narr"], ""]
-    (OUT / "rainbow_order.srt").write_text("\n".join(lines), encoding="utf8")
-
-
 def build():
-    audio, starts, duration = make_audio()
-    if not 30.0 <= duration <= 45.0:
-        raise RuntimeError(f"audio duration {duration:.3f}s is outside 30-45s")
-    scene_durations = [starts[i + 1] - starts[i] for i in range(len(starts) - 1)]
-    if any(not 3.0 <= d <= 9.0 for d in scene_durations):
-        raise RuntimeError(f"scene outside 3-9s: {scene_durations}")
-    make_srt(starts, duration)
+    audio, starts, duration = sp.make_audio(SCENES, "rainbow_order", out_dir=OUT)
+    sp.check_duration(duration)
+    scene_durations = sp.check_scene_lengths(starts, duration,
+                                             include_last=False)
+    sp.make_srt(SCENES, starts, duration, OUT / "rainbow_order.srt")
     ends = list(starts[1:]) + [duration]
     # Keep the uncertainty card up through "Our sources list six and seven".
     final_at = starts[5] + 6.0
     assert starts[5] < final_at < duration
     final_card = OUT / "rainbow_order_overlay7.png"
     draw_scene_image(FINAL_CARD, final_card)
-    lines = []
+    entries = []
     for i, scene in enumerate(SCENES):
         img = OUT / f"rainbow_order_overlay{i + 1}.png"
         draw_scene_image(scene, img)
         if i + 1 < len(SCENES):
-            lines += [f"file '{img}'", f"duration {ends[i] - starts[i]:.3f}"]
+            entries.append((img, ends[i] - starts[i]))
         else:
-            lines += [f"file '{img}'", f"duration {final_at - starts[i]:.3f}",
-                      f"file '{final_card}'", f"duration {ends[i] - final_at:.3f}"]
-    lines.append(f"file '{final_card}'")
-    (OUT / "rainbow_order_list.txt").write_text("\n".join(lines), encoding="utf8")
+            entries += [(img, final_at - starts[i]),
+                        (final_card, ends[i] - final_at),
+                        (final_card, None)]
+    sp.write_concat_list(entries, OUT / "rainbow_order_list.txt")
 
-    bgm = ROOT / "assets" / "bgm_maou" / "maou_bgm_piano12.mp3"
     final = OUT / "rainbow_order_fv.mp4"
     cmd = [
         FFMPEG, "-y", "-f", "concat", "-safe", "0",
         "-i", str(OUT / "rainbow_order_list.txt"),
-        "-i", str(audio), "-i", str(bgm),
+        "-i", str(audio), "-i", str(sp.BGM),
         "-vf", f"scale={W}:{H},fps={FPS}",
-        "-filter_complex",
-        "[1:a]volume=1.0[narr];[2:a]volume=0.06[bg];"
-        "[narr][bg]amix=inputs=2:duration=first:dropout_transition=0,"
-        "loudnorm=I=-14:TP=-1.5:LRA=11,"
-        "alimiter=limit=0.7:attack=5:release=50:level=0[mix]",
+        "-filter_complex", sp.audio_mix_filter(),
         "-map", "0:v:0", "-map", "[mix]",
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
         "-c:a", "aac", "-b:a", "192k", "-shortest", str(final),
@@ -418,9 +300,9 @@ if __name__ == "__main__":
     elif args.reuse_existing_bg:
         reuse_checked_clip("recorded FreeVideo RAM-guard failure")
     elif args.measure:
-        audio, starts, duration = make_audio()
+        _, starts, duration = sp.make_audio(SCENES, "rainbow_order", out_dir=OUT)
         print("DURATION", duration)
         print("SCENE_STARTS", starts)
-        print("SCENE_DURATIONS", [starts[i + 1] - starts[i] for i in range(len(starts) - 1)])
+        print("SCENE_DURATIONS", sp.scene_lengths(starts, duration))
     else:
         build()

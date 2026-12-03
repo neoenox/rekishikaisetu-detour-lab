@@ -301,10 +301,17 @@ def scene_lengths(starts, duration):
     return [ends[i] - starts[i] for i in range(len(starts))]
 
 
-def check_scene_lengths(starts, duration, min_s=SCENE_MIN_S, max_s=SCENE_MAX_S):
-    """Return per-scene lengths; raise RuntimeError outside ``min_s``-``max_s``."""
+def check_scene_lengths(starts, duration, min_s=SCENE_MIN_S, max_s=SCENE_MAX_S,
+                        include_last=True):
+    """Return per-scene lengths; raise RuntimeError outside ``min_s``-``max_s``.
+
+    ``include_last=False`` checks only the spans between consecutive scene
+    starts (the final card's tail is exempt), matching builds whose last
+    scene intentionally runs longer.
+    """
     lengths = scene_lengths(starts, duration)
-    for i, length in enumerate(lengths, 1):
+    checked = lengths if include_last else lengths[:-1]
+    for i, length in enumerate(checked, 1):
         if not min_s <= length <= max_s:
             raise RuntimeError(
                 f"scene {i} length {length:.3f}s outside {min_s}-{max_s}s")
