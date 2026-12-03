@@ -19,8 +19,59 @@ concept change touches one place. Working branch: `entropy-governance`.
     AGENT_TEAM.md).
 - [x] Ratchet verified: a probe `build_ratchet_probe.py` defining `font()`
   fails `test_no_new_pipeline_reimplementations`; removing it restores green.
-- [ ] Phase 3 — deliverables: before/after table, bug list, authority table,
-  agent eval (AUTHORITY.md done; rest pending)
+- [~] Phase 3 — deliverables below; agent eval is a doc-trace substitute
+  (subagent sessions unavailable: "no API providers").
+
+## Before / after
+
+| Concept | Before | After | Enforcement |
+| --- | --- | --- | --- |
+| Narration TTS + timing + SRT | 34 private copies across `build_*.py` | `sp.make_audio` / `sp.synth_scene` / `sp.make_srt` | AST ratchet + `test_shorts_pipeline.py` |
+| Overlay chrome (panel, 2-line captions, footer) | 35 copies; drift: panel alpha 205/210/220/230, caption font 54 vs 58, stroke on/off | `sp.draw_chrome` / `sp.scene_overlay_png` (`panel="lower"` variant) | ratchet |
+| `font()` / `fit_text()` / `arrow()` | 31 / ~15 identical copies | `sp.font` / `sp.fit_text` / `sp.arrow` | ratchet |
+| Scene-length + duration validation, concat list | ~30 copies of asserts | `sp.check_scene_lengths` / `sp.check_duration` / `sp.write_concat_list` | ratchet + unit tests |
+| Final ffmpeg mix (BGM + loudnorm + limiter) | 3 conventions: BGM 0.10 (12 scripts) vs 0.06 (22), `alimiter` in only 13, `limit=0.95` outlier in red_sprite | `sp.audio_mix_filter` + `sp.mux_final` — one spec (ADR-0002: BGM 0.06, loudnorm I=-14/TP=-1.5/LRA=11, alimiter limit=0.7) | ratchet + `test_mix_filter` |
+| ffmpeg / ytkit path | `sys.path.insert(0, "E:\\yt-shorts-kit")` hardcoded per script | `sp.ffmpeg()` / `sp.ensure_ytkit()` | ratchet (names in PIPELINE_NAMES) |
+| AI background generation | 13 private `generate_background` copies, wait 900 vs 1800 s, bypassed distinctness gate | `background_generator.generate_backgrounds` + `sp.check_background_gate` + `check_backgrounds.assert_distinct_backgrounds` | gate functions + SPEC §4 |
+| "Which implementation" knowledge | `IMPLEMENTATION_MAP.md` + `ENTROPY_*.md` + `short_build.py` vs `shorts_pipeline.py` duplication | `entropy/AUTHORITY.md`, linked from README.md and AGENT_TEAM.md | docs |
+| Pipeline tests | zero coverage | `tests/test_shorts_pipeline.py` (33 tests total in suite) | pytest |
+
+Visible changes for migrated episodes: narration/SRT/chrome pixel-identical
+(same constants); audio mix converges on ADR-0002 — scripts that rendered
+BGM at 0.10 or without `alimiter` now match the channel-standard mix. That
+is the intended bug fix (B1-a), not a regression.
+
+## Bugs found (summary; details in TASK_POOL.md)
+
+- B1-a BGM loudness drift — fixed going forward via `audio_mix_filter`;
+  already-rendered videos keep their old mix (rebuilds are human-scheduled).
+- B1-b `build_red_sprite.py` `alimiter=limit=0.95` vs canonical 0.7 —
+  authored that way in `6e7ecc4`; converges when the script migrates.
+- B1-c `build_fv.py` brittle scene-count/timing reads — frozen draft,
+  record only.
+- Compliance flag (TASK_POOL.md): single-clip background episodes may violate
+  the 2026-11-30 background rule; publication decisions are human-owned.
+
+## Agent eval (substitute — no subagent API available)
+
+Traced three typical requirements as a newcomer would, starting from
+README.md / AGENT_TEAM.md:
+
+1. **"Build a new Short about X"** → AGENT_TEAM.md:31 → AUTHORITY.md
+   "Episode build pipeline" → copy `build_dew_point.py` structure, import
+   `shorts_pipeline as sp`. PASS.
+2. **"BGM too loud, change it for all videos"** → AUTHORITY.md "Final mux"
+   row → `sp.audio_mix_filter`/`sp.mux_final`, spec in ADR-0002. Canonical
+   location is findable in one hop. CAVEAT: only migrated scripts use it;
+   the 24 OFFENDERS still carry private mixes until migration completes.
+3. **"Caption text too small, enlarge everywhere"** → AUTHORITY.md "Overlay
+   chrome" row → `sp.draw_chrome`/`sp.scene_overlay_png`. Same coverage
+   caveat as (2).
+
+Violation check: `build_ratchet_probe.py` defining `font()` fails
+`test_no_new_pipeline_reimplementations` — machine stops re-divergence.
+Honest gap: a true fresh-session eval could not run (subagent API
+unavailable); the trace above is self-administered.
 
 ## Environment notes
 
