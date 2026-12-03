@@ -65,6 +65,7 @@ Read `SPEC.md` §3–4, `SHORTS_STRATEGY.md`, and `ASK_STUDIO_STRATEGY.md`, then
 | File | What it is |
 | --- | --- |
 | `SPEC.md` | Specification: format, evidence rules, upload settings, voice licenses, open decisions |
+| `IMPLEMENTATION_MAP.md` | Authoritative "which implementation for what" table; standard build pipeline is `short_build.py` |
 | `channel.toml` | Channel name, tagline, about text, voice and credit settings |
 | `ABOUT.md` | Full channel description, ready to paste into YouTube |
 | `DESCRIPTION_TEMPLATE.md` | Template for the bottom of every video description |
