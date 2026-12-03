@@ -20,17 +20,15 @@ Commands (PowerShell, from the repo root):
   & 'C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe' build_ninjasat_thermosphere.py --audio-check
   & 'C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe' build_ninjasat_thermosphere.py
 """
-import json
 import shutil
 import subprocess
 import sys
-import wave
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
-from detour_ffmpeg import ffmpeg as _ffmpeg
-FFMPEG = _ffmpeg()
+import shorts_pipeline as sp
+FFMPEG = sp.ffmpeg()
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out_en"
@@ -38,10 +36,6 @@ AI_BG = ROOT / "assets" / "ai_ninjasat_thermosphere"
 FALLBACK = AI_BG / "fallback_pool"
 W, H, FPS = 1080, 1920, 24
 
-MODEL = ROOT / "assets" / "tts" / "kokoro" / "kokoro-v1.0.int8.onnx"
-VOICES = ROOT / "assets" / "tts" / "kokoro" / "voices-v1.0.bin"
-VOICE_NAME = "af_heart"
-LANG = "en-us"
 SPEED = 1.00
 
 AI_PROMPTS = [
@@ -94,24 +88,6 @@ SCENES = [
 ]
 
 
-def font(size, variation):
-    f = ImageFont.truetype("C:/Windows/Fonts/NotoSansJP-VF.ttf", size)
-    f.set_variation_by_name(variation)
-    return f
-
-
-def fit_text(d, text, x, y, size, variation, fill, max_w, center=False, stroke=0):
-    while size > 24:
-        f = font(size, variation)
-        if d.textbbox((0, 0), text, font=f)[2] <= max_w:
-            break
-        size -= 2
-    f = font(size, variation)
-    xx = x + (max_w - d.textbbox((0, 0), text, font=f)[2]) // 2 if center else x
-    d.text((xx, y), text, font=f, fill=fill,
-           stroke_width=stroke, stroke_fill=(2, 18, 45, 255))
-
-
 def prepare_fallback():
     """Six already checked AI frames from earlier builds, used only if generation fails."""
     sources = [
@@ -141,69 +117,6 @@ def generate_background():
         print("BG", e["index"], e.get("source"), e.get("error"))
 
 
-def wav_duration(path):
-    with wave.open(str(path), "rb") as w:
-        return w.getnframes() / w.getframerate()
-
-
-def synth_scene(text, wav_path):
-    import soundfile as sf
-    from kokoro_onnx import Kokoro
-    samples, sr = Kokoro(str(MODEL), str(VOICES)).create(
-        text, voice=VOICE_NAME, lang=LANG, speed=SPEED)
-    sf.write(str(wav_path), samples, sr, subtype="PCM_16")
-
-
-def make_audio():
-    wavs = []
-    for i, scene in enumerate(SCENES, 1):
-        wav = OUT / ("ninjasat_thermosphere_scene%d.wav" % i)
-        if not wav.exists():
-            synth_scene(scene["narr"], wav)
-        wavs.append(wav)
-    frames, starts = [], []
-    acc = 0.0
-    rate = 24000
-    for i, p in enumerate(wavs):
-        with wave.open(str(p), "rb") as w:
-            rate = w.getframerate()
-            dur = w.getnframes() / rate
-            frames.append(w.readframes(w.getnframes()))
-        starts.append(acc)
-        acc += dur
-        if i < len(wavs) - 1:
-            frames.append(b"\x00\x00" * int(rate * 0.10))
-            acc += 0.10
-    frames.append(b"\x00\x00" * int(rate * 0.6))
-    audio = OUT / "ninjasat_thermosphere_narration.wav"
-    with wave.open(str(audio), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(rate)
-        w.writeframes(b"".join(frames))
-    duration = wav_duration(audio)
-    (OUT / "ninjasat_thermosphere_scene_starts.json").write_text(
-        json.dumps({"scene_starts": starts, "audio_duration": duration}), encoding="utf8")
-    return audio, starts, duration
-
-
-def stamp(t):
-    ms = int(round(t * 1000))
-    h, ms = divmod(ms, 3600000)
-    m, ms = divmod(ms, 60000)
-    s, ms = divmod(ms, 1000)
-    return "%02d:%02d:%02d,%03d" % (h, m, s, ms)
-
-
-def make_srt(starts, duration):
-    ends = [starts[i + 1] - 0.1 for i in range(len(starts) - 1)] + [duration - 0.1]
-    lines = []
-    for i, scene in enumerate(SCENES):
-        lines += [str(i + 1), stamp(starts[i]) + " --> " + stamp(ends[i]),
-                  scene["narr"], ""]
-    (OUT / "ninjasat_thermosphere.srt").write_text("\n".join(lines), encoding="utf8")
-
-
 def draw_scene_image(scene, bg_path, path):
     img = Image.open(bg_path).convert("RGBA")
     if img.size != (W, H):
@@ -211,17 +124,8 @@ def draw_scene_image(scene, bg_path, path):
     shade = Image.new("RGBA", (W, H), (4, 16, 38, 58))
     img = Image.alpha_composite(img, shade)
     d = ImageDraw.Draw(img, "RGBA")
-    d.rounded_rectangle([70, 110, W - 70, 470], radius=36, fill=(2, 18, 45, 215))
-    fit_text(d, scene["big"], 110, 155, 62, "Bold", (255, 255, 255, 255), 870, stroke=3)
-    fit_text(d, scene["sub"], 110, 275, 38, "Regular", (205, 230, 255, 255), 870, stroke=3)
-    fit_text(d, scene["src"], 110, 375, 30, "Regular", (160, 200, 240, 255), 870, stroke=3)
-    d.rectangle([0, 1400, W, 1660], fill=(0, 10, 30, 220))
-    y = 1440
-    for line in scene["captions"][:2]:
-        fit_text(d, line, 90, y, 40, "Medium", (255, 255, 255, 255), 900, center=True, stroke=3)
-        y += 76
-    d.text((70, 1875), "THE DETOUR LAB", font=font(32, "Regular"),
-           fill=(255, 255, 255, 255))
+    sp.draw_chrome(d, scene["big"], scene["sub"], scene["src"],
+                   scene["captions"])
     img.save(path)
 
 
@@ -233,43 +137,30 @@ def build():
                 str(p) + " — run --generate-bg first; no vector or photo substitute is allowed.")
     from check_backgrounds import assert_distinct_backgrounds
     assert_distinct_backgrounds([AI_BG / ("bg%d.png" % i) for i in range(1, len(SCENES) + 1)])
-    audio, starts, duration = make_audio()
-    make_srt(starts, duration)
-    ends = list(starts[1:]) + [duration]
-    lengths = [ends[i] - starts[i] for i in range(len(SCENES))]
-    for i, length in enumerate(lengths, 1):
-        if not 3 <= length <= 9:
-            raise RuntimeError("scene %d length %.3fs outside 3-9s" % (i, length))
-    lines = []
+    audio, starts, duration = sp.make_audio(
+        SCENES, "ninjasat_thermosphere", speed=SPEED)
+    sp.make_srt(SCENES, starts, duration, OUT / "ninjasat_thermosphere.srt")
+    lengths = sp.check_scene_lengths(starts, duration)
+    entries = []
     for i, scene in enumerate(SCENES):
         img = OUT / ("ninjasat_thermosphere_overlay%d.png" % (i + 1))
         draw_scene_image(scene, AI_BG / ("bg%d.png" % (i + 1)), img)
-        lines += ["file '" + str(img) + "'", "duration %.3f" % lengths[i]]
-    (OUT / "ninjasat_thermosphere_list.txt").write_text("\n".join(lines), encoding="utf8")
-    bgm = ROOT / "assets" / "bgm_maou" / "maou_bgm_piano12.mp3"
+        entries.append((img, lengths[i]))
+    sp.write_concat_list(entries, OUT / "ninjasat_thermosphere_list.txt")
     final = OUT / "ninjasat_thermosphere.mp4"
     cmd = [
         FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", str(OUT / "ninjasat_thermosphere_list.txt"),
-        "-i", str(audio), "-i", str(bgm),
-        "-vf", "scale=%d:%d,fps=%d" % (W, H, FPS),
-        "-filter_complex",
-        "[1:a]volume=1.0[narr];[2:a]volume=0.06[bg];"
-        "[narr][bg]amix=inputs=2:duration=first:dropout_transition=0,"
-        "loudnorm=I=-14:TP=-1.5:LRA=11,"
-        "alimiter=limit=0.7:attack=5:release=50:level=0[mix]",
+        "-i", str(audio), "-i", str(sp.BGM),
+        "-vf", "scale=%d:%d,fps=%d" % (sp.W, sp.H, sp.FPS),
+        "-filter_complex", sp.audio_mix_filter(),
         "-map", "0:v:0", "-map", "[mix]",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(sp.FPS),
         "-c:a", "aac", "-b:a", "192k", "-shortest", str(final),
     ]
     subprocess.run(cmd, check=True, capture_output=True)
-    words = sum(len(s["narr"].split()) for s in SCENES)
     print("VIDEO", final)
-    print("WORDS", words)
-    print("SCENE_STARTS", starts)
-    print("SCENE_LENGTHS", lengths)
-    print("DURATION", duration)
-    if not 30 <= duration <= 45:
-        raise RuntimeError("duration %.3fs outside 30-45s" % duration)
+    sp.report_audio(SCENES, starts, duration, lengths)
+    sp.check_duration(duration)
 
 
 if __name__ == "__main__":
@@ -278,10 +169,10 @@ if __name__ == "__main__":
     elif "--generate-bg" in sys.argv:
         generate_background()
     elif "--audio-check" in sys.argv:
-        _, starts, duration = make_audio()
-        ends = list(starts[1:]) + [duration]
-        print("WORDS", sum(len(s["narr"].split()) for s in SCENES))
-        print("SCENE_LENGTHS", [round(ends[i] - starts[i], 3) for i in range(len(SCENES))])
-        print("DURATION", duration)
+        _, starts, duration = sp.make_audio(
+            SCENES, "ninjasat_thermosphere", speed=SPEED)
+        sp.report_audio(SCENES, starts, duration,
+                        sp.scene_lengths(starts, duration))
+        sp.check_duration(duration)
     else:
         build()
