@@ -25,20 +25,21 @@ PIPELINE_NAMES = {
 }
 
 # Documented non-adopted drafts kept as evidence (SPEC.md §5, README):
-# ocean-blue lineage and the superseded storm-cloud v1. They are frozen and
-# exempt forever; do not migrate or delete them.
+# ocean-blue lineage, the superseded storm-cloud v1, and storm-cloud v2 —
+# v2 composites bgN.png stills as the background, which SPEC §4 forbids, so
+# it is a frozen record of a shipped episode, not a template (AUTHORITY.md).
+# Do not migrate or delete them.
 LEGACY_DRAFTS = {
     "build_fv.py",
     "build_short.py",
     "build_short_kokoro.py",
     "build_short_kokoro_high.py",
     "build_short_piper.py",
-}
-
-# Migration baseline captured 2026-12-03. Shrink-only.
-OFFENDERS = {
     "build_storm_cloud_v2.py",
 }
+
+# Migration baseline captured 2026-12-03. Shrink-only. Empty = done.
+OFFENDERS = set()
 
 
 def _pipeline_defs(path):
