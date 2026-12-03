@@ -69,6 +69,21 @@ on publication hold until rebuilt. **Action: audit which scheduled episodes
 used single-clip backgrounds before touching their build scripts; do not
 "fix" by regenerating — publication decisions are human-owned.**
 
+## Pending human decision (migration stopped here deliberately)
+
+- `build_red_sprite.py` and `build_storm_cloud_v2.py` are the last two
+  `OFFENDERS`. Both use bespoke overlay designs that predate the canonical
+  chrome: red_sprite has per-scene accent colors, gradient bars, arial fonts,
+  a different SRT cue-timing rule, WARN-instead-of-raise duration policy and
+  per-scene moving clips; storm_cloud_v2 has anchor-centered `fit_text`
+  semantics and a two-pass concat+mix assembly. Migrating them onto
+  `sp.draw_chrome`/`sp.make_srt`/`sp.audio_mix_filter` changes rendered
+  output (visible change + fixes B1-b `alimiter=0.95`→0.7) → needs sign-off.
+  Partial audio-only migration was rejected: it would leave private
+  `font`/`fit_text` defs anyway and mix two conventions in one file.
+- `build_rainbow.py` was being migrated by the parallel session at last
+  check; verify `git log` before touching it.
+
 ## Bugs found so far
 
 - B1-a: BGM loudness inconsistency — 12 scripts render BGM at 0.10, 22 at
@@ -82,3 +97,9 @@ used single-clip backgrounds before touching their build scripts; do not
   Fix lands when red_sprite migrates to `shorts_pipeline.audio_mix_filter`.
 - B1-c: `build_fv.py` hardcodes `range(5)` scene count and reads timings from
   `kokoro_scene_starts.json`; brittle but it is a frozen draft — record only.
+- B1-d: narration/mix drift converged by migration — `cloud_float` gap 0.10 s
+  / tail 0.6 s vs canonical 0.2/1.0; `ice_floats`, `mirror_flip`,
+  `soap_bubble_colors` had no `alimiter` in their private mix. All now use
+  `sp.make_audio` / `sp.audio_mix_filter`; takes effect on next rebuild.
+- B1-e: `star_twinkle` scene-1 opening re-synthesis at speed 0.96 kept via
+  `fit_opening` on `sp.synth_scene` (sanctioned per-scene exception).

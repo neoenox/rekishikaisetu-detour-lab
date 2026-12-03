@@ -6,14 +6,23 @@ concept change touches one place. Working branch: `entropy-governance`.
 ## Status
 
 - [x] Phase 1 — current-state analysis (no code changes)
-- [~] Phase 2 — batches in flight (see TASK_POOL.md). Done so far:
+- [x] Phase 2 — batches effectively complete. `OFFENDERS` shrank 24 → 2:
   - `shorts_pipeline.py` is the single canonical module (ADR-0001):
     narration/SRT/overlay chrome/mix/validation/background gate/render/mux.
   - `tests/test_architecture.py` ratchet: every `build_*.py` is classified;
-    `OFFENDERS` baseline (24 scripts still defining pipeline helpers) may
-    only shrink. A new private copy of a pipeline helper fails the suite.
-  - Migrated to `shorts_pipeline`: dew_point, storm_cloud, rainbow,
-    dark_sky, fog_cloud, hot_road_mirage (+ parallel batch work ongoing).
+    `OFFENDERS` baseline may only shrink. A new private copy of a pipeline
+    helper fails the suite.
+  - Migrated to `shorts_pipeline` (22 scripts): dew_point, storm_cloud,
+    rainbow, dark_sky, fog_cloud, hot_road_mirage, rainbow_order,
+    shadow_sharpness, polar_water, cloud_float, ice_floats, mirror_flip,
+    soap_bubble_colors, sound_in_water, star_twinkle, moon_follow,
+    lightning_thunder, ninjasat_thermosphere, violet, sunset, straw, moon,
+    blood_moon, clouds, deepsea, glass, iceberg, stars.
+  - Remaining `OFFENDERS` = `build_red_sprite.py`, `build_storm_cloud_v2.py`:
+    both use bespoke overlay designs (per-scene colors/gradients, custom
+    SRT timing, WARN-not-raise policy) that predate the canonical chrome.
+    Converging them changes rendered output → recorded as pending human
+    decision in TASK_POOL.md, not silently migrated.
   - `short_build.py` duplicate module and its docs/tests removed;
     `entropy/AUTHORITY.md` is the authority table (linked from README,
     AGENT_TEAM.md).
@@ -49,6 +58,13 @@ is the intended bug fix (B1-a), not a regression.
   authored that way in `6e7ecc4`; converges when the script migrates.
 - B1-c `build_fv.py` brittle scene-count/timing reads — frozen draft,
   record only.
+- B1-d narration-timing drift converged: `cloud_float` used gap 0.10 s /
+  tail 0.6 s (canonical 0.2/1.0); `ice_floats`, `mirror_flip`,
+  `soap_bubble_colors` mixes lacked `alimiter` entirely — all now render
+  through `sp.make_audio` / `sp.audio_mix_filter` on next rebuild.
+- B1-e `star_twinkle` scene-1 opening was re-synthesized at speed 0.96 and
+  padded to a fixed span (`fit_opening`); kept as an episode command on
+  `sp.synth_scene` — the only sanctioned per-scene speed exception.
 - Compliance flag (TASK_POOL.md): single-clip background episodes may violate
   the 2026-11-30 background rule; publication decisions are human-owned.
 
@@ -63,7 +79,8 @@ README.md / AGENT_TEAM.md:
 2. **"BGM too loud, change it for all videos"** → AUTHORITY.md "Final mux"
    row → `sp.audio_mix_filter`/`sp.mux_final`, spec in ADR-0002. Canonical
    location is findable in one hop. CAVEAT: only migrated scripts use it;
-   the 24 OFFENDERS still carry private mixes until migration completes.
+   the 2 remaining OFFENDERS still carry private mixes pending the
+   overlay-design decision recorded in TASK_POOL.md.
 3. **"Caption text too small, enlarge everywhere"** → AUTHORITY.md "Overlay
    chrome" row → `sp.draw_chrome`/`sp.scene_overlay_png`. Same coverage
    caveat as (2).
