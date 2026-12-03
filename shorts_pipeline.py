@@ -410,15 +410,19 @@ def check_background_gate(bg_dir, count):
     return clips
 
 
-def render_scene(clip, overlay, length, out_path, *, ffmpeg=None, fps=FPS):
-    """Composite one scene: moving AI clip under the transparent overlay."""
+def render_scene(clip, overlay, length, out_path, *, ffmpeg=None, fps=FPS,
+                 extra_vf=""):
+    """Composite one scene: moving AI clip under the transparent overlay.
+    ``extra_vf`` appends episode-specific filters (e.g. a color grade) to the
+    background chain before the overlay."""
     ffmpeg = ffmpeg or globals()["ffmpeg"]()
+    grade = f",{extra_vf}" if extra_vf else ""
     cmd = [
         ffmpeg, "-y", "-stream_loop", "-1", "-i", str(clip),
         "-i", str(overlay),
         "-filter_complex",
         f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-        f"fps={fps},trim=duration={length:.3f}[bg];[bg][1:v]overlay=0:0[v]",
+        f"fps={fps},trim=duration={length:.3f}{grade}[bg];[bg][1:v]overlay=0:0[v]",
         "-map", "[v]", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
         "-r", str(fps), str(out_path),
     ]
