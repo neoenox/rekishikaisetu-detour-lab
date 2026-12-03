@@ -58,16 +58,56 @@ parallel implementations of the same concept found in the repo.
 | 14 | Review-tooling consolidation (D10) | Low value, thin wrappers; record only unless time remains | record |
 | 15 | `.srt`/caption keyword-source unification | Captions are per-script data today; standard is "two keyword lines" — already data, not code | record |
 
-## Compliance flag (record only — needs human decision)
+## Compliance audit — scheduled uploads (2026-12-04, strict SPEC §4 rule)
 
-`research/background_exception_2026-11-30.md` records the user's strict
-ruling: frames from ONE AI clip do not count as distinct backgrounds.
-Scripts using the single-clip + N-frames strategy (`FRAME_TIMES`,
-`extract_frames`, `reuse_checked_clip`) may therefore be non-compliant for
-any episode not yet publicly released. Storm cloud and dew point are already
-on publication hold until rebuilt. **Action: audit which scheduled episodes
-used single-clip backgrounds before touching their build scripts; do not
-"fix" by regenerating — publication decisions are human-owned.**
+Cross-referenced `out_en/upload_ids.json` publish dates, upload timestamps,
+and each episode's background strategy. Only `rainbow` was rebuilt and
+re-uploaded after the 2026-11-30 strict ruling; `storm_cloud`/`dew_point`
+are held to 2027-03-01. **Every other future-dated upload still carries its
+pre-ruling build.** Publication decisions are human-owned — nothing was
+rescheduled by the agent.
+
+### Non-compliant, still scheduled (20)
+
+| Episode | Publish (JST) | Violation |
+|---|---|---|
+| iceberg | 2026-12-07 | Pillow-drawn backgrounds, not AI |
+| blood_moon | 2026-12-09 | FreeVideo clip2/3 reused across 5 scenes |
+| stars | 2026-12-12 | Pillow-drawn backgrounds |
+| glass | 2026-12-14 | Pillow-drawn backgrounds |
+| straw | 2026-12-16 | Pillow-drawn backgrounds |
+| ice_floats | 2026-12-21 | single AI clip → frames (FRAME_TIMES) |
+| lightning_thunder | 2026-12-23 | single clip → frames |
+| hot_road_mirage | 2026-12-25 | single clip → frames |
+| rainbow_order | 2026-12-28 | single clip → frames |
+| mirror_flip | 2026-12-30 | single clip → frames |
+| fog_cloud | 2027-01-01 | single clip → frames |
+| soap_bubble_colors | 2027-01-04 | single clip → frames |
+| star_twinkle | 2027-01-06 | single clip → frames |
+| shadow_sharpness | 2027-01-08 | single clip → frames |
+| sound_in_water | 2027-01-13 | single clip → frames |
+| dark_sky | 2027-01-15 | single clip → frames; also reuses `ai_star_twinkle` clip |
+| sunset | 2027-01-18 | FreeVideo clips reused (1,1,3,4,1) |
+| cloud_float | 2027-01-20 | single clip → frames |
+| moon_follow | 2027-01-22 | single clip → frames |
+| polar_water | 2027-01-25 | single clip → frames |
+
+### Compliant or held
+
+- `rainbow` 2026-12-11 — rebuilt 2026-12-03, 7 distinct AI clips +
+  `check_background_gate` (`assets/ai_rainbow/clip1-7.mp4`).
+- `storm_cloud`, `dew_point` — held to 2027-03-01 pending compliant
+  rebuild (see exception record).
+- Already public (record only, cannot unschedule): moon, violet,
+  ninjasat_thermosphere, ocean blue, clouds, deep sea.
+- `red_sprite` — uploaded private, `publish_at` unset; uses per-scene
+  distinct AI clips, so compliant anyway.
+
+**Urgency:** `iceberg` publishes 2026-12-07 (3 days). Recommended human
+action per episode: hold the publish date (same `schedule_video` path as
+storm_cloud/dew_point) or approve rebuild+reupload. Rebuilds need the
+FreeVideo endpoint (port 8188) which was down on 2026-11-30 — check
+`ytkit.freevideo.queue_state()` first.
 
 ## Resolved: last two OFFENDERS (2026-12-03)
 
