@@ -37,7 +37,6 @@ LEGACY_DRAFTS = {
 
 # Migration baseline captured 2026-12-03. Shrink-only.
 OFFENDERS = {
-    "build_glass.py",
     "build_iceberg.py",
     "build_red_sprite.py",
     "build_storm_cloud_v2.py",
