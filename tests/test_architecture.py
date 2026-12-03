@@ -44,12 +44,10 @@ OFFENDERS = {
     "build_iceberg.py",
     "build_moon.py",
     "build_red_sprite.py",
-    "build_soap_bubble_colors.py",
     "build_sound_in_water.py",
     "build_star_twinkle.py",
     "build_stars.py",
     "build_storm_cloud_v2.py",
-    "build_straw.py",
 }
 
 
