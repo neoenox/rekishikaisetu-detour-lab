@@ -16,26 +16,20 @@ No source URL failed on 2026-11-28. Failed URLs from the earlier research pass
 are recorded in out_en/stars_script.md and are not used here.
 Script: out_en/stars_script.md
 """
-import json
 import math
 import subprocess
-import wave
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
+
+import shorts_pipeline as sp
 
 from detour_ffmpeg import ffmpeg as _ffmpeg
 FFMPEG = _ffmpeg()
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out_en"
-W, H, FPS = 1080, 1920, 24
-
-MODEL = ROOT / "assets" / "tts" / "kokoro" / "kokoro-v1.0.int8.onnx"
-VOICES = ROOT / "assets" / "tts" / "kokoro" / "voices-v1.0.bin"
-VOICE_NAME = "af_heart"
-LANG = "en-us"
-SPEED = 0.88
+W, H, FPS = sp.W, sp.H, sp.FPS
 
 SCENES = [
     {"narr": "Stars appear at night. At noon, only the Sun and a blue sky.",
@@ -56,11 +50,8 @@ SCENES = [
 ]
 
 
-def font(size, variation):
-    f = ImageFont.truetype("C:/Windows/Fonts/NotoSansJP-VF.ttf", size)
-    f.set_variation_by_name(variation)
-    return f
-
+font = sp.font
+arrow = sp.arrow
 
 def bg_gradient(top, bottom):
     img = Image.new("RGB", (W, H), top)
@@ -70,15 +61,6 @@ def bg_gradient(top, bottom):
         c = tuple(int(top[k] * (1 - t) + bottom[k] * t) for k in range(3))
         d.line([(0, y), (W, y)], fill=c)
     return img
-
-
-def arrow(d, p1, p2, color, width=8, head=22):
-    d.line([p1, p2], fill=color, width=width)
-    ang = math.atan2(p2[1] - p1[1], p2[0] - p1[0])
-    for delta in (2.55, -2.55):
-        q = (p2[0] + head * math.cos(ang + delta),
-             p2[1] + head * math.sin(ang + delta))
-        d.line([p2, q], fill=color, width=width)
 
 
 def small_star(d, x, y, r, color=(255, 255, 255, 230)):
@@ -183,103 +165,30 @@ def draw_scene_image(scene, path):
     {"split": draw_split, "sunrise": draw_sunrise, "points": draw_points,
      "adapt": draw_adapt, "summary": draw_summary}[scene["kind"]](d)
 
-    d.rounded_rectangle([70, 110, W - 70, 430], radius=36, fill=(2, 18, 45, 205))
-    d.text((110, 150), scene["big"], font=font(76, "Bold"), fill=(255, 255, 255, 255))
-    d.text((110, 270), scene["sub"], font=font(42, "Regular"), fill=(205, 230, 255, 255))
-    d.text((110, 350), scene["src"], font=font(32, "Regular"), fill=(160, 200, 240, 255))
-    d.rectangle([0, 1400, W, 1660], fill=(0, 10, 30, 215))
-    y = 1440
-    for line in scene["captions"][:2]:
-        f = font(58, "Medium")
-        box = d.textbbox((0, 0), line, font=f)
-        x = (W - (box[2] - box[0])) / 2 - box[0]
-        d.text((x, y), line, font=f, fill=(255, 255, 255, 255))
-        y += 72
-    d.text((70, 1875), "THE DETOUR LAB", font=font(32, "Regular"),
-           fill=(255, 255, 255, 255))
+    sp.draw_chrome(d, scene["big"], scene["sub"], scene["src"],
+                   scene["captions"])
     img.save(path)
 
 
-def synth_scene(text, wav_path):
-    import soundfile as sf
-    from kokoro_onnx import Kokoro
-    samples, sr = Kokoro(str(MODEL), str(VOICES)).create(
-        text, voice=VOICE_NAME, lang=LANG, speed=SPEED
-    )
-    sf.write(str(wav_path), samples, sr, subtype="PCM_16")
-
-
-def make_audio():
-    wavs = []
-    for i, scene in enumerate(SCENES, 1):
-        wav = OUT / f"stars_scene{i}.wav"
-        synth_scene(scene["narr"], wav)
-        wavs.append(wav)
-    frames, starts = [], []
-    acc = 0.0
-    for i, p in enumerate(wavs):
-        with wave.open(str(p), "rb") as w:
-            rate = w.getframerate()
-            dur = w.getnframes() / rate
-            frames.append(w.readframes(w.getnframes()))
-        starts.append(acc)
-        acc += dur
-        if i < len(wavs) - 1:
-            frames.append(b"\x00\x00" * int(rate * 0.2))
-            acc += 0.2
-    frames.append(b"\x00\x00" * int(rate * 1.0))
-    audio = OUT / "stars_narration.wav"
-    with wave.open(str(audio), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(rate)
-        w.writeframes(b"".join(frames))
-    with wave.open(str(audio), "rb") as wf:
-        duration = wf.getnframes() / wf.getframerate()
-    (OUT / "stars_scene_starts.json").write_text(
-        json.dumps({"scene_starts": starts, "audio_duration": duration}), encoding="utf8"
-    )
-    return audio, starts, duration
-
-
-def stamp(t):
-    ms = int(round(t * 1000))
-    h, ms = divmod(ms, 3600000)
-    m, ms = divmod(ms, 60000)
-    s, ms = divmod(ms, 1000)
-    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
-
-
-def make_srt(starts, duration):
-    ends = [starts[i + 1] - 0.1 for i in range(len(starts) - 1)] + [duration - 0.1]
-    lines = []
-    for i, scene in enumerate(SCENES):
-        lines += [str(i + 1), f"{stamp(starts[i])} --> {stamp(ends[i])}", scene["narr"], ""]
-    (OUT / "stars.srt").write_text("\n".join(lines), encoding="utf8")
-
 
 def build():
-    audio, starts, duration = make_audio()
-    make_srt(starts, duration)
+    audio, starts, duration = sp.make_audio(SCENES, "stars", out_dir=OUT)
+    sp.make_srt(SCENES, starts, duration, OUT / "stars.srt")
     ends = list(starts[1:]) + [duration]
-    lines = []
+    entries = []
     for i, scene in enumerate(SCENES):
         img = OUT / f"stars_overlay{i + 1}.png"
         draw_scene_image(scene, img)
-        lines += [f"file '{img}'", f"duration {ends[i] - starts[i]:.3f}"]
-    last = OUT / "stars_overlay5.png"
-    lines.append(f"file '{last}'")
-    (OUT / "stars_list.txt").write_text("\n".join(lines), encoding="utf8")
+        entries.append((img, ends[i] - starts[i]))
+    entries.append((OUT / "stars_overlay5.png", None))
+    sp.write_concat_list(entries, OUT / "stars_list.txt")
 
-    bgm = ROOT / "assets" / "bgm_maou" / "maou_bgm_piano12.mp3"
     final = OUT / "stars_fv.mp4"
     cmd = [
         FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", str(OUT / "stars_list.txt"),
-        "-i", str(audio), "-i", str(bgm),
+        "-i", str(audio), "-i", str(sp.BGM),
         "-vf", f"scale={W}:{H},fps={FPS}",
-        "-filter_complex",
-        "[1:a]volume=1.0[narr];[2:a]volume=0.06[bg];"
-        "[narr][bg]amix=inputs=2:duration=first:dropout_transition=0,loudnorm=I=-14:TP=-1.5:LRA=11[mix]",
+        "-filter_complex", sp.audio_mix_filter(),
         "-map", "0:v:0", "-map", "[mix]",
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
         "-c:a", "aac", "-b:a", "192k", "-shortest", str(final),

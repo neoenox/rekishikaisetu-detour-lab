@@ -42,7 +42,6 @@ OFFENDERS = {
     "build_glass.py",
     "build_iceberg.py",
     "build_red_sprite.py",
-    "build_stars.py",
     "build_storm_cloud_v2.py",
 }
 
