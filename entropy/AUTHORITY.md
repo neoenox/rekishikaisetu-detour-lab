@@ -34,6 +34,10 @@ else is imported:
 - `build_storm_cloud.py` — canonical: `FINAL_CARD` split + recorded 25–28 s exception.
 - `build_rainbow.py` — canonical: two-shot opening (`clips`/`cut` keys).
 - `build_dark_sky.py` — migrated example using `panel="lower"` chrome.
+- `build_red_sprite.py` — migrated, but keeps recorded exceptions: bespoke
+  `scene_font` overlay (Arial type system), authored `alimiter=limit=0.95`
+  mix and `setpts` slow-fill scene render. Do not "fix" these silently;
+  convergence is a pending human decision (entropy/TASK_POOL.md).
 
 ### Legacy build scripts — frozen records, do NOT copy or run
 

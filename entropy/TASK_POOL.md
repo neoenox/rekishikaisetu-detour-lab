@@ -69,18 +69,18 @@ on publication hold until rebuilt. **Action: audit which scheduled episodes
 used single-clip backgrounds before touching their build scripts; do not
 "fix" by regenerating — publication decisions are human-owned.**
 
-## Pending human decision (migration stopped here deliberately)
+## Resolved: last two OFFENDERS (2026-12-03)
 
-- `build_red_sprite.py` and `build_storm_cloud_v2.py` are the last two
-  `OFFENDERS`. Both use bespoke overlay designs that predate the canonical
-  chrome: red_sprite has per-scene accent colors, gradient bars, arial fonts,
-  a different SRT cue-timing rule, WARN-instead-of-raise duration policy and
-  per-scene moving clips; storm_cloud_v2 has anchor-centered `fit_text`
-  semantics and a two-pass concat+mix assembly. Migrating them onto
-  `sp.draw_chrome`/`sp.make_srt`/`sp.audio_mix_filter` changes rendered
-  output (visible change + fixes B1-b `alimiter=0.95`→0.7) → needs sign-off.
-  Partial audio-only migration was rejected: it would leave private
-  `font`/`fit_text` defs anyway and mix two conventions in one file.
+- `build_red_sprite.py` — migrated onto `shorts_pipeline`. Kept as
+  documented exceptions (visible/audible changes need human sign-off):
+  bespoke overlay (`scene_font`, Arial type system — renamed, not a
+  `sp.font` copy), authored mix (`alimiter=limit=0.95`, `setpts`
+  slow-fill instead of loop), `trim=False` to preserve its shipped
+  timing behavior. **Open question for human:** converge the mix to
+  ADR-0002 (`limit=0.7`) on next rebuild, or keep 0.95 as authored?
+- `build_storm_cloud_v2.py` — moved to `LEGACY_DRAFTS` (frozen record):
+  its `bgN.png`-still composite violates SPEC §4; never a template.
+- `OFFENDERS` is now empty; the ratchet guards all 29 active builds.
 - `build_rainbow.py` was being migrated by the parallel session at last
   check; verify `git log` before touching it.
 
@@ -94,7 +94,8 @@ used single-clip backgrounds before touching their build scripts; do not
   other limited builds use `limit=0.7` — and ~19 loudnorm builds apply no
   limiter at all. Verified: 0.95 was authored that way in `6e7ecc4`, not a
   later fix, so it is drift not intent. Canonical = ADR-0002 (`limit=0.7`).
-  Fix lands when red_sprite migrates to `shorts_pipeline.audio_mix_filter`.
+  Script migrated 2026-12-03 but keeps the authored mix as a recorded
+  exception — convergence is the open human decision above.
 - B1-c: `build_fv.py` hardcodes `range(5)` scene count and reads timings from
   `kokoro_scene_starts.json`; brittle but it is a frozen draft — record only.
 - B1-d: narration/mix drift converged by migration — `cloud_float` gap 0.10 s

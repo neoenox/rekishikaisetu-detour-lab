@@ -25,6 +25,23 @@
 - Open: `build_red_sprite.py` uses `alimiter=limit=0.95` — check whether
   deliberate before deleting that variant.
 
+## ADR-0004 — Migration conventions (batch 1+)
+
+- Canonical narration = newest generation: cached Kokoro engine, leading
+  silence trimmed, pieces fit to their span, 0.2 s gaps, 1.0 s tail.
+  Scripts that skipped existing WAVs keep that behavior (`force=False`).
+- `assemble_audio(..., preserve=True)` keeps previously reviewed
+  `scene_starts.json` timings when one scene is re-worded (fog_cloud case).
+- `fit_text(center=True)` centers within `[x, x+max_w)`; canvas-centered
+  callers pass `x=0, max_w=W`.
+- `draw_chrome(..., panel="lower")` is for episodes whose art occupies the
+  top of the frame (y 470-750); default `"top"` is y 110-430.
+- `check_scene_lengths(..., include_last=False)` exempts the final card tail
+  where the original build did (rainbow_order).
+- Visible changes accepted: canonical chrome alphas/sizes differ by a few
+  px from per-script drift; gen-B scripts gain leading-silence trim on next
+  rebuild (shorter dead air, timings shift slightly).
+
 ## ADR-0003 — Background generation has two sanctioned strategies
 
 - Status: accepted (2026-12-03)

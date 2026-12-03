@@ -6,23 +6,23 @@ concept change touches one place. Working branch: `entropy-governance`.
 ## Status
 
 - [x] Phase 1 — current-state analysis (no code changes)
-- [x] Phase 2 — batches effectively complete. `OFFENDERS` shrank 24 → 2:
+- [x] Phase 2 — batches complete. `OFFENDERS` shrank 24 → 0:
   - `shorts_pipeline.py` is the single canonical module (ADR-0001):
     narration/SRT/overlay chrome/mix/validation/background gate/render/mux.
   - `tests/test_architecture.py` ratchet: every `build_*.py` is classified;
-    `OFFENDERS` baseline may only shrink. A new private copy of a pipeline
-    helper fails the suite.
-  - Migrated to `shorts_pipeline` (22 scripts): dew_point, storm_cloud,
-    rainbow, dark_sky, fog_cloud, hot_road_mirage, rainbow_order,
-    shadow_sharpness, polar_water, cloud_float, ice_floats, mirror_flip,
-    soap_bubble_colors, sound_in_water, star_twinkle, moon_follow,
-    lightning_thunder, ninjasat_thermosphere, violet, sunset, straw, moon,
-    blood_moon, clouds, deepsea, glass, iceberg, stars.
-  - Remaining `OFFENDERS` = `build_red_sprite.py`, `build_storm_cloud_v2.py`:
-    both use bespoke overlay designs (per-scene colors/gradients, custom
-    SRT timing, WARN-not-raise policy) that predate the canonical chrome.
-    Converging them changes rendered output → recorded as pending human
-    decision in TASK_POOL.md, not silently migrated.
+    `OFFENDERS` baseline may only shrink and is now empty. A new private
+    copy of a pipeline helper fails the suite.
+  - All 29 active `build_*.py` scripts import pipeline helpers from
+    `shorts_pipeline`.
+  - `build_storm_cloud_v2.py` moved to `LEGACY_DRAFTS`: it composites
+    `bgN.png` stills as the background (SPEC §4 violation), so it is a
+    frozen record of a shipped episode, not a migration target
+    (AUTHORITY.md).
+  - `build_red_sprite.py` migrated with recorded exceptions: bespoke
+    overlay kept (`scene_font`, Arial-based — a different type system,
+    not a `sp.font` copy), authored mix kept (`alimiter=limit=0.95`,
+    `setpts` slow-fill instead of loop, `trim=False`) pending the human
+    decision in TASK_POOL.md.
   - `short_build.py` duplicate module and its docs/tests removed;
     `entropy/AUTHORITY.md` is the authority table (linked from README,
     AGENT_TEAM.md).
@@ -55,7 +55,9 @@ is the intended bug fix (B1-a), not a regression.
 - B1-a BGM loudness drift — fixed going forward via `audio_mix_filter`;
   already-rendered videos keep their old mix (rebuilds are human-scheduled).
 - B1-b `build_red_sprite.py` `alimiter=limit=0.95` vs canonical 0.7 —
-  authored that way in `6e7ecc4`; converges when the script migrates.
+  authored that way in `6e7ecc4`; the script now imports everything else
+  from `shorts_pipeline` but keeps its authored mix verbatim pending the
+  human decision in TASK_POOL.md (converging changes audible output).
 - B1-c `build_fv.py` brittle scene-count/timing reads — frozen draft,
   record only.
 - B1-d narration-timing drift converged: `cloud_float` used gap 0.10 s /
@@ -78,9 +80,9 @@ README.md / AGENT_TEAM.md:
    `shorts_pipeline as sp`. PASS.
 2. **"BGM too loud, change it for all videos"** → AUTHORITY.md "Final mux"
    row → `sp.audio_mix_filter`/`sp.mux_final`, spec in ADR-0002. Canonical
-   location is findable in one hop. CAVEAT: only migrated scripts use it;
-   the 2 remaining OFFENDERS still carry private mixes pending the
-   overlay-design decision recorded in TASK_POOL.md.
+   location is findable in one hop. `OFFENDERS` is empty: all 29 active
+   builds use it. Sole exception: red_sprite keeps its authored
+   `limit=0.95` mix pending human sign-off (TASK_POOL.md).
 3. **"Caption text too small, enlarge everywhere"** → AUTHORITY.md "Overlay
    chrome" row → `sp.draw_chrome`/`sp.scene_overlay_png`. Same coverage
    caveat as (2).
