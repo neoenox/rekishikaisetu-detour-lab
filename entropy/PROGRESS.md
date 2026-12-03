@@ -17,6 +17,8 @@ concept change touches one place. Working branch: `entropy-governance`.
   - `short_build.py` duplicate module and its docs/tests removed;
     `entropy/AUTHORITY.md` is the authority table (linked from README,
     AGENT_TEAM.md).
+- [x] Ratchet verified: a probe `build_ratchet_probe.py` defining `font()`
+  fails `test_no_new_pipeline_reimplementations`; removing it restores green.
 - [ ] Phase 3 — deliverables: before/after table, bug list, authority table,
   agent eval (AUTHORITY.md done; rest pending)
 
