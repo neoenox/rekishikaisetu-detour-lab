@@ -38,7 +38,6 @@ LEGACY_DRAFTS = {
 # Migration baseline captured 2026-12-03. Shrink-only.
 OFFENDERS = {
     "build_blood_moon.py",
-    "build_cloud_float.py",
     "build_clouds.py",
     "build_deepsea.py",
     "build_glass.py",
@@ -53,8 +52,6 @@ OFFENDERS = {
     "build_stars.py",
     "build_storm_cloud_v2.py",
     "build_straw.py",
-    "build_sunset.py",
-    "build_violet.py",
 }
 
 
