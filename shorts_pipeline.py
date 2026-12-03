@@ -252,12 +252,14 @@ def assemble_audio(wav_paths, slug, out_dir=OUT, gap=NARRATION_GAP_S,
 
 
 def make_audio(scenes, slug, out_dir=OUT, force=False, trim=True,
-               voice=VOICE_NAME, lang=LANG, speed=SPEED, **synth_kwargs):
+               preserve=False, voice=VOICE_NAME, lang=LANG, speed=SPEED,
+               **synth_kwargs):
     """Synthesize (unless the WAV already exists and ``force`` is false) each
     scene's ``scene["narr"]``, then assemble the narration track.
 
     ``synth_kwargs`` are forwarded to :func:`synth_scene` (e.g. a per-episode
-    ``speed`` or alternate ``voice``).
+    ``speed`` or alternate ``voice``). ``preserve`` is forwarded to
+    :func:`assemble_audio` so re-worded scenes keep their reviewed timings.
     """
     out_dir = Path(out_dir)
     wavs = []
@@ -269,7 +271,7 @@ def make_audio(scenes, slug, out_dir=OUT, force=False, trim=True,
             if trim:
                 trim_leading_silence(wav)
         wavs.append(wav)
-    return assemble_audio(wavs, slug, out_dir=out_dir)
+    return assemble_audio(wavs, slug, out_dir=out_dir, preserve=preserve)
 
 
 def stamp(t):

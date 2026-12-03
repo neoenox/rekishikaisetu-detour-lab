@@ -41,7 +41,6 @@ OFFENDERS = {
     "build_clouds.py",
     "build_deepsea.py",
     "build_glass.py",
-    "build_ice_floats.py",
     "build_iceberg.py",
     "build_mirror_flip.py",
     "build_moon.py",
