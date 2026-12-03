@@ -27,3 +27,4 @@
 | 2026-11-30 | `dark_sky_fv.mp4` | 完了。星空背景と出典を確認したレビュー。判定「修正必要」だがブロック変更なし（膨張・赤方偏移の追加は未出典で不採用） | ゲート記録を `VIDEO_DARK_SKY.md` に追加。API で非公開アップロード、2027/1/15 21:30 JST 予約 | [review_google_dark_sky.md](review_google_dark_sky.md) |
 
 アップロード源: [moon_fv.mp4](moon_fv.mp4) (canonical)。[moon_fv_reviewed.mp4](moon_fv_reviewed.mp4) は旧字幕レイアウトの中間書き出し。
+| 2026-12-02 | `ninjasat_thermosphere.mp4` | 英語レビュー完了（PUBLISHABLE AS DRAFT）。字幕は修正リビルド1回で画面内に収めた。背景6枚のうち5枚は生成失敗後の事前確認済みAI画像（トピック不一致を開示）。修正リビルドはこれ以上行わない。 | 記録: `VIDEO_NINJASAT_THERMOSPHERE.md`。宣言・アップロードは未実施、予約時刻の変更なし。 | [review_chat_ninjasat_thermosphere.md](review_chat_ninjasat_thermosphere.md) |

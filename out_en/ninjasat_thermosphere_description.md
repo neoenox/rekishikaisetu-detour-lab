@@ -14,10 +14,8 @@ NinjaSat was built to observe X-rays, not space weather. Ibaraki University says
 
 Limits. "One to three days" is the press release wording. The Earth, Planets and Space paper gives central lag estimates of roughly 30 to 70 hours depending on wavelength and analysis choice, and 95% confidence intervals running from its 6-hour search floor to about 100 hours. It also says a separation into two distinct, band-specific response times is not statistically resolved. The polar-cap result is a correlation; the authors interpret it as evidence that polar Joule heating dominates storm-time drag, but the correlation alone does not prove that cause. The Scientific Reports page is early access and says it will be replaced by a Version of Record; the values should be re-checked after that replacement. The two papers appeared in October 2026; only the university announcement is dated 2026-12-02. No number in this video was calculated by us.
 
-A longer version with all the sources: [to be added only if a long-form version is published]
-
 ■ Visuals
-No video has been made yet. When it is built, the background must be AI-generated video or images, not real footage, and each scene must use a perceptually different asset. Heading cards and two-line keyword captions will be overlays made for this video. An illustration is not evidence for the claims.
+The video is built. The background uses AI-generated images, not real footage, and each scene uses a perceptually different AI-generated asset. Heading cards and two-line keyword captions are overlays made for this video. An illustration is not evidence for the claims.
 
 About this channel
 The Detour Lab checks the things you think you know, using real sources and simple math. Follow the small questions.
@@ -28,4 +26,7 @@ If you find a mistake, tell us in the comments. We will check it and correct it.
 Credits
 Voice: synthetic. Kokoro af_heart (Kokoro-82M, Apache 2.0). Its training data includes Koniwa (CC BY 3.0) and SIWIS (CC BY 4.0); whether those attribution terms apply to this generated narration has not been confirmed.
 Music: 魔王魂 (https://maou.audio/) "Piano 12", composed by 森田交一. Not synthetic; no AI arrangement or AI training was used.
-Visuals: to be AI-generated when the video is built. Nothing has been generated for this draft yet.
+Visuals: AI-generated images (FreeVideo / MiniMax H3 and pre-vetted AI stills), not real footage. Synthetic visuals are declared in the video's "Altered or synthetic content" question.
+
+■ Review notes (2026-12-02)
+"Lagging the Sun" is shorthand for the Ibaraki University finding about changes in extreme ultraviolet intensity; it is not a resolved exact delay. The Spearman 0.85 to 0.92 range applies to daily means. The 1 to 3 day figure is the press-release range; the paper's central estimates are roughly 30 to 70 hours with 95% confidence intervals from 6 to about 100 hours. Some backgrounds are illustrative AI frames from earlier builds and do not depict Swarm, GRACE-FO or the measured atmospheric effect.

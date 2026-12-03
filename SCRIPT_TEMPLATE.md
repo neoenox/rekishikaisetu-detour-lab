@@ -41,6 +41,7 @@ We did not check the original paper.
 - [ ] A second hook at about 10 seconds is tested and its 16–24 h result recorded (hypothesis, not a proven drop-off point).
 - [ ] The title is a gap/unknown pattern, not a plain fact assertion.
 - [ ] If a checked source gives a number, the title carries it within the first 10 characters with the source's scope ("Up to", "as much as"); the title is 40–55 characters and has no question mark.
+- [ ] Every background layer is **moving AI-generated video**, not a still image. No still is used as a background even if it came from a generated clip. An AI still image may appear only as an explanatory flip-style panel (overlay), like heading/source cards. Each scene uses a perceptually different AI asset (no frames or clips with the same composition), with a pre-vetted fallback pool recorded for RAM-guard failures.
 - [ ] `ASK_STUDIO_STRATEGY.md` was read; a 25–28 second test, if used, is explained below.
 - [ ] At most three claims, each with a named source.
 - [ ] AI use is disclosed in the description and matches the synthetic-content answer.

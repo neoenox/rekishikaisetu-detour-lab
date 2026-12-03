@@ -1,16 +1,16 @@
 # Produced Short — "Why rainbows appear after rain?"
 
-Status: built, machine-checked and uploaded to YouTube on 2026-11-26 as **private** (video ID `TtA1aMXxEIM`, URL https://youtube.com/shorts/TtA1aMXxEIM ). Scheduled with the YouTube Data API on 2026-11-27 for **2026-12-04 21:30 JST**. Fifth video for the channel.
+Status: rebuilt on 2026-12-03 and uploaded as **private** (video ID `jT_c7yoGSgU`, URL https://www.youtube.com/shorts/jT_c7yoGSgU). Scheduled with the YouTube Data API for **2026-12-11 21:30 JST**. Fifth video for the channel. The previous private upload `TtA1aMXxEIM` was deleted after this upload was processed; the old 2026-12-04 slot was vacated.
 
 Files: `build_rainbow.py`, `out_en/rainbow_fv.mp4`, `out_en/rainbow_script.md`, `out_en/rainbow.srt`, `out_en/rainbow_scene_starts.json`, `out_en/rainbow_description.md`, `out_en/rainbow_disclosure.md`.
 
 Sources opened and read on 2026-11-26: Met Office "Rainbows: optical wonders" — https://weather.metoffice.gov.uk/learn-about/weather/optical-effects/rainbows ; NOAA NESDIS "What Causes a Rainbow?" — https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-causes-rainbow . Both are secondary explainer pages; original papers were not checked. The JMA FAQ was read as corroboration but is not named in the English script.
 
-Background: two new FreeVideo / MiniMax H3 clips in `assets/ocean2500/rainbow/` (dark sky after rain with a natural rainbow; rainbow over a dark sea). No people, text or logos. `build_rainbow.py` uses clips 1, 2, 1, 2, 1 across the five scenes.
+Background: seven distinct FreeVideo / MiniMax H3 clips in `assets/ai_rainbow/` (rain field, droplet on a leaf, droplet spectrum, internal reflection, rainbow arc, wide rainbow, color bands). No people, text or logos. Every scene has its own moving clip; the seven sample frames pass `check_backgrounds.py`.
 
-Verification: 31.458 s / 755 frames, 1080x1920 24 fps H.264 + AAC, full decode exit 0, -15.4 LUFS / -1.4 dBTP, no silence events, SRT starts match the scene-start JSON to the ms, all five scenes have two-line keyword captions with no heading overlap. Display review found the white text more legible than in earlier videos because of the dark rainy background; the usual 8–9 px overshoot of the desktop safe-area estimate remains, but real-device checks on earlier videos found the text visible.
+Verification (2026-12-03 rebuild): 30.625 s / 735 frames, 1080x1920 24 fps H.264 + AAC, full decode exit 0, -16.2 LUFS / -2.9 dBTP / LRA 1.5 LU, SRT starts match the scene-start JSON to the ms, and all six scenes are 3-9 s. The opening now cuts from rain to the bow at 1.2 s (frame-to-frame MAE 27.15 at the cut; first-3-second mean 7.41, up from 0.34 in the old build). The first sentence is the NOAA contradiction "A rainbow needs the Sun behind you. Yet the bow appears in front." Human listen-through and a real-device safe-area check remain open.
 
-## Google AI モードでのレビュー（2026-11-26、公開前にやり直し）
+## Google AI モードでのレビュー（2026-11-26 old build; historical）
 
 1回目は要約が返っただけだったため、同じスレッドで「問題点だけをタイムスタンプ付きで列挙してください」と聞き直した。批判的な指摘が返った。
 
@@ -27,3 +27,12 @@ Verification: 31.458 s / 755 frames, 1080x1920 24 fps H.264 + AAC, full decode e
 ユーザーから「毎回、アップロード前に動画のレビューを Google AI モードに聞く」ルールを指示済み。`PUBLISHING_STRATEGY.md` に必須ルールとして記録。`VIDEO_RAINBOW.md` に指摘と判定を残したことで、QC 記録の1行は満たした。5本目はアップロード後に実施したが、公開前にもやり直した。
 
 Not performed: a human listen-through of the narration and a real-device check for this specific video.
+
+
+## 2026-12-03 hook rebuild and replacement upload
+
+- Problem: the old opening held one near-static rainbow shot for 4.62 s, had no number in the first sentence, and the first visual change was too late for the retention bottleneck recorded in `research/hook_audit_2026-12-03.md`.
+- Script: scene 1 now uses NOAA's checked "Sun must be behind you" wording as the contradiction. The old final scene was split into scenes 5 and 6 so every scene stays inside the pipeline's 3-9 s limit. The no-number exception is recorded in `out_en/rainbow_script.md`.
+- Build: `build_rainbow.py` now uses seven distinct moving clips, a 1.2 s rain-to-bow cut, and `shorts_pipeline` for audio, SRT, scene lengths and final mux. The old `out_en/rainbow_fv.mp4` is preserved as `out_en/rainbow_fv_before_hook_fix.mp4`.
+- Upload: `jT_c7yoGSgU`, private, `publishAt=2026-12-11T12:30:00Z`, `uploadStatus=processed`; API read-back confirmed the title and the AI-disclosure sentence in the description.
+- Old upload: `TtA1aMXxEIM` was private and still scheduled for 2026-12-11; it was deleted only after the replacement was processed. API read-back after deletion returned zero items.

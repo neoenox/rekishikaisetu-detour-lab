@@ -26,31 +26,21 @@ Usage:
   python build_fog_cloud.py                 # build final video once
 """
 import argparse
-import json
 import shutil
 import subprocess
-import sys
-import wave
-from array import array
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
+import shorts_pipeline as sp
 from detour_ffmpeg import ffmpeg as _ffmpeg
 FFMPEG = _ffmpeg()
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out_en"
 AI_BG = ROOT / "assets" / "ai_fog_cloud"
-W, H, FPS = 1080, 1920, 24
+W, H, FPS = sp.W, sp.H, sp.FPS
 
-MODEL = ROOT / "assets" / "tts" / "kokoro" / "kokoro-v1.0.int8.onnx"
-VOICES = ROOT / "assets" / "tts" / "kokoro" / "voices-v1.0.bin"
-VOICE_NAME = "af_heart"
-LANG = "en-us"
-SPEED = 0.88
-
-KIT = Path(r"E:\yt-shorts-kit")
 FV_OUTPUT = Path(r"E:\FreeVideo\runtime\ComfyUI\output")
 AI_PROMPT = (
     "Vertical 9:16 cinematic view along a quiet forest path on a cool morning, "
@@ -95,28 +85,13 @@ FINAL_CARD = {
 }
 
 
-def font(size, variation):
-    f = ImageFont.truetype("C:/Windows/Fonts/NotoSansJP-VF.ttf", size)
-    f.set_variation_by_name(variation)
-    return f
-
-
-def fit_text(d, text, x, y, size, variation, fill, max_w, center=False, stroke=0):
-    while size > 24:
-        f = font(size, variation)
-        if d.textbbox((0, 0), text, font=f)[2] <= max_w:
-            break
-        size -= 4
-    f = font(size, variation)
-    if center:
-        x = (W - d.textbbox((0, 0), text, font=f)[2]) // 2
-    d.text((x, y), text, font=f, fill=fill, stroke_width=stroke,
-           stroke_fill=(2, 18, 45, 255))
+fit_text = sp.fit_text
+arrow = sp.arrow
 
 
 def generate_ai_background():
     """Queue exactly one low-memory FreeVideo clip; never fall back to artwork."""
-    sys.path.insert(0, str(KIT))
+    sp.ensure_ytkit()
     from ytkit import freevideo
     AI_BG.mkdir(parents=True, exist_ok=True)
     print("QUEUE_BEFORE", freevideo.queue_state())
@@ -162,22 +137,10 @@ def ai_background(idx):
     return Image.alpha_composite(img, shade)
 
 
-def arrow(d, p1, p2, color, width=10, head=24):
-    d.line([p1, p2], fill=color, width=width)
-    dx, dy = p2[0] - p1[0], p2[1] - p1[1]
-    length = max(1.0, (dx * dx + dy * dy) ** 0.5)
-    ux, uy = dx / length, dy / length
-    px, py = -uy, ux
-    for s in (-1, 1):
-        q = (p2[0] - ux * head + s * px * head * 0.55,
-             p2[1] - uy * head + s * py * head * 0.55)
-        d.line([p2, q], fill=color, width=width)
-
-
 def draw_walk(d):
     # The fog itself is in the AI frame. No hand-drawn fog: only a label.
-    fit_text(d, "inside the cloud", 120, 1270, 36, "Regular",
-             (225, 240, 255, 245), 420, center=True)
+    fit_text(d, "inside the cloud", 0, 1270, 36, "Regular",
+             (225, 240, 255, 245), W, center=True)
 
 
 def draw_touch(d):
@@ -217,8 +180,8 @@ def draw_cannot(d):
 
 def draw_final(d):
     arrow(d, (540, 1300), (540, 830), (230, 245, 255, 225), 10, 24)
-    fit_text(d, "Sources: NOAA NESDIS / NOAA NWS / NASA", 140, 1240, 29,
-             "Regular", (220, 235, 255, 245), 800, center=True)
+    fit_text(d, "Sources: NOAA NESDIS / NOAA NWS / NASA", 0, 1240, 29,
+             "Regular", (220, 235, 255, 245), W, center=True)
 
 
 DRAW = {"walk": draw_walk, "touch": draw_touch, "droplets": draw_droplets,
@@ -232,172 +195,51 @@ def draw_scene_image(scene, path):
     img = ai_background(idx)
     d = ImageDraw.Draw(img, "RGBA")
     DRAW[scene["kind"]](d)
-    d.rounded_rectangle([70, 470, W - 70, 750], radius=36, fill=(2, 18, 45, 210))
-    fit_text(d, scene["big"], 110, 510, 76, "Bold", (255, 255, 255, 255), 880, stroke=3)
-    fit_text(d, scene["sub"], 110, 620, 42, "Regular", (215, 235, 255, 255), 880, stroke=3)
-    fit_text(d, scene["src"], 110, 690, 32, "Regular", (170, 210, 245, 255), 880, stroke=3)
-    d.rectangle([0, 1400, W, 1660], fill=(0, 10, 30, 215))
-    y = 1440
-    for line in scene["captions"][:2]:
-        fit_text(d, line, 0, y, 58, "Medium", (255, 255, 255, 255), 1000,
-                 center=True, stroke=3)
-        y += 72
-    d.text((70, 1875), "THE DETOUR LAB", font=font(32, "Regular"),
-           fill=(255, 255, 255, 255))
+    sp.draw_chrome(d, scene["big"], scene["sub"], scene["src"],
+                   scene["captions"], panel="lower")
     img.save(path)
 
 
-_KOKORO = None
-
-
-def synth_scene(text, wav_path):
-    global _KOKORO
-    import soundfile as sf
-    if _KOKORO is None:
-        from kokoro_onnx import Kokoro
-        _KOKORO = Kokoro(str(MODEL), str(VOICES))
-    samples, sr = _KOKORO.create(text, voice=VOICE_NAME, lang=LANG, speed=SPEED)
-    sf.write(str(wav_path), samples, sr, subtype="PCM_16")
-
-
-def trim_leading_silence(wav_path):
-    """Remove the silent samples Kokoro puts before the first spoken word."""
-    with wave.open(str(wav_path), "rb") as w:
-        rate = w.getframerate()
-        raw = w.readframes(w.getnframes())
-    samples = array("h", raw)
-    if not samples:
-        return rate
-    peak = max(abs(v) for v in samples)
-    threshold = max(200, peak // 100)
-    first = next((i for i, v in enumerate(samples) if abs(v) > threshold), 0)
-    keep = max(0, first - int(rate * 0.005))
-    if keep:
-        samples = samples[keep:]
-        with wave.open(str(wav_path), "wb") as w:
-            w.setnchannels(1)
-            w.setsampwidth(2)
-            w.setframerate(rate)
-            w.writeframes(samples.tobytes())
-    return rate
-
-
-def fit_to_frames(samples, rate, frames):
-    if len(samples) < frames:
-        return samples + array("h", [0]) * (frames - len(samples))
-    return samples[:frames]
-
-
-def make_audio():
+def make_reviewed_audio():
     """Re-synth only the corrected scene; keep the previous scene starts."""
-    timings = OUT / "fog_cloud_scene_starts.json"
-    old = json.loads(timings.read_text(encoding="utf8")) if timings.exists() else None
     for i, scene in enumerate(SCENES, 1):
         wav = OUT / f"fog_cloud_scene{i}.wav"
         if i == 2:  # only scene 2 wording changed after review
-            synth_scene(scene["narr"], wav)
+            sp.synth_scene(scene["narr"], wav)
         if i in (1, 2):  # scene 1 had the reported silent opening
-            trim_leading_silence(wav)
-
+            sp.trim_leading_silence(wav)
     wavs = [OUT / f"fog_cloud_scene{i}.wav" for i in range(1, len(SCENES) + 1)]
-    pieces, rate = [], None
-    for p in wavs:
-        with wave.open(str(p), "rb") as w:
-            rate = w.getframerate()
-            pieces.append(array("h", w.readframes(w.getnframes())))
-
-    if old is None:
-        starts = []
-        acc = 0.0
-        for piece in pieces:
-            starts.append(acc)
-            acc += len(piece) / rate + 0.2
-        total = acc + 0.8
-    else:
-        starts = [float(t) for t in old["scene_starts"]]
-        total = float(old["audio_duration"])
-
-    frames = []
-    for i, piece in enumerate(pieces):
-        if i < len(pieces) - 1:
-            span = starts[i + 1] - starts[i] - 0.2
-        else:
-            span = total - starts[i] - 1.0
-        fitted = fit_to_frames(piece, rate, int(round(span * rate)))
-        with wave.open(str(wavs[i]), "wb") as w:
-            w.setnchannels(1)
-            w.setsampwidth(2)
-            w.setframerate(rate)
-            w.writeframes(fitted.tobytes())
-        frames.append(fitted)
-        if i < len(pieces) - 1:
-            frames.append(array("h", [0]) * int(rate * 0.2))
-    frames.append(array("h", [0]) * int(rate * 1.0))
-
-    audio = OUT / "fog_cloud_narration.wav"
-    with wave.open(str(audio), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(2)
-        w.setframerate(rate)
-        w.writeframes(b"".join(piece.tobytes() for piece in frames))
-    with wave.open(str(audio), "rb") as wf:
-        duration = wf.getnframes() / wf.getframerate()
-    timings.write_text(
-        json.dumps({"scene_starts": starts, "audio_duration": duration}), encoding="utf8"
-    )
-    return audio, starts, duration
-
-
-def stamp(t):
-    ms = int(round(t * 1000))
-    h, ms = divmod(ms, 3600000)
-    m, ms = divmod(ms, 60000)
-    s, ms = divmod(ms, 1000)
-    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
-
-
-def make_srt(starts, duration):
-    ends = [starts[i + 1] - 0.1 for i in range(len(starts) - 1)] + [duration - 0.1]
-    lines = []
-    for i, scene in enumerate(SCENES):
-        lines += [str(i + 1), f"{stamp(starts[i])} --> {stamp(ends[i])}", scene["narr"], ""]
-    (OUT / "fog_cloud.srt").write_text("\n".join(lines), encoding="utf8")
+    return sp.assemble_audio(wavs, "fog_cloud", out_dir=OUT, preserve=True)
 
 
 def build():
-    audio, starts, duration = make_audio()
-    if not 30.0 <= duration <= 45.0:
-        raise RuntimeError(f"audio duration {duration:.3f}s is outside 30-45s")
-    make_srt(starts, duration)
+    audio, starts, duration = make_reviewed_audio()
+    sp.check_duration(duration)
+    sp.make_srt(SCENES, starts, duration, OUT / "fog_cloud.srt")
     ends = list(starts[1:]) + [duration]
     final_at = starts[5] + 2.0
     assert starts[5] < final_at < duration
     final_card = OUT / "fog_cloud_overlay7.png"
     draw_scene_image(FINAL_CARD, final_card)
-    lines = []
+    entries = []
     for i, scene in enumerate(SCENES):
         img = OUT / f"fog_cloud_overlay{i + 1}.png"
         draw_scene_image(scene, img)
         if i + 1 < len(SCENES):
-            lines += [f"file '{img}'", f"duration {ends[i] - starts[i]:.3f}"]
+            entries.append((img, ends[i] - starts[i]))
         else:
-            lines += [f"file '{img}'", f"duration {final_at - starts[i]:.3f}",
-                      f"file '{final_card}'", f"duration {ends[i] - final_at:.3f}"]
-    lines.append(f"file '{final_card}'")
-    (OUT / "fog_cloud_list.txt").write_text("\n".join(lines), encoding="utf8")
+            entries += [(img, final_at - starts[i]),
+                        (final_card, ends[i] - final_at),
+                        (final_card, None)]
+    sp.write_concat_list(entries, OUT / "fog_cloud_list.txt")
 
-    bgm = ROOT / "assets" / "bgm_maou" / "maou_bgm_piano12.mp3"
     final = OUT / "fog_cloud_fv.mp4"
     cmd = [
         FFMPEG, "-y", "-f", "concat", "-safe", "0",
         "-i", str(OUT / "fog_cloud_list.txt"),
-        "-i", str(audio), "-i", str(bgm),
+        "-i", str(audio), "-i", str(sp.BGM),
         "-vf", f"scale={W}:{H},fps={FPS}",
-        "-filter_complex",
-        "[1:a]volume=1.0[narr];[2:a]volume=0.06[bg];"
-        "[narr][bg]amix=inputs=2:duration=first:dropout_transition=0,"
-        "loudnorm=I=-14:TP=-1.5:LRA=11,"
-        "alimiter=limit=0.7:attack=5:release=50:level=0[mix]",
+        "-filter_complex", sp.audio_mix_filter(),
         "-map", "0:v:0", "-map", "[mix]",
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(FPS),
         "-c:a", "aac", "-b:a", "192k", "-shortest", str(final),
@@ -419,7 +261,7 @@ if __name__ == "__main__":
     if args.generate_bg:
         generate_ai_background()
     elif args.measure:
-        audio, starts, duration = make_audio()
+        _, starts, duration = make_reviewed_audio()
         print("DURATION", duration)
         print("SCENE_STARTS", starts)
     else:

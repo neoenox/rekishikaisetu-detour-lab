@@ -65,6 +65,7 @@ Read `SPEC.md` §3–4, `SHORTS_STRATEGY.md`, and `ASK_STUDIO_STRATEGY.md`, then
 | File | What it is |
 | --- | --- |
 | `SPEC.md` | Specification: format, evidence rules, upload settings, voice licenses, open decisions |
+| `entropy/AUTHORITY.md` | Authoritative "which implementation for what" table; standard build pipeline is `shorts_pipeline.py` |
 | `channel.toml` | Channel name, tagline, about text, voice and credit settings |
 | `ABOUT.md` | Full channel description, ready to paste into YouTube |
 | `DESCRIPTION_TEMPLATE.md` | Template for the bottom of every video description |
@@ -131,10 +132,10 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 - The deep-sea video was rebuilt with new dark-ocean clips after the user reported that the reused bright coral footage was unconvincing. The API now reports `wGuQ63JNCLk` as public, so the older note that this ID "remains private" is stale. The rebuilt private copy's ID is not recorded in `out_en/upload_ids.json`.
 - Moon (#7) was uploaded with the YouTube Data API on 2026-11-27 and is private with a 2026-11-30 21:30 JST release: https://www.youtube.com/shorts/DaT8eXm58CM
 - Violet (#6) was uploaded with the YouTube Data API on 2026-11-27 and is private with a 2026-12-02 21:30 JST release: https://www.youtube.com/shorts/RradsxaW6fc
-- Rainbow (#5) was scheduled with the YouTube Data API on 2026-11-27 and is private with a 2026-12-04 21:30 JST release: https://www.youtube.com/shorts/TtA1aMXxEIM
+- Rainbow (#5) was rebuilt on 2026-12-03 and is private with a 2026-12-11 21:30 JST release: https://www.youtube.com/shorts/jT_c7yoGSgU
 - Iceberg (#9) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-07 21:30 JST release: https://www.youtube.com/shorts/ciYJDDBXXGk
 - Blood moon (#10) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-09 21:30 JST release: https://www.youtube.com/shorts/Pliu8dKOB6I
-- Stars (#11) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-11 21:30 JST release: https://www.youtube.com/shorts/DhnegOx_XKM
+- Stars (#11) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-12 21:30 JST release: https://www.youtube.com/shorts/DhnegOx_XKM
 - Glass (#12) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-14 21:30 JST release: https://www.youtube.com/shorts/GKR0j0dyo18
 - Straw (#13) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-16 21:30 JST release: https://www.youtube.com/shorts/6sJnvYdmrBs
 - Storm cloud (#14) was rebuilt with an AI-generated background and explanatory overlays restored, then uploaded with the YouTube Data API on 2026-11-28. It is private with a 2026-12-18 21:30 JST release: https://www.youtube.com/shorts/C1i2N2w5wyc

@@ -1,6 +1,6 @@
 # Produced Short — "Stars hidden in the daytime"
 
-Status: built and machine-checked 2026-11-28, reviewed 2026-11-28, uploaded as private via the YouTube Data API the same day and scheduled for 2026-12-11 21:30 JST (video ID `DhnegOx_XKM`, https://www.youtube.com/shorts/DhnegOx_XKM).
+Status: built and machine-checked 2026-11-28, reviewed 2026-11-28, uploaded as private via the YouTube Data API the same day. Rescheduled on 2026-12-03 to **2026-12-12 21:30 JST** so rainbow could take the 2026-12-11 slot (video ID `DhnegOx_XKM`, https://www.youtube.com/shorts/DhnegOx_XKM).
 
 Files: `build_stars.py`, `out_en/stars_fv.mp4` (canonical), `out_en/stars_script.md`, `out_en/stars.srt`, `out_en/stars_scene_starts.json`, `out_en/stars_description.md`, `out_en/stars_disclosure.md`. Derived files use the `stars_` prefix in `out_en/`: `stars_scene1.wav` … `stars_scene5.wav`, `stars_narration.wav`, `stars_overlay1.png` … `stars_overlay5.png`, `stars_list.txt`.
 
@@ -75,10 +75,10 @@ Result: 35.50 s is inside the 30–45 s specification; 1080x1920 at 24 fps; full
 ## Gate (2026-11-28)
 
 - Fresh review: `out_en/review_google_video_stars.md` (verdict 修正必要). Findings adjudicated: "Original paper: not checked" stays per SPEC §4 and the existing channel convention; keyword-only captions stay per SPEC §2; the suggested question-mark hook is rejected by SHORTS_STRATEGY.md; UI overlap is a real-device check. No audio, visual, or factual defect. No blocking change; upload permitted.
-- Upload: done; private, scheduled 2026-12-11 21:30 JST, video ID `DhnegOx_XKM`.
+- Upload: done; private, rescheduled to 2026-12-12 21:30 JST, video ID `DhnegOx_XKM`.
 - YouTube "Altered or synthetic content" declaration uses `containsSyntheticMedia=True` via the Data API; the detailed text is in `out_en/stars_disclosure.md`.
 - Human listen-through and real-device safe-area check: not done.
 - Commit: not done.
 
 The agent performed build and verification only; parent performed review and upload.
-API verification: `videos.list` returned `privacyStatus=private`, `publishAt=2026-12-11T12:30:00Z`, `uploadStatus=uploaded`. The video ID is recorded in `out_en/upload_ids.json`.
+API verification: `videos.list` returned `privacyStatus=private`, `publishAt=2026-12-12T12:30:00Z`, `uploadStatus=processed`. The video ID is recorded in `out_en/upload_ids.json`.

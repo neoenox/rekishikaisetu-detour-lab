@@ -35,7 +35,7 @@
   "video_id": "DhnegOx_XKM",
   "title": "Stars hidden in the daytime #Shorts",
   "privacy": "private",
-  "publish_at": "2026-12-11T12:30:00.000Z",
+  "publish_at": "2026-12-12T12:30:00.000Z",
   "uploaded_at": "2026-11-27T21:17:53.206334+00:00",
   "via": "youtube-data-api"
  },
@@ -166,11 +166,15 @@
   "via": "youtube-data-api"
  },
  "rainbow": {
-  "video_id": "TtA1aMXxEIM",
+  "video_id": "jT_c7yoGSgU",
   "title": "Why Rainbows Appear After Rain #Shorts",
   "privacy": "private",
-  "publish_at": "2026-12-04T12:30:00.000Z",
-  "via": "manual-browser"
+  "publish_at": "2026-12-11T12:30:00.000Z",
+  "uploaded_at": "2026-12-03T05:25:56.319619+00:00",
+  "via": "youtube-data-api",
+  "superseded": [
+   "TtA1aMXxEIM"
+  ]
  },
  "sunset": {
   "video_id": "TIZC-zpz4Xc",
