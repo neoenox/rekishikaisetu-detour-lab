@@ -75,8 +75,10 @@ used single-clip backgrounds before touching their build scripts; do not
   0.06, and only 13 apply `alimiter`. Same music, different loudness per
   episode. Affects every video built by the 0.10 scripts (all pre-AI-bg
   era). Fix: single mix spec in `shorts_pipeline` (B1), migrate callers (B2+).
-- B1-b: `build_red_sprite.py` uses `alimiter=limit=0.95` while the other 12
-  limited builds use `limit=0.7` — possible typo; verify against its commit
-  `6e7ecc4` before canonicalizing.
+- B1-b: `build_red_sprite.py` uses `alimiter=limit=0.95` while the eight
+  other limited builds use `limit=0.7` — and ~19 loudnorm builds apply no
+  limiter at all. Verified: 0.95 was authored that way in `6e7ecc4`, not a
+  later fix, so it is drift not intent. Canonical = ADR-0002 (`limit=0.7`).
+  Fix lands when red_sprite migrates to `shorts_pipeline.audio_mix_filter`.
 - B1-c: `build_fv.py` hardcodes `range(5)` scene count and reads timings from
   `kokoro_scene_starts.json`; brittle but it is a frozen draft — record only.

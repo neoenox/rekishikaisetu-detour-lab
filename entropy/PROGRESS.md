@@ -6,15 +6,30 @@ concept change touches one place. Working branch: `entropy-governance`.
 ## Status
 
 - [x] Phase 1 — current-state analysis (no code changes)
-- [ ] Phase 2 — task pool top items executed as batches (see TASK_POOL.md)
-- [ ] Phase 3 — deliverables: before/after table, bug list, authority table, agent eval
+- [~] Phase 2 — batches in flight (see TASK_POOL.md). Done so far:
+  - `shorts_pipeline.py` is the single canonical module (ADR-0001):
+    narration/SRT/overlay chrome/mix/validation/background gate/render/mux.
+  - `tests/test_architecture.py` ratchet: every `build_*.py` is classified;
+    `OFFENDERS` baseline (24 scripts still defining pipeline helpers) may
+    only shrink. A new private copy of a pipeline helper fails the suite.
+  - Migrated to `shorts_pipeline`: dew_point, storm_cloud, rainbow,
+    dark_sky, fog_cloud, hot_road_mirage (+ parallel batch work ongoing).
+  - `short_build.py` duplicate module and its docs/tests removed;
+    `entropy/AUTHORITY.md` is the authority table (linked from README,
+    AGENT_TEAM.md).
+- [ ] Phase 3 — deliverables: before/after table, bug list, authority table,
+  agent eval (AUTHORITY.md done; rest pending)
 
 ## Environment notes
 
 - Repo: `E:\rekishikaisetu-detour-lab` (YouTube Shorts production pipeline, Python 3.12).
 - `python` on PATH is the WindowsApps stub; use
   `C:\Users\neoen\AppData\Local\Programs\Python\Python312\python.exe`.
-- Tests: `PYTHONPATH=E:\yt-shorts-kit python -m pytest tests/ -q` → 20 passed (2026-12-03).
+- Tests: `PYTHONPATH=E:\yt-shorts-kit python -m pytest tests/ -q` → 33 passed (2026-12-03).
+- **A parallel agent session is concurrently migrating `build_*.py` scripts
+  on this same branch.** Before editing any `build_*.py` or
+  `tests/test_architecture.py` OFFENDERS, check `git status`/`git log` —
+  their uncommitted work is in the same working tree.
 - Shared kit `E:\yt-shorts-kit` (`ytkit.*`: freevideo, review, ffmpeg_tools,
   loudnorm) is **outside this repo and out of scope** — treat as read-only.
   `E:\syowa\anokoro` is not a git repo and not part of this project.
