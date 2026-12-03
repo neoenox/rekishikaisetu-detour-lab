@@ -35,9 +35,11 @@ else is imported:
 - `build_rainbow.py` — canonical: two-shot opening (`clips`/`cut` keys).
 - `build_dark_sky.py` — migrated example using `panel="lower"` chrome.
 - `build_red_sprite.py` — migrated, but keeps recorded exceptions: bespoke
-  `scene_font` overlay (Arial type system), authored `alimiter=limit=0.95`
-  mix and `setpts` slow-fill scene render. Do not "fix" these silently;
-  convergence is a pending human decision (entropy/TASK_POOL.md).
+  `scene_font` overlay (Arial type system), mix graph shape (`apad`/`atrim`,
+  `dropout_transition=2`) and `setpts` slow-fill scene render. Its mix
+  constants now come from `sp.BGM_VOLUME`/`sp.LOUDNORM`/`sp.LIMITER`
+  (canonical `limit=0.7`, converged 2026-12-04). Do not "fix" the remaining
+  divergences silently (entropy/TASK_POOL.md).
 
 ### Legacy build scripts — frozen records, do NOT copy or run
 

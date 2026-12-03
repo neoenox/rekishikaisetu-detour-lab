@@ -74,10 +74,13 @@ used single-clip backgrounds before touching their build scripts; do not
 - `build_red_sprite.py` — migrated onto `shorts_pipeline`. Kept as
   documented exceptions (visible/audible changes need human sign-off):
   bespoke overlay (`scene_font`, Arial type system — renamed, not a
-  `sp.font` copy), authored mix (`alimiter=limit=0.95`, `setpts`
-  slow-fill instead of loop), `trim=False` to preserve its shipped
-  timing behavior. **Open question for human:** converge the mix to
-  ADR-0002 (`limit=0.7`) on next rebuild, or keep 0.95 as authored?
+  `sp.font` copy), authored mix graph shape (`apad`/`atrim`,
+  `dropout_transition=2`, `setpts` slow-fill instead of loop),
+  `trim=False` to preserve its shipped timing behavior. **Resolved
+  2026-12-04:** user approved converging the mix constants to ADR-0002 —
+  the filter now uses `sp.BGM_VOLUME`/`sp.LOUDNORM`/`sp.LIMITER`
+  (`alimiter=limit=0.7:attack=5:release=50:level=0`). Takes effect on
+  next rebuild; the already-rendered video keeps its old mix.
 - `build_storm_cloud_v2.py` — moved to `LEGACY_DRAFTS` (frozen record):
   its `bgN.png`-still composite violates SPEC §4; never a template.
 - `OFFENDERS` is now empty; the ratchet guards all 29 active builds.
@@ -94,8 +97,10 @@ used single-clip backgrounds before touching their build scripts; do not
   other limited builds use `limit=0.7` — and ~19 loudnorm builds apply no
   limiter at all. Verified: 0.95 was authored that way in `6e7ecc4`, not a
   later fix, so it is drift not intent. Canonical = ADR-0002 (`limit=0.7`).
-  Script migrated 2026-12-03 but keeps the authored mix as a recorded
-  exception — convergence is the open human decision above.
+  **Fixed 2026-12-04:** red_sprite's mix now interpolates
+  `sp.BGM_VOLUME`/`sp.LOUDNORM`/`sp.LIMITER` (limit=0.7); only its graph
+  shape (`apad`/`atrim`, `dropout_transition=2`) remains a recorded
+  exception. Already-rendered video unchanged until rebuild.
 - B1-c: `build_fv.py` hardcodes `range(5)` scene count and reads timings from
   `kokoro_scene_starts.json`; brittle but it is a frozen draft — record only.
 - B1-d: narration/mix drift converged by migration — `cloud_float` gap 0.10 s

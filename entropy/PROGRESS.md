@@ -20,9 +20,11 @@ concept change touches one place. Working branch: `entropy-governance`.
     (AUTHORITY.md).
   - `build_red_sprite.py` migrated with recorded exceptions: bespoke
     overlay kept (`scene_font`, Arial-based — a different type system,
-    not a `sp.font` copy), authored mix kept (`alimiter=limit=0.95`,
-    `setpts` slow-fill instead of loop, `trim=False`) pending the human
-    decision in TASK_POOL.md.
+    not a `sp.font` copy), mix graph shape kept (`apad`/`atrim`,
+    `dropout_transition=2`, `setpts` slow-fill instead of loop,
+    `trim=False`) but its mix constants now interpolate
+    `sp.BGM_VOLUME`/`sp.LOUDNORM`/`sp.LIMITER` — canonical `limit=0.7`,
+    converged 2026-12-04 after human sign-off.
   - `short_build.py` duplicate module and its docs/tests removed;
     `entropy/AUTHORITY.md` is the authority table (linked from README,
     AGENT_TEAM.md).
@@ -55,9 +57,9 @@ is the intended bug fix (B1-a), not a regression.
 - B1-a BGM loudness drift — fixed going forward via `audio_mix_filter`;
   already-rendered videos keep their old mix (rebuilds are human-scheduled).
 - B1-b `build_red_sprite.py` `alimiter=limit=0.95` vs canonical 0.7 —
-  authored that way in `6e7ecc4`; the script now imports everything else
-  from `shorts_pipeline` but keeps its authored mix verbatim pending the
-  human decision in TASK_POOL.md (converging changes audible output).
+  authored that way in `6e7ecc4`; **fixed 2026-12-04**: the script now
+  interpolates `sp.BGM_VOLUME`/`sp.LOUDNORM`/`sp.LIMITER` (limit=0.7).
+  Already-rendered video keeps its old mix until the next rebuild.
 - B1-c `build_fv.py` brittle scene-count/timing reads — frozen draft,
   record only.
 - B1-d narration-timing drift converged: `cloud_float` used gap 0.10 s /
@@ -85,8 +87,9 @@ README.md / AGENT_TEAM.md:
 2. **"BGM too loud, change it for all videos"** → AUTHORITY.md "Final mux"
    row → `sp.audio_mix_filter`/`sp.mux_final`, spec in ADR-0002. Canonical
    location is findable in one hop. `OFFENDERS` is empty: all 29 active
-   builds use it. Sole exception: red_sprite keeps its authored
-   `limit=0.95` mix pending human sign-off (TASK_POOL.md).
+   builds use canonical constants. Sole exception: red_sprite keeps its
+   own mix graph shape but now interpolates the canonical constants
+   (`limit=0.7`, converged 2026-12-04).
 3. **"Caption text too small, enlarge everywhere"** → AUTHORITY.md "Overlay
    chrome" row → `sp.draw_chrome`/`sp.scene_overlay_png`. Same coverage
    caveat as (2).

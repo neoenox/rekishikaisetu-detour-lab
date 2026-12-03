@@ -281,7 +281,7 @@ def build():
         "-i", str(audio),
         "-stream_loop", "-1", "-i", str(bgm),
         "-filter_complex",
-        f"[1:a]apad,atrim=0:{duration + 0.1}[narr];[2:a]volume=0.06,atrim=0:{duration + 0.1}[bg];[narr][bg]amix=inputs=2:duration=first:dropout_transition=2,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.95[mix]",
+        f"[1:a]apad,atrim=0:{duration + 0.1}[narr];[2:a]volume={sp.BGM_VOLUME},atrim=0:{duration + 0.1}[bg];[narr][bg]amix=inputs=2:duration=first:dropout_transition=2,loudnorm={sp.LOUDNORM},{sp.LIMITER}[mix]",
         "-map", "0:v:0", "-map", "[mix]",
         "-vf", f"scale={W}:{H},format=yuv420p",
         "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
