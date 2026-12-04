@@ -36,7 +36,8 @@ We did not check the original paper.
 
 - [ ] The opening states a contradiction and has no question mark.
 - [ ] Any number in the opening appears in the quoted source wording above. If none does, no number was added.
-- [ ] Target length is 30–45 seconds and the heading has no question mark.
+- [ ] Target length is 30–45 seconds and the heading has no question mark. Budget ≈110 words total at SPEED 1.0 (measured ≈0.39 s/word); scene 1 must stay under 9 s. Kokoro misreads digit strings ("1950s" → "nineteen hundreds fifties") and some words ("cephalopods") — spell years out and avoid flagged words.
+- [ ] Background prompts name a clearly different subject per scene. Avoid anatomy/diagram phrasing ("medical illustration", "neural tissue") — video models render them unpredictably (a squid-head prompt once produced a human knee). Keep the prompt list in the build script so reviews can be adjudicated.
 - [ ] The opening has no "you may have heard" preamble; the contradiction and checked number are in the first sentence.
 - [ ] A second hook at about 10 seconds is tested and its 16–24 h result recorded (hypothesis, not a proven drop-off point).
 - [ ] The title is a gap/unknown pattern, not a plain fact assertion.
