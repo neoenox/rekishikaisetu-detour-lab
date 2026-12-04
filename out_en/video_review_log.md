@@ -28,3 +28,4 @@
 
 アップロード源: [moon_fv.mp4](moon_fv.mp4) (canonical)。[moon_fv_reviewed.mp4](moon_fv_reviewed.mp4) は旧字幕レイアウトの中間書き出し。
 | 2026-12-02 | `ninjasat_thermosphere.mp4` | 英語レビュー完了（PUBLISHABLE AS DRAFT）。字幕は修正リビルド1回で画面内に収めた。背景6枚のうち5枚は生成失敗後の事前確認済みAI画像（トピック不一致を開示）。修正リビルドはこれ以上行わない。 | 記録: `VIDEO_NINJASAT_THERMOSPHERE.md`。宣言・アップロードは未実施、予約時刻の変更なし。 | [review_chat_ninjasat_thermosphere.md](review_chat_ninjasat_thermosphere.md) |
+| 2026-12-04 | `squid_brain.mp4` | 台本レビュー2ラウンド（ChatGPT: 修正必要→指摘を裁定・反映済み、Google AI: 入力形式起因の却下を記録）。レンダ後の動画レビューは未実施。背景は全6シーン生成成功（fallback不使用） | 記録: `squid_brain_script.md` / `squid_brain_description.md` / `squid_brain_disclosure.md`。宣言・アップロードは未実施 | [review_chatgpt_squid_brain.md](review_chatgpt_squid_brain.md) / [review_google_squid_brain.md](review_google_squid_brain.md) |
