@@ -19,7 +19,7 @@
   "video_id": "ciYJDDBXXGk",
   "title": "Icebergs Look Blue Even Though Snow Looks White #Shorts",
   "privacy": "private",
-  "publish_at": "2026-12-07T12:30:00.000Z",
+  "publish_at": "2027-03-01T12:30:00.000Z",
   "uploaded_at": "2026-11-27T15:17:50.281525+00:00",
   "via": "youtube-data-api"
  },
@@ -59,7 +59,7 @@
   "video_id": "C1i2N2w5wyc",
   "title": "Up to 280 km/h Inside a Supercell #Shorts",
   "privacy": "private",
-  "publish_at": "2026-12-18T12:30:00.000Z",
+  "publish_at": "2027-03-01T12:30:00.000Z",
   "uploaded_at": "2026-11-28T14:42:04.009035+00:00",
   "via": "youtube-data-api",
   "superseded": [
@@ -145,7 +145,7 @@
   "video_id": "cMay7_cKSvI",
   "title": "Dew Forms When Air Hits Its Dew Point #Shorts",
   "privacy": "private",
-  "publish_at": "2027-01-11T12:30:00.000Z",
+  "publish_at": "2027-03-01T12:30:00.000Z",
   "uploaded_at": "2026-11-30T00:30:48.186068+00:00",
   "via": "youtube-data-api"
  },
@@ -205,6 +205,22 @@
   "privacy": "private",
   "publish_at": "2027-01-20T12:30:00.000Z",
   "uploaded_at": "2026-11-30T08:53:27.687510+00:00",
+  "via": "youtube-data-api"
+ },
+ "ninjasat_thermosphere": {
+  "video_id": "ISrTKPQfqO0",
+  "title": "1-3 Day Atmosphere Lag: 500 km X-ray CubeSat #Shorts",
+  "privacy": "private",
+  "publish_at": "2026-12-02T12:30:00.000Z",
+  "uploaded_at": "2026-12-02T06:51:23.406994+00:00",
+  "via": "youtube-data-api"
+ },
+ "red_sprite": {
+  "video_id": "e-brnos30Ck",
+  "title": "Red Lightning Shoots Upward Above Thunderstorms #Shorts",
+  "privacy": "public",
+  "publish_at": null,
+  "uploaded_at": "2026-12-02T10:09:13.496568+00:00",
   "via": "youtube-data-api"
  }
 }

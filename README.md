@@ -133,7 +133,7 @@ Seven finished Shorts exist in total. Video 6 (violet) was rebuilt with a new sk
 - Moon (#7) was uploaded with the YouTube Data API on 2026-11-27 and is private with a 2026-11-30 21:30 JST release: https://www.youtube.com/shorts/DaT8eXm58CM
 - Violet (#6) was uploaded with the YouTube Data API on 2026-11-27 and is private with a 2026-12-02 21:30 JST release: https://www.youtube.com/shorts/RradsxaW6fc
 - Rainbow (#5) was rebuilt on 2026-12-03 and is private with a 2026-12-11 21:30 JST release: https://www.youtube.com/shorts/jT_c7yoGSgU
-- Iceberg (#9) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-07 21:30 JST release: https://www.youtube.com/shorts/ciYJDDBXXGk
+- Iceberg (#9) was uploaded with the YouTube Data API on 2026-11-28 and is private, held from 2026-12-07 to 2027-03-01 21:30 JST pending a compliant AI-background rebuild (SPEC §4): https://www.youtube.com/shorts/ciYJDDBXXGk
 - Blood moon (#10) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-09 21:30 JST release: https://www.youtube.com/shorts/Pliu8dKOB6I
 - Stars (#11) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-12 21:30 JST release: https://www.youtube.com/shorts/DhnegOx_XKM
 - Glass (#12) was uploaded with the YouTube Data API on 2026-11-28 and is private with a 2026-12-14 21:30 JST release: https://www.youtube.com/shorts/GKR0j0dyo18
