@@ -50,10 +50,10 @@ AI_PROMPTS = [
     "neurons forming in dark fluid, golden points of light drifting and "
     "connecting, scientific visualization, no people, no text, no letters, "
     "no watermark, no logos",
-    "vertical 9:16 cinematic view of faint golden neural tissue and tiny "
-    "glowing cells inside a dark squid brain area, mysterious scientific "
-    "mood, shallow depth of field, no people, no text, no letters, "
-    "no watermark, no logos",
+    "vertical 9:16 vintage 1950s marine biology laboratory interior, old "
+    "brass microscope and glass specimen jars on a wooden bench, warm dim "
+    "lamp light, subtle film grain, quiet mysterious mood, "
+    "no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 two small rounded hummingbird bobtail squid side by side "
     "in dark laboratory water, compact rounded bodies with side fins, one "
     "seen from the front and one from the side, cool blue clinical tones, "
@@ -65,30 +65,30 @@ AI_PROMPTS = [
 AI_SEEDS = [2026120401, 2026120402, 2026120403, 2026120404, 2026120405, 2026120406]
 
 SCENES = [
-    dict(narr="The hummingbird bobtail squid hatches tiny — then its brain volume grows more than 200-fold, with new neurons born outside it.",
+    dict(narr="In just months, a tiny hummingbird bobtail squid's brain volume grows 200-fold — with new neurons born outside it.",
          big="200-fold brain volume", sub="New neurons: outside",
          src="Source: Harvard FAS",
-         captions=["Bobtail squid: tiny hatchling", "New neurons: outside — Harvard FAS"]),
+         captions=["Hummingbird bobtail squid: tiny", "New neurons: outside — Harvard FAS"]),
     dict(narr="A Harvard-led team reports in Science where they are born: in a pair of organs between the eyes and brain.",
          big="Neuron-making organs", sub="Between the eyes and brain",
          src="Source: Harvard / Science",
          captions=["Neuron-making organs", "Between eyes and brain — Harvard"]),
     dict(narr="It starts with about 200,000 neurons and reaches about 200 million.",
-         big="200,000 → 200 million", sub="In first months",
+         big="~200,000 → ~200 million neurons", sub="In first months",
          src="Source: Harvard FAS",
-         captions=["200,000 → 200 million", "In first months — Harvard FAS"]),
+         captions=["Neurons: about 200,000 → 200 million", "In first months — Harvard FAS"]),
     dict(narr="The anterior chamber organs sit between the eyes and the optic lobes — described in the nineteen fifties, role unknown until now.",
-         big="Anterior chamber organs", sub="Described: 1950s",
-         src="Source: Live Science",
+         big="Anterior chamber organs (ACO)", sub="Described: 1950s",
+         src="Sources: Harvard / Live Science",
          captions=["Anterior chamber organs", "Role unknown until now — Live Science"]),
     dict(narr="Removing the front meant fewer new cells in the central brain; removing the back cut the optic lobe's supply.",
-         big="Remove front → central brain", sub="Remove back → optic lobe",
+         big="Remove ACO front → fewer cells", sub="Remove ACO back → lobe supply cut",
          src="Source: Live Science",
-         captions=["Remove front → central brain", "Remove back → optic lobe — Live Science"]),
-    dict(narr="We can say these neurons are born outside the brain. Whether other cephalopods use the same trick, we cannot say yet.",
-         big="Can say: born outside", sub="Other species: cannot say",
+         captions=["Remove ACO front → fewer cells", "Remove ACO back → lobe supply cut"]),
+    dict(narr="We can say these neurons are born outside the brain. Whether octopuses and cuttlefish share the trick is still being explored.",
+         big="Can say: born outside", sub="Other species: being explored",
          src="Sources: Harvard / Live Science",
-         captions=["Can say: born outside", "Other species: cannot say"]),
+         captions=["Can say: born outside", "Other species: being explored"]),
 ]
 
 
