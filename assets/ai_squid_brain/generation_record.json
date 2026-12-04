@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-04",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 macro view of a tiny translucent hummingbird bobtail squid hatchling in dark seawater, soft blue bioluminescent glow, extreme close-up, shallow depth of field, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120401,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "a1f2d118-e16e-491b-ab6b-8209a9e50cb0",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\a630cd687a7649de9667f97ebdc1eae4\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_squid_brain\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 extreme macro of a bobtail squid head and large eye in dark water, the eye reflecting faint light, mysterious scientific mood, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120402,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "eadb55ff-f610-4b51-8411-75b337e68ad8",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\411b3dbf5091456db614290509d3abd1\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_squid_brain\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 microscopic abstract view of thousands of tiny glowing neurons forming in dark fluid, golden points of light drifting and connecting, scientific visualization, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120403,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "10d25db8-bac2-4f0d-95f3-471106dc18c0",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\a47a4233a16f45f6afe345004b71bd63\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_squid_brain\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 dim natural history museum display, a preserved small squid specimen floating in a tall glass jar of dark formalin, soft spotlight from above, dust motes in the light beam, quiet scholarly mood, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120411,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "31aa73e5-55ce-46ed-8857-6bca4fef26ea",
+      "clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_squid_brain\\clip4.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_squid_brain\\clip4.mp4",
+      "regenerated": "2026-12-04 round8 review"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 two small rounded hummingbird bobtail squid side by side in dark laboratory water, compact rounded bodies with side fins, one seen from the front and one from the side, cool blue clinical tones, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120408,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "8149ccd6-9ea9-4832-862e-77f5d85596f6",
+      "clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_squid_brain\\clip5.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_squid_brain\\clip5.mp4",
+      "regenerated": "2026-12-04 round2 review"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 wide calm shot of an adult bobtail squid hovering in open dark ocean water, soft ambient light, quiet unresolved mood, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120406,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "492c0ad7-93b8-4c54-ac96-ac4fe26b6961",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\f12be032f9fb4b69baad16928a4d7a23\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_squid_brain\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

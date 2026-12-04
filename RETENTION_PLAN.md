@@ -46,3 +46,12 @@ Studio には Shorts 用の関連動画／終了画面の設定が見つから�
 - sunset `TIZC-zpz4Xc`: private; no public page metrics
 
 Public watch pages expose view count only. Average view duration, stayed-to-watch percentage and 16/24 h retention require YouTube Studio/Analytics, which is currently blocked: bsk is uninstalled and the logged-in Chrome cannot expose a CDP endpoint on this machine. Record these views as a partial signal, not a retention result.
+
+## Post-publish measurement protocol (2026-12-04)
+
+With ~27 scheduled uploads and near-zero audience data, each publish is a measurement point. For every episode in `out_en/upload_ids.json`:
+
+1. At publish +16h, +48h, +7d: read the public watch page view count and append a dated row to `out_en/public_view_log.md` (same format as the 2026-11-30 snapshot).
+2. Note the episode's topic axis (日常の疑問 vs 極限・スケール) and whether its background build is SPEC §4-compliant — compliant episodes are the ones that count for format validation.
+3. Decision rule: after ~10 compliant episodes have 7-day data, compare median views compliant vs non-compliant and vs the 3-view baseline. If compliant median is not above baseline, the bottleneck is distribution, not format — stop producing backlog and revisit topic/packaging first.
+4. Retention metrics (avg view duration, stayed-to-watch) still require Studio access; until then, view counts at fixed checkpoints are the only comparable signal.

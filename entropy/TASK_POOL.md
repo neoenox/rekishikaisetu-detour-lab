@@ -112,6 +112,22 @@ iceberg → blood_moon → stars → glass → straw → January batch → sunse
 Per-episode action remains human-owned: hold via `schedule_video`, or
 approve rebuild+reupload.
 
+**Status 2026-12-05 (cont.):** all 19 non-compliant scheduled episodes
+converted to the per-scene AI-clip pattern in one batch —
+`blood_moon`, `stars`, `glass`, `straw`, `ice_floats`,
+`lightning_thunder`, `hot_road_mirage`, `rainbow_order`, `mirror_flip`,
+`fog_cloud`, `soap_bubble_colors`, `star_twinkle`, `shadow_sharpness`,
+`sound_in_water`, `dark_sky`, `sunset`, `cloud_float`, `moon_follow`,
+`polar_water`. Each keeps its reviewed narration text; SPEED changed
+only where needed for the scene-length gate (glass 0.97, rainbow_order
+0.95; others unchanged). Dropped per episode: Pillow diagram scenes,
+`FRAME_TIMES` single-clip frame extraction, FreeVideo pool clip reuse,
+and closing "final card" splits. Scene-bound exceptions recorded in each
+file (straw/ice_floats/lightning `min_s`/`max_s`, dark_sky `max_s=9.5`).
+`iceberg` still pending (held to 2027-03-01). Next: `--generate-bg` per
+episode in publish-date order once the FreeVideo queue frees, then
+rebuild + review + `upload --replace` (human approval per episode).
+
 ## Resolved: last two OFFENDERS (2026-12-03)
 
 - `build_red_sprite.py` — migrated onto `shorts_pipeline`. Kept as

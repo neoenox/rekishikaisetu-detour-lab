@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 dim natural history museum display, a preserved small squid specimen floating in a tall glass jar of dark formalin, soft spotlight from above, dust motes in the light beam, quiet scholarly mood, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120411,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "31aa73e5-55ce-46ed-8857-6bca4fef26ea",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\72fa9923bcd74be2b249e171ade3eb7b\\video.mp4",
+      "scene_clip": "assets\\ai_squid_brain\\regen4c\\clip1.mp4"
+    }
+  ],
+  "result": "success"
+}

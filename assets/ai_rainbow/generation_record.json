@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-03",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 rain shower ending over a wet green field at dusk, water dripping from grass blades, dark clouds breaking, no rainbow yet, soft grey light, no people, no text, no watermark",
+      "seed": 20271211,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "fad8ffdd-5d04-4a75-aac5-c947cd2ce6e4",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-03\\08d1dd41882d43d3a72aa99b37ed71c7\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 macro close-up of a single clear water droplet on a green leaf, sunlight entering the drop, faint prism colors along the edge, dark blurred background, no people, no text, no watermark",
+      "seed": 20271212,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "7eb0df8f-6cb6-4e21-83e9-3bf1900b34c6",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-03\\d607751649ce457c83a7e9128bd61208\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 sunlight passing through a hanging water droplet and splitting into a small color spectrum on a dark surface, macro, sharp caustic, no people, no text, no watermark",
+      "seed": 20271213,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "70ab6dc4-bcb3-4311-b9d1-77f3d20bac28",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-03\\95471816390246e58bb65036ce96431d\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 close-up of light bending and reflecting inside a transparent water droplet, bright internal reflection, dark blue background, macro, no people, no text, no watermark",
+      "seed": 20271214,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "ebaea34c-4c4e-48f4-9357-bdaab7367bf2",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-03\\42acfdc5df184f50a8654c6f1f04ae00\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 full rainbow arc over a wet field after rain, red band on the outside and violet inside, dark storm clouds behind, low horizon, no people, no text, no watermark",
+      "seed": 20271215,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        1,
+        3
+      ],
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow\\clip5.mp4",
+      "clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 wide view of a rainbow rising over a calm wet meadow, soft rain still falling in the distance, dark clouds parting, no people, no text, no watermark",
+      "seed": 20271216,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow\\clip6.mp4",
+      "clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow\\clip6.mp4"
+    },
+    {
+      "index": 7,
+      "prompt": "vertical 9:16 close-up of a rainbow's color bands over a dark wet field, red on the outer edge and violet inside, soft rain, no people, no text, no watermark",
+      "seed": 20271217,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow\\clip7.mp4",
+      "clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow\\clip7.mp4"
+    }
+  ],
+  "result": "success"
+}

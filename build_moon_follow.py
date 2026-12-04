@@ -1,367 +1,200 @@
-"""Build the Short: the Moon seems to follow you because it is far away.
+r"""Build the Short: moon follow
 
-Narration: local Kokoro-82M ``af_heart``. Background: frames from an AI-generated
-FreeVideo / MiniMax H3 star-field clip in ``assets/ai_moon_follow/``. Heading and
-source cards, position markers, arrows, small labels, the evidence-limit split
-and two-line keyword captions are overlays on those AI frames; no vector
-artwork, hand-drawn scenery, photo, stock image or real footage is background.
-Music: 魔王魂 "Piano 12" at 0.06 volume, not synthetic.
+Rebuilt 2026-12-05 for SPEC §4 compliance: one perceptually different
+AI-generated moving clip per scene (FreeVideo / MiniMax H3), serialized
+through ``background_generator``; ``bgN.png`` files are gate samples only
+and are never the background. The previous build reused frames from a
+single AI clip or drew Pillow diagrams, both rejected by the tightened
+rule; explanatory diagrams and any closing "final card" are dropped.
+Overlays are the standard chrome panel, captions and source labels.
+Music: 魔王魂 BGM at canonical mix.
 
-Sources opened directly with ``read`` on 2026-11-30:
-  NASA / IPAC Cool Cosmos, "Why does the Moon follow me when I move?"
-      https://coolcosmos.ipac.caltech.edu/ask/177-Why-does-the-Moon-follow-me-when-I-move-
-      "The Moon appears to follow you because it is very far away, and objects
-       like trees and houses that you pass by are very close by comparison."
-  NASA Science, "Five Things to Know about the Moon"
-      https://science.nasa.gov/solar-system/moon/five-things-to-know-about-the-moon/
-      "A good ballpark number to remember is that the Moon is about a quarter
-       of a million miles away (that is, 250,000 miles), or about 400 thousand
-       kilometers."
-  University of Nebraska-Lincoln, NAAP, "Parallax"
-      https://astro.unl.edu/naap/distance/parallax.html
-      "Parallax is the apparent shift of an object's position relative to
-       more distant background objects caused by a change in the observer's
-       position." / "When an object is far away, the shift in position of a
-       foreground object to the even more distant background becomes too
-       small for the eyes and brain to register."
+Narration: local Kokoro-82M ``af_heart``, synthesized per scene (same
+text as the reviewed script (SPEED 0.96)).
 
 Script: out_en/moon_follow_script.md
-Target slot: 2027-01-22 21:30 JST. This build does not upload or schedule.
+Sources: see the script file's source-check table.
 
-Optional background generation (run once, before build):
-  PYTHONPATH=E:\\yt-shorts-kit python build_moon_follow.py --generate-bg
-Audio-only timing check (before the single final assembly):
-  PYTHONPATH=E:\\yt-shorts-kit python build_moon_follow.py --audio-check
+Commands (from the repo root):
+  python build_moon_follow.py --prepare-fallback
+  python build_moon_follow.py --generate-bg
+  python build_moon_follow.py --audio-check
+  python build_moon_follow.py
 """
 import json
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
-
 import shorts_pipeline as sp
-FFMPEG = sp.ffmpeg()
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out_en"
 AI_BG = ROOT / "assets" / "ai_moon_follow"
-FV_OUTPUT = Path(r"E:\FreeVideo\runtime\ComfyUI\output")
-W, H, FPS = 1080, 1920, 24
-
+FALLBACK = AI_BG / "fallback_pool"
+# Last-resort moving AI clips from earlier compliant builds, one per scene
+# so a partial generation failure can never reuse the same clip twice.
+CHECKED_CLIPS = [ROOT / "assets" / "ai_rainbow" / f"clip{i}.mp4"
+                 for i in range(1, 1 + 6)]
+W, H = sp.W, sp.H
 SPEED = 0.96
-FRAME_TIMES = [0.2, 0.7, 1.2, 1.7, 2.2, 2.7, 3.2]
-# Smallest one-pass profile: 320x576, 4 s, 4 steps.
-AI_SEED = 20270122
-AI_PROMPT = (
-    "vertical 9:16 cinematic deep blue night sky, many small sharp stars, faint "
-    "milky way haze, a calm dark sky with no Moon in frame, still camera, "
-    "no horizon, no people, no text, no letters, no watermark, no logos, no buildings"
-)
-# Checked, already AI-generated FreeVideo / MiniMax H3 star-field clip.
-FALLBACK_CLIP = ROOT / "assets" / "ai_star_twinkle" / "star_twinkle_clip.mp4"
-RECORD = AI_BG / "generation_record.json"
+AI_PROMPTS = [
+    "vertical 9:16 a huge pale Moon hanging in a dark night sky, distant and small in the frame, stars around it, cinematic, no people, no text, no letters, no watermark, no logos",
+    "vertical 9:16 trees passing close to the camera at night while the Moon stays fixed in the sky beyond, depth contrast, cinematic, no people, no text, no letters, no watermark, no logos",
+    "vertical 9:16 the Moon seen over a distant city skyline at night, small and far away, urban lights below, cinematic, no people, no text, no letters, no watermark, no logos",
+    "vertical 9:16 a foreground fence post close to camera versus the distant Moon in the night sky, parallax perspective, cinematic, no people, no text, no letters, no watermark, no logos",
+    "vertical 9:16 close objects blurring past in the foreground while the Moon stays steady far in the night sky, motion contrast, cinematic, no people, no text, no letters, no watermark, no logos",
+    "vertical 9:16 the Moon high in a starry night sky, calm and unmoving, wide quiet composition, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos"
+]
+AI_SEEDS = [2026120601, 2026120602, 2026120603, 2026120604, 2026120605, 2026120606]
 
 SCENES = [
-    {"narr": "The Moon is not following you; NASA puts it about four hundred thousand kilometers away.",
-     "big": "Not following you", "sub": "About 400,000 km — NASA",
-     "src": "Source: NASA Science",
-     "kind": "hook", "captions": ["Moon: not following", "NASA: about 400,000 km"]},
-    {"narr": "Cool Cosmos says trees pass between you and the Moon, which barely seems to move.",
-     "big": "Cool Cosmos", "sub": "Trees pass; Moon stays",
-     "src": "Source: Cool Cosmos / IPAC",
-     "kind": "near", "captions": ["Trees: shift fast", "Moon: near fixed"]},
-    {"narr": "NASA also gives about two hundred fifty thousand miles. Your walk cannot shift that.",
-     "big": "250,000 miles", "sub": "About 400,000 km — NASA",
-     "src": "Source: NASA Science",
-     "kind": "scale", "captions": ["Moon: about 250,000 miles", "A walk: tiny change"]},
-    {"narr": "The University of Nebraska calls that parallax: a shift against distant objects when you move.",
-     "big": "Parallax", "sub": "Shift against distant objects",
-     "src": "Source: University of Nebraska",
-     "kind": "parallax", "captions": ["Parallax: moving view", "Near shifts more"]},
-    {"narr": "Its page says close shifts are visible; far shifts are too small.",
-     "big": "Close objects", "sub": "Far shifts too small",
-     "src": "Source: University of Nebraska",
-     "kind": "close", "captions": ["Close: shift visible", "Far: too small"]},
-    {"narr": "We can say distance causes it. Exact limits are not in sources. We did not check the original paper.",
-     "big": "What we can say", "sub": "Original paper: not checked",
-     "src": "Sources: NASA / Cool Cosmos / UNL",
-     "kind": "split", "captions": ["Distance causes it", "Limits: not in sources"]},
+    {
+        "narr": "The Moon is not following you; NASA puts it about four hundred thousand kilometers away.",
+        "big": "Not following you",
+        "sub": "About 400,000 km — NASA",
+        "src": "Source: NASA Science",
+        "captions": [
+            "Moon: not following",
+            "NASA: about 400,000 km"
+        ]
+    },
+    {
+        "narr": "Cool Cosmos says trees pass between you and the Moon, which barely seems to move.",
+        "big": "Cool Cosmos",
+        "sub": "Trees pass; Moon stays",
+        "src": "Source: Cool Cosmos / IPAC",
+        "captions": [
+            "Trees: shift fast",
+            "Moon: near fixed"
+        ]
+    },
+    {
+        "narr": "NASA also gives about two hundred fifty thousand miles. Your walk cannot shift that.",
+        "big": "250,000 miles",
+        "sub": "About 400,000 km — NASA",
+        "src": "Source: NASA Science",
+        "captions": [
+            "Moon: about 250,000 miles",
+            "A walk: tiny change"
+        ]
+    },
+    {
+        "narr": "The University of Nebraska calls that parallax: a shift against distant objects when you move.",
+        "big": "Parallax",
+        "sub": "Shift against distant objects",
+        "src": "Source: University of Nebraska",
+        "captions": [
+            "Parallax: moving view",
+            "Near shifts more"
+        ]
+    },
+    {
+        "narr": "Its page says close shifts are visible; far shifts are too small.",
+        "big": "Close objects",
+        "sub": "Far shifts too small",
+        "src": "Source: University of Nebraska",
+        "captions": [
+            "Close: shift visible",
+            "Far: too small"
+        ]
+    },
+    {
+        "narr": "We can say distance causes it. Exact limits are not in sources. We did not check the original paper.",
+        "big": "What we can say",
+        "sub": "Original paper: not checked",
+        "src": "Sources: NASA / Cool Cosmos / UNL",
+        "captions": [
+            "Distance causes it",
+            "Limits: not in sources"
+        ]
+    }
 ]
-FINAL_CARD = dict(SCENES[-1], big="Distance, not pursuit",
-                  sub="Original paper: not checked",
-                  src="Sources: NASA / Cool Cosmos / UNL")
 
 
-def moon_marker(d, x, y, r=44):
-    d.ellipse([x - r, y - r, x + r, y + r], outline=(255, 246, 218, 245), width=8)
-    d.ellipse([x - r + 12, y - r + 12, x + r - 12, y + r - 12],
-              fill=(255, 245, 214, 60))
-
-
-def tree_marker(d, x, y):
-    d.line([(x, y), (x, y - 150)], fill=(176, 224, 190, 235), width=12)
-    for i in range(3):
-        yy = y - 40 - i * 45
-        d.line([(x - 48 + i * 10, yy), (x, yy + 28)],
-               fill=(176, 224, 190, 235), width=8)
-        d.line([(x + 48 - i * 10, yy), (x, yy + 28)],
-               fill=(176, 224, 190, 235), width=8)
-
-
-def draw_hook(d):
-    """Contrast: a nearby tree marker sweeps; the Moon marker barely moves."""
-    d.rounded_rectangle([90, 690, 990, 1130], radius=28, fill=(4, 24, 52, 205))
-    tree_marker(d, 210, 1010)
-    sp.arrow(d, (270, 1010), (620, 1010), (176, 236, 196, 240), 14, 28)
-    sp.fit_text(d, "near tree", 160, 740, 38, "Medium", (205, 245, 215, 255), 280)
-    sp.fit_text(d, "fast shift", 410, 740, 38, "Medium", (255, 255, 255, 255), 300)
-    moon_marker(d, 835, 900)
-    sp.arrow(d, (835, 900), (900, 900), (255, 235, 200, 235), 10, 18)
-    sp.fit_text(d, "Moon", 755, 1010, 38, "Medium", (255, 244, 215, 255), 170, center=True)
-    sp.fit_text(d, "almost still", 720, 1070, 30, "Regular", (220, 235, 255, 245), 240, center=True)
-
-
-def draw_near(d):
-    """Near trees cross the line of sight; the distant Moon marker stays."""
-    d.rounded_rectangle([90, 700, 990, 1200], radius=28, fill=(5, 26, 56, 210))
-    d.ellipse([110, 1090, 150, 1130], fill=(255, 255, 255, 240))
-    sp.fit_text(d, "you", 95, 1150, 32, "Regular", (230, 240, 255, 245), 90, center=True)
-    tree_marker(d, 420, 1040)
-    tree_marker(d, 500, 900)
-    moon_marker(d, 860, 800)
-    d.line([(150, 1110), (420, 1040), (860, 800)], fill=(255, 220, 150, 200), width=8)
-    d.line([(150, 1110), (500, 900), (860, 800)], fill=(255, 220, 150, 200), width=8)
-    sp.arrow(d, (405, 950), (530, 950), (176, 236, 196, 235), 12, 24)
-    sp.fit_text(d, "trees pass", 120, 745, 36, "Medium", (205, 245, 215, 255), 300)
-    sp.fit_text(d, "Moon stays", 745, 950, 34, "Medium", (255, 244, 215, 255), 230, center=True)
-
-
-def draw_scale(d):
-    """Second hook: the checked distance scale, with a tiny walking step."""
-    d.rounded_rectangle([90, 760, 990, 1190], radius=28, fill=(4, 28, 62, 215))
-    d.line([(150, 950), (920, 950)], fill=(150, 205, 250, 220), width=12)
-    for x in (150, 920):
-        d.line([(x, 910), (x, 990)], fill=(150, 205, 250, 235), width=10)
-    d.ellipse([130, 930, 170, 970], fill=(255, 255, 255, 245))
-    moon_marker(d, 920, 950, 38)
-    sp.arrow(d, (150, 1090), (265, 1090), (176, 236, 196, 235), 10, 20)
-    sp.fit_text(d, "one step", 140, 1120, 32, "Regular", (220, 240, 255, 245), 200)
-    sp.fit_text(d, "about 250,000 miles", 250, 820, 50, "Bold", (255, 255, 255, 255), 580, center=True)
-    sp.fit_text(d, "about 400,000 km", 300, 1040, 38, "Medium", (205, 230, 255, 245), 480, center=True)
-
-
-def draw_parallax(d):
-    """Two observer positions: near marker shifts, far Moon marker hardly does."""
-    d.rounded_rectangle([90, 720, 990, 1220], radius=28, fill=(5, 24, 54, 212))
-    for x, label in ((180, "A"), (300, "B")):
-        d.ellipse([x - 16, 1160, x + 16, 1192], fill=(255, 255, 255, 240))
-        sp.fit_text(d, label, x - 20, 1120, 30, "Medium", (230, 240, 255, 245), 50, center=True)
-    tree_marker(d, 510, 1020)
-    tree_marker(d, 610, 900)
-    moon_marker(d, 880, 800)
-    d.line([(180, 1170), (510, 1020), (880, 800)], fill=(255, 220, 150, 195), width=8)
-    d.line([(300, 1170), (610, 900), (880, 800)], fill=(255, 220, 150, 195), width=8)
-    sp.arrow(d, (180, 1240), (300, 1240), (176, 236, 196, 235), 10, 20)
-    sp.fit_text(d, "observer moves", 130, 760, 36, "Medium", (255, 255, 255, 255), 360)
-    sp.fit_text(d, "near shift large", 650, 1060, 30, "Regular", (205, 245, 215, 245), 300, center=True)
-    sp.fit_text(d, "far shift small", 680, 1130, 30, "Regular", (255, 244, 215, 245), 280, center=True)
-
-
-def draw_close(d):
-    d.rounded_rectangle([90, 780, 500, 1210], radius=28, fill=(8, 54, 82, 225))
-    d.rounded_rectangle([580, 780, 990, 1210], radius=28, fill=(54, 34, 56, 225))
-    sp.fit_text(d, "close", 110, 820, 44, "Bold", (205, 245, 215, 255), 350, center=True)
-    sp.fit_text(d, "far", 600, 820, 44, "Bold", (255, 244, 215, 255), 350, center=True)
-    tree_marker(d, 230, 1080)
-    sp.arrow(d, (270, 1030), (430, 1030), (176, 236, 196, 235), 12, 24)
-    moon_marker(d, 790, 1020)
-    sp.arrow(d, (790, 1020), (830, 1020), (255, 235, 200, 230), 10, 16)
-    sp.fit_text(d, "shift visible", 120, 1130, 34, "Medium", (255, 255, 255, 245), 350, center=True)
-    sp.fit_text(d, "too small to see", 600, 1130, 32, "Medium", (255, 255, 255, 245), 360, center=True)
-
-
-def draw_split(d):
-    d.rounded_rectangle([90, 780, 500, 1210], radius=28, fill=(10, 60, 90, 230))
-    d.rounded_rectangle([580, 780, 990, 1210], radius=28, fill=(56, 30, 55, 230))
-    sp.fit_text(d, "We can say", 120, 840, 46, "Bold", (220, 245, 255, 255), 350)
-    sp.fit_text(d, "distance", 120, 950, 38, "Medium", (255, 255, 255, 245), 350)
-    sp.fit_text(d, "causes it", 120, 1030, 38, "Medium", (255, 255, 255, 245), 350)
-    sp.fit_text(d, "Not in sources", 610, 840, 44, "Bold", (255, 225, 210, 255), 350)
-    sp.fit_text(d, "exact limits", 610, 950, 34, "Medium", (255, 255, 255, 245), 350)
-    sp.fit_text(d, "not checked", 610, 1030, 34, "Medium", (255, 255, 255, 245), 350)
-    sp.fit_text(d, "Original paper: not checked", 130, 1250, 32, "Regular",
-             (255, 235, 210, 245), 830, center=True)
-
-
-def draw_finalcard(d):
-    sp.arrow(d, (180, 820), (480, 820), (176, 236, 196, 235), 14, 26)
-    sp.arrow(d, (700, 1080), (790, 1080), (255, 235, 200, 235), 12, 20)
-    sp.fit_text(d, "near tree", 180, 750, 36, "Medium", (205, 245, 215, 245), 220)
-    moon_marker(d, 790, 1080, 40)
-    sp.fit_text(d, "Moon", 720, 1160, 34, "Medium", (255, 244, 215, 245), 170, center=True)
-    sp.fit_text(d, "far away", 680, 1220, 30, "Regular", (220, 235, 255, 245), 240, center=True)
-
-
-DRAW = {"hook": draw_hook, "near": draw_near, "scale": draw_scale,
-        "parallax": draw_parallax, "close": draw_close,
-        "split": draw_split, "finalcard": draw_finalcard}
-
-
-def ai_background(idx):
-    path = AI_BG / f"bg{idx}.png"
-    if not path.exists():
-        raise FileNotFoundError(
-            f"missing AI background frame: {path}. Run --generate-bg first; "
-            "no vector or photo substitute is allowed."
-        )
-    img = Image.open(path).convert("RGBA").resize((W, H), Image.LANCZOS)
-    shade = Image.new("RGBA", (W, H), (3, 14, 36, 72))
-    return Image.alpha_composite(img, shade)
-
-
-def draw_scene_image(scene, path):
-    idx = {"hook": 1, "near": 2, "scale": 3, "parallax": 4,
-           "close": 5, "split": 6, "finalcard": 7}
-    img = ai_background(idx[scene["kind"]])
-    d = ImageDraw.Draw(img, "RGBA")
-    DRAW[scene["kind"]](d)
-    sp.draw_chrome(d, scene["big"], scene["sub"], scene["src"],
-                   scene["captions"])
-    img.save(path)
-
-
-def extract_frames(dest):
-    AI_BG.mkdir(parents=True, exist_ok=True)
-    for idx, t in enumerate(FRAME_TIMES, 1):
-        target = AI_BG / f"bg{idx}.png"
-        # Tighter crop from the checked AI clip, as in the dark-sky build.
-        vf = "crop=192:344:64:56,scale=1080:1920"
-        cmd = [FFMPEG, "-y", "-ss", f"{t:.2f}", "-i", str(dest),
-               "-frames:v", "1", "-vf", vf, str(target)]
-        subprocess.run(cmd, check=True, capture_output=True)
-    print("AI_CLIP", dest)
-    print("AI_FRAMES", [str(AI_BG / f"bg{i}.png") for i in range(1, 8)])
-
-
-def write_record(record):
-    RECORD.write_text(json.dumps(record, indent=2), encoding="utf8")
-    print("GENERATION_RECORD", RECORD)
-
-
-def reuse_checked_clip(reason, record):
-    """Only a checked AI-generated star-field clip may substitute on failure."""
-    if not FALLBACK_CLIP.exists():
-        raise RuntimeError(f"generation failed ({reason}) and fallback clip is missing")
-    dest = AI_BG / "moon_follow_reused_clip.mp4"
-    shutil.copyfile(FALLBACK_CLIP, dest)
-    extract_frames(dest)
-    record.update({
-        "result": "fallback_reused",
-        "reason": reason,
-        "fallback_clip": str(FALLBACK_CLIP),
-        "copied_to": str(dest),
-        "deviation": ("One low-memory FreeVideo job could not be submitted; an already "
-                      "checked AI-generated FreeVideo / MiniMax H3 star-field clip was "
-                      "reused. No vector art, photo, stock image or real footage was used."),
-    })
-    write_record(record)
-    print("DEVIATION", reason)
-    print("BACKGROUND_REUSED", dest)
+def prepare_fallback():
+    """Pre-vetted moving AI clips from earlier builds; used only if generation fails."""
+    FALLBACK.mkdir(parents=True, exist_ok=True)
+    staged = []
+    for i, src in enumerate(CHECKED_CLIPS, 1):
+        if not src.is_file():
+            raise FileNotFoundError(str(src))
+        clip = FALLBACK / ("%02d.mp4" % i)
+        shutil.copyfile(src, clip)
+        staged.append(clip)
+    print("FALLBACK_READY", FALLBACK, len(staged), "clips")
 
 
 def generate_background():
-    """Queue at most one low-memory FreeVideo job; reuse a checked AI clip on failure."""
-    sp.ensure_ytkit()
-    from ytkit import freevideo
-    AI_BG.mkdir(parents=True, exist_ok=True)
-    record = {"attempt": "moon_follow_only", "seed": AI_SEED,
-              "prompt": AI_PROMPT, "profile": "320x576, 4.0 s, fastest, 4 steps",
-              "queue_state": None, "prompt_id": None, "status": None}
-    try:
-        running, pending = freevideo.queue_state()
-        record["queue_state"] = [running, pending]
-        print("QUEUE_BEFORE", running, pending)
-        if running or pending:
-            raise RuntimeError(f"queue busy: {running} running, {pending} pending")
-        graph = freevideo.graph(AI_PROMPT, 320, 576, 4.0, seed=AI_SEED,
-                                quality="fastest", base_steps=4)
-        response = freevideo.post("/prompt", {"prompt": graph}, timeout=90)
-        pid = response.get("prompt_id")
-        if not pid:
-            raise RuntimeError(f"no prompt id: {response}")
-        record["prompt_id"] = pid
-        print("PROMPT_ID", pid)
-        entry, status = freevideo.wait(pid, limit=1800, poll=15)
-        record["status"] = status
-        if entry is None:
-            raise RuntimeError(f"generation failed: {status}")
-        clip = freevideo.video_of(entry, output_root=FV_OUTPUT)
-        if clip is None or not Path(clip).exists():
-            raise RuntimeError(f"no mp4 produced: status={status}, outputs={entry.get('outputs')}")
-        dest = AI_BG / "moon_follow_clip.mp4"
-        shutil.copyfile(clip, dest)
-        extract_frames(dest)
-        record.update({"result": "new_clip", "clip": str(dest)})
-        write_record(record)
-        print("BACKGROUND_NEW", dest)
-    except Exception as exc:
-        reuse_checked_clip(str(exc), record)
+    """One serialized FreeVideo job per scene; never one clip for all scenes."""
+    from background_generator import generate_backgrounds
+    entries = generate_backgrounds(AI_PROMPTS, AI_SEEDS, AI_BG, sp.ffmpeg(),
+                                   fallback_pool=FALLBACK, frame_seconds=1.0)
+    for e in entries:
+        print("BG", e["index"], e.get("source"), e.get("error") or "")
+    return entries
+
+
+def ensure_backgrounds():
+    """SPEC §4 gate: bgN.png distinctness samples + clipN.mp4 per scene."""
+    clips = sp.check_background_gate(AI_BG, len(SCENES))
+    record_path = AI_BG / "generation_record.json"
+    recorded = {}
+    if record_path.is_file():
+        for entry in json.loads(record_path.read_text(encoding="utf8")).get("entries", []):
+            if entry.get("clip"):
+                recorded[entry["index"]] = Path(entry["clip"])
+    used_sources = set()
+    for i in range(1, len(SCENES) + 1):
+        target = AI_BG / f"clip{i}.mp4"
+        if target.is_file():
+            continue
+        source = recorded.get(i)
+        if source is None or not source.is_file() or source.resolve() in used_sources:
+            # pick the first vetted clip not already placed in this video
+            source = next((c for c in CHECKED_CLIPS
+                           if c.is_file() and c.resolve() not in used_sources), None)
+        if source is None:
+            raise FileNotFoundError(f"no moving background available for scene {i}")
+        shutil.copyfile(source, target)
+        used_sources.add(source.resolve())
+        print("SCENE_CLIP", i, source.name)
+    return clips
 
 
 def build(force=False):
+    clips = ensure_backgrounds()
     audio, starts, duration = sp.make_audio(
-        SCENES, "moon_follow", force=force, speed=SPEED)
+        SCENES, "moon_follow", speed=SPEED, force=force)
     sp.make_srt(SCENES, starts, duration, OUT / "moon_follow.srt")
-    ends = list(starts[1:]) + [duration]
     lengths = sp.check_scene_lengths(starts, duration)
-    final_at = ends[-1] - 3.0
-    if not starts[-1] < final_at < duration:
-        raise RuntimeError("final card does not fit inside the closing scene")
-    final_card = OUT / "moon_follow_overlay7.png"
-    draw_scene_image(dict(FINAL_CARD, kind="finalcard"), final_card)
-    entries = []
+    scene_videos = []
     for i, scene in enumerate(SCENES):
-        img = OUT / f"moon_follow_overlay{i + 1}.png"
-        draw_scene_image(scene, img)
-        if i + 1 < len(SCENES):
-            entries.append((img, ends[i] - starts[i]))
-        else:
-            entries += [(img, final_at - starts[i]),
-                        (final_card, ends[i] - final_at),
-                        (final_card, None)]
-    sp.write_concat_list(entries, OUT / "moon_follow_list.txt")
-
-    final = OUT / "moon_follow_fv.mp4"
-    cmd = [
-        FFMPEG, "-y", "-f", "concat", "-safe", "0", "-i", str(OUT / "moon_follow_list.txt"),
-        "-i", str(audio), "-i", str(sp.BGM),
-        "-vf", f"scale={sp.W}:{sp.H},fps={sp.FPS}",
-        "-filter_complex", sp.audio_mix_filter(),
-        "-map", "0:v:0", "-map", "[mix]",
-        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(sp.FPS),
-        "-c:a", "aac", "-b:a", "192k", "-shortest", str(final),
-    ]
-    subprocess.run(cmd, check=True, capture_output=True)
-    sp.report_audio(SCENES, starts, duration, lengths)
-    print("FINAL_CARD_AT", final_at)
+        overlay = OUT / f"moon_follow_overlay{i + 1}.png"
+        sp.chrome_png(scene["big"], scene["sub"], scene["src"],
+                      scene["captions"], overlay)
+        out_clip = OUT / f"moon_follow_scene{i + 1}.mp4"
+        sp.render_scene(clips[i], overlay, lengths[i], out_clip)
+        scene_videos.append(out_clip)
     sp.check_duration(duration)
+    final = OUT / "moon_follow.mp4"
+    sp.mux_final(scene_videos, audio, final,
+                 list_path=OUT / "moon_follow_list.txt")
+    print("VIDEO", final)
+    sp.report_audio(SCENES, starts, duration, lengths)
 
 
 if __name__ == "__main__":
-    if "--generate-bg" in sys.argv:
+    if "--prepare-fallback" in sys.argv:
+        prepare_fallback()
+    elif "--generate-bg" in sys.argv:
         generate_background()
     elif "--audio-check" in sys.argv:
-        audio, starts, duration = sp.make_audio(
-            SCENES, "moon_follow", force=True, speed=SPEED)
-        lengths = sp.scene_lengths(starts, duration)
-        print("AUDIO_CHECK", json.dumps({
-            "duration": duration,
-            "words": sp.word_count(SCENES),
-            "scene_starts": starts,
-            "scene_lengths": lengths,
-        }))
+        _, starts, duration = sp.make_audio(
+            SCENES, "moon_follow", speed=SPEED,
+            force="--force-audio" in sys.argv)
+        sp.report_audio(SCENES, starts, duration,
+                        sp.scene_lengths(starts, duration))
         sp.check_duration(duration)
     else:
         build(force="--force-audio" in sys.argv)
