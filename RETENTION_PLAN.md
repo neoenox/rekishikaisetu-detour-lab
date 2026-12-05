@@ -55,3 +55,14 @@ With ~27 scheduled uploads and near-zero audience data, each publish is a measur
 2. Note the episode's topic axis (日常の疑問 vs 極限・スケール) and whether its background build is SPEC §4-compliant — compliant episodes are the ones that count for format validation.
 3. Decision rule: after ~10 compliant episodes have 7-day data, compare median views compliant vs non-compliant and vs the 3-view baseline. If compliant median is not above baseline, the bottleneck is distribution, not format — stop producing backlog and revisit topic/packaging first.
 4. Retention metrics (avg view duration, stayed-to-watch) still require Studio access; until then, view counts at fixed checkpoints are the only comparable signal.
+
+## Studio insights absorbed (2026-12-05)
+
+YouTube Studio's channel analysis (provided by the channel owner) adds the first real retention signal:
+
+- Channel average "視聴を継続" ≈ 18.8%; red_sprite (`e-brnos30Ck`) hit **31.8%** and is the benchmark episode. Deepsea canonical `wGuQ63JNCLk` reached ~386 views; its duplicate `Mt3G67V7xGI` (23 views) was already set private on 2026-11-30 — confirmed handled.
+- Working rules adopted from the analysis:
+  1. **Hook first**: the first 2–3 s must show a counterintuitive visual/phenomenon. Applies to script scene 1 and to background prompt choice.
+  2. **Pace**: keep ≤1 publish per ~2 days. Current schedule (~2–3 day cadence) already complies; do not accelerate to clear backlog.
+  3. **Topic axis**: viewers respond to extreme/inaccessible environments (deep sea, upper atmosphere, space) over everyday-object physics. Prioritize compliant rebuilds and new productions on the 極限 axis (lightning_thunder, sound_in_water, polar_water, dark_sky, moon_follow) before 日常 axis ones (straw, glass, dew_point, mirror_flip).
+  4. **No duplicate uploads** of the same topic; follow-ups should take a different angle on a proven theme (e.g. ball lightning as a lightning_thunder sequel after its 12/23 publish).

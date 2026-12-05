@@ -41,7 +41,7 @@ SPEED = 0.96
 AI_PROMPTS = [
     "vertical 9:16 an underwater scene in deep blue water, a diver's silhouette far below with bubbles rising, light rays from the surface, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 split view, calm air above a still lake surface and blue water below, the boundary line sharp across the frame, cinematic, no people, no text, no letters, no watermark, no logos",
-    "vertical 9:16 deep ocean water with faint sound-wave-like ripples traveling a long distance, a distant whale silhouette in the blue gloom, cinematic, no people, no text, no letters, no watermark, no logos",
+    "vertical 9:16 the ocean surface at dusk seen from just above the water, dark blue swells stretching to a dim horizon, last warm light fading on the waves, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 macro view of water molecules packed tightly together in a dense liquid, incompressible structure, scientific visualization mood, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 a small fish in clear water with visible vibration ripples spreading outward, sound traveling fast through liquid, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 quiet underwater scene, soft blue light rays filtering down through calm water, peaceful deep mood, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos"

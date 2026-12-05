@@ -43,8 +43,8 @@ AI_PROMPTS = [
     "vertical 9:16 a dense star field filling the entire sky in every direction, thousands of stars, no moon, deep space mood, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 a blazing bright daytime sky with the pale sun high overhead, washed out blue, the stars invisible in the glare, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 deep space view of distant galaxies and faint stars, dark cosmos with subtle nebula glow, cinematic, no people, no text, no letters, no watermark, no logos",
-    "vertical 9:16 night sky near the horizon, stars fading and dimming in the twilight glow, mountains in silhouette below, cinematic, no people, no text, no letters, no watermark, no logos",
-    "vertical 9:16 a moonless night sky full of stars seen from a dark hillside, quiet vastness, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos"
+    "vertical 9:16 night sky above a distant tiny village, a few warm window lights dotted along the dark horizon, countless stars overhead, cinematic, no people, no text, no letters, no watermark, no logos",
+    "vertical 9:16 planet Earth seen from deep space at night, the dark hemisphere dotted with faint city lights, a thin blue atmospheric limb curving at the edge, starfield beyond, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos"
 ]
 AI_SEEDS = [2026120601, 2026120602, 2026120603, 2026120604, 2026120605, 2026120606]
 

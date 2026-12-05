@@ -44,9 +44,9 @@ AI_PROMPTS = [
     "vertical 9:16 a single bright star shining steadily in a dark night sky, one clear point of light among faint stars, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 a starry night sky viewed through subtle air shimmer, starlight wobbling and bending in turbulent air, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 night sky above a warm city horizon, rising heat haze distorting the starlight, warm and cool air mixing, cinematic, no people, no text, no letters, no watermark, no logos",
-    "vertical 9:16 a dense star field seen from space, no atmosphere, stars shining perfectly steady and sharp, deep black background, cinematic, no people, no text, no letters, no watermark, no logos",
+    "vertical 9:16 view from high above the atmosphere, Earth's curved limb glowing faintly blue at the bottom of the frame, one single steady brilliant star in the black sky above the horizon, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 twinkling stars reflected in a calm dark lake at night, the reflections shimmering gently, cinematic, no people, no text, no letters, no watermark, no logos",
-    "vertical 9:16 wide star field at night, individual stars gently twinkling at different rhythms, quiet cosmic mood, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos"
+    "vertical 9:16 night sky with thin drifting cloud wisps crossing a field of stars, the stars shimmering and disappearing behind moving cloud edges, moody dark blue, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos"
 ]
 AI_SEEDS = [2026120601, 2026120602, 2026120603, 2026120604, 2026120605, 2026120606]
 
