@@ -72,13 +72,10 @@ def generate_backgrounds(prompts, seeds, output_dir, ffmpeg, fallback_pool=None,
             entry["prompt_id"] = pid
             if not pid:
                 raise RuntimeError(f"no prompt id: {response}")
-            result, status = freevideo.wait(pid, limit=1800, poll=15)
-            entry["status"] = status
-            if result is None:
-                raise RuntimeError(f"FreeVideo failed: {status}")
-            clip = freevideo.video_of(result, output_root=FV_OUTPUT)
-            if not clip or not Path(clip).exists():
-                raise RuntimeError(f"FreeVideo produced no mp4: {status}")
+            # 完了ポーリング・成功判定・mp4 実在確認は ytkit.freevideo に集約。
+            clip = freevideo.wait_for_clip(pid, output_root=FV_OUTPUT,
+                                           limit=1800, poll=15)
+            entry["status"] = "success"
             _frame(ffmpeg, clip, target, frame_seconds)
             scene_clip = pending / f"clip{idx}.mp4"
             shutil.copyfile(clip, scene_clip)
@@ -86,6 +83,8 @@ def generate_backgrounds(prompts, seeds, output_dir, ffmpeg, fallback_pool=None,
             entry["clip"] = str(clip)
             entry["scene_clip"] = str(scene_clip)
         except Exception as exc:
+            if isinstance(exc, freevideo.ClipFailed):
+                entry["status"] = exc.status
             entry["error"] = f"{type(exc).__name__}: {exc}"
             clips = sorted(p for p in pool.glob("*.mp4") if p not in used_fallbacks)
             if not clips:
