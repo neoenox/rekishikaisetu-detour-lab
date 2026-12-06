@@ -90,13 +90,13 @@ SCENES = [
         ]
     },
     {
-        "narr": "We can say: front and back reverse. We cannot say why your brain reads left and right; not in the pages we checked.",
+        "narr": "We can say: front and back reverse. We cannot say the exact neural mechanism; only psychology and geometry are covered in the pages we checked.",
         "big": "What we can say",
         "sub": "What is not in sources",
         "src": "Original paper: not checked",
         "captions": [
             "Front/back reverse",
-            "Brain's choice: not in sources"
+            "Neural mechanism: not in sources"
         ]
     },
     {

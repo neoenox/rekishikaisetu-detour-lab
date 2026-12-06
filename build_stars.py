@@ -76,9 +76,9 @@ SCENES = [
      "captions": ["Stars: points of light — NASA", "Lost in bright sky"]},
     {"narr": "NASA says dark adaptation takes time; bright light ruins night vision. The daytime sky outshines the stars.",
      "big": "Dark adaptation", "sub": "Bright light spoils it", "src": "Source: NASA",
-     "captions": ["Dark adaptation — NASA", "Sky outshines stars"]},
+     "captions": ["Dark adaptation — NASA", "Bright light spoils it"]},
     {"narr": "We can say light hides stars. How many at twilight, we cannot say yet. Night: stars. Day: one.",
-     "big": "What we cannot say", "sub": "Original paper: not checked", "src": "Source: NASA",
+     "big": "What we cannot say", "sub": "Original paper: not checked", "src": "Editorial note",
      "captions": ["Twilight count: cannot say yet", "Night: stars. Day: one."]},
 ]
 

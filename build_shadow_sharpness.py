@@ -95,8 +95,8 @@ SCENES = [
         "sub": "What is not in sources",
         "src": "Evidence limit",
         "captions": [
-            "Light size",
-            "Not in sources"
+            "Light size -> edge",
+            "Paper: not checked"
         ]
     },
     {

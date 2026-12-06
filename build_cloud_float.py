@@ -72,11 +72,11 @@ SCENES = [
     {
         "narr": "The National Oceanic and Atmospheric Administration says updrafts hold droplets until too heavy.",
         "big": "Updrafts hold drops",
-        "sub": "Too heavy: fall — NOAA",
+        "sub": "Fall when too heavy — NOAA",
         "src": "Source: NOAA NESDIS",
         "captions": [
             "Updrafts hold drops",
-            "Too heavy: fall"
+            "Fall when too heavy"
         ]
     },
     {

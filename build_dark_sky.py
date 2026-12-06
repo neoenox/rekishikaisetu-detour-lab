@@ -40,13 +40,13 @@ W, H = sp.W, sp.H
 SPEED = 0.88
 AI_PROMPTS = [
     "vertical 9:16 a vast starry night sky over a dark mountain silhouette, countless tiny stars, deep indigo black sky, cinematic, no people, no text, no letters, no watermark, no logos",
-    "vertical 9:16 a dense star field filling the entire sky in every direction, thousands of stars, no moon, deep space mood, cinematic, no people, no text, no letters, no watermark, no logos",
+    "vertical 9:16 a bright spiral galaxy seen from the side, glowing core and sweeping arms, deep black space, no foreground stars, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 a blazing bright daytime sky with the pale sun high overhead, washed out blue, the stars invisible in the glare, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 deep space view of distant galaxies and faint stars, dark cosmos with subtle nebula glow, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 night sky above a small mountain village, warm lit windows of houses glowing across the lower third of the frame, countless stars overhead, cinematic, no people, no text, no letters, no watermark, no logos",
     "vertical 9:16 Earth seen from deep space at night, the lower half of the frame filled with Earth's dark surface densely dotted with warm city lights, thin blue atmospheric limb along the top edge, starfield above, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos"
 ]
-AI_SEEDS = [2026120601, 2026120602, 2026120603, 2026120604, 2026120605, 2026120606]
+AI_SEEDS = [2026120601, 2026120702, 2026120603, 2026120604, 2026120605, 2026120606]
 
 SCENES = [
     {

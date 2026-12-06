@@ -102,7 +102,7 @@ SCENES = [
     {
         "narr": "A colorless film, shifting color — made by its own thickness.",
         "big": "Thin-film color",
-        "sub": "Not a pigment",
+        "sub": "Made by film thickness",
         "src": "Source: Exploratorium / Colorado / Michigan State",
         "captions": [
             "Film thickness",

@@ -75,8 +75,8 @@ AI_SEEDS = [2026120511, 2026120512, 2026120513, 2026120514, 2026120515]
 
 SCENES = [
     {"narr": "Clear glass does not mean light passes through unchanged.",
-     "big": "Clear glass", "sub": "Light still changes", "src": "Common belief",
-     "captions": ["Clear glass", "Light still changes"]},
+     "big": "Clear glass", "sub": "Not absorbed by glass", "src": "Common belief",
+     "captions": ["Clear glass", "Not absorbed by glass"]},
     {"narr": "Penn State and the Corning Museum of Glass point to structure and electrons.",
      "big": "Structure + electrons", "sub": "Penn State / Corning", "src": "Source: both pages",
      "captions": ["Structure + electrons", "Penn State / Corning"]},

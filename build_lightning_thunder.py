@@ -68,7 +68,7 @@ AI_SEEDS = [2026120528, 2026120529, 2026120530, 2026120531, 2026120532,
             2026120533, 2026120534]
 
 SCENES = [
-    {"narr": "Lightning heats air to 30,000 degrees Celsius, yet its flash reaches you before its thunder.",
+    {"narr": "Lightning can heat air to 30,000 degrees Celsius, yet its flash reaches you before its thunder.",
      "big": "30,000°C air", "sub": "Flash before thunder", "src": "Source: NOAA / NASA",
      "captions": ["30,000°C air", "Flash before thunder"]},
     {"narr": "NASA says we see the flash immediately. Sound travels much slower.",
@@ -85,7 +85,7 @@ SCENES = [
      "captions": ["Flash wins", "What we can say"]},
     {"narr": "What is not in our sources: the exact speed of sound on your day. We did not check the original paper.",
      "big": "What we cannot say", "sub": "Original paper: not checked", "src": "Source: NASA / NOAA",
-     "captions": ["Exact sound speed: not checked", "Original paper: not checked"]},
+     "captions": ["Exact sound speed: not in sources", "Original paper: not checked"]},
     {"narr": "Flash first, thunder later.",
      "big": "Flash first", "sub": "Light beats sound", "src": "NASA / NOAA",
      "captions": ["Flash first", "Thunder later"]},

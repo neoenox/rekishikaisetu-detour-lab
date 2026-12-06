@@ -50,7 +50,7 @@ AI_SEEDS = [2026120601, 2026120602, 2026120603, 2026120604, 2026120605, 20261206
 
 SCENES = [
     {
-        "narr": "Fog is a cloud you can walk through. NOAA's fog line: under one kilometre of visibility.",
+        "narr": "Fog is a cloud you can walk through. NOAA fog line: under one kilometre of visibility.",
         "big": "Ground-level cloud",
         "sub": "Under 1 km — NOAA/NWS",
         "src": "Source: NOAA/NWS JetStream",
@@ -60,7 +60,7 @@ SCENES = [
         ]
     },
     {
-        "narr": "NOAA's satellite service says fog is a kind of cloud that touches the ground.",
+        "narr": "NOAA satellite service says fog is a kind of cloud that touches the ground.",
         "big": "Cloud touches ground",
         "sub": "NOAA NESDIS",
         "src": "Source: NOAA NESDIS",
@@ -80,7 +80,7 @@ SCENES = [
         ]
     },
     {
-        "narr": "NOAA's National Weather Service says fog stays suspended; unlike drizzle, it does not fall.",
+        "narr": "NOAA National Weather Service says fog stays suspended; unlike drizzle, it does not fall.",
         "big": "Does not fall",
         "sub": "Unlike drizzle — NWS",
         "src": "Source: NOAA/NWS JetStream",
@@ -100,7 +100,7 @@ SCENES = [
         ]
     },
     {
-        "narr": "What we cannot say: the original paper's definition. We did not check it. A cloud you can walk through.",
+        "narr": "What we cannot say: the original paper's definition. We did not check it. In short, a cloud at ground level.",
         "big": "We cannot say",
         "sub": "Original paper: not checked",
         "src": "Evidence limit",

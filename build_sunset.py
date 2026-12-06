@@ -76,7 +76,7 @@ SCENES = [
         "src": "NASA",
         "captions": [
             "Molecules = tiny air bits",
-            "Blue scattered — NASA"
+            "Short blue waves — NASA"
         ]
     },
     {
@@ -92,11 +92,11 @@ SCENES = [
     {
         "narr": "We can say air changes the light. We cannot say yet how much dust matters.",
         "big": "We can say",
-        "sub": "Dust: how much?",
+        "sub": "Dust impact: unverified",
         "src": "NASA / NOAA",
         "captions": [
             "Can say: air changes light",
-            "Dust: how much?"
+            "Dust impact: unverified"
         ]
     },
     {
