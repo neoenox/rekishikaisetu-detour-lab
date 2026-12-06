@@ -1,6 +1,6 @@
 # Produced Short — "Stars hidden in the daytime"
 
-Status: built and machine-checked 2026-11-28, reviewed 2026-11-28, uploaded as private via the YouTube Data API the same day. Rescheduled on 2026-12-03 to **2026-12-12 21:30 JST** so rainbow could take the 2026-12-11 slot (video ID `DhnegOx_XKM`, https://www.youtube.com/shorts/DhnegOx_XKM).
+Status: rebuilt 2026-12-06 for SPEC §4 compliance (per-scene AI clips via shorts_pipeline; heading/source cards, captions) and re-reviewed (review_google_video_stars_local.md, 修正必要 → src/caption fixes applied). Re-uploaded as private via the YouTube Data API the same day, scheduled **2026-12-12 21:30 JST**; new video ID `DLFmzyfY4h8` (https://www.youtube.com/shorts/DLFmzyfY4h8). Previous upload `DhnegOx_XKM` superseded.
 
 Files: `build_stars.py`, `out_en/stars_fv.mp4` (canonical), `out_en/stars_script.md`, `out_en/stars.srt`, `out_en/stars_scene_starts.json`, `out_en/stars_description.md`, `out_en/stars_disclosure.md`. Derived files use the `stars_` prefix in `out_en/`: `stars_scene1.wav` … `stars_scene5.wav`, `stars_narration.wav`, `stars_overlay1.png` … `stars_overlay5.png`, `stars_list.txt`.
 

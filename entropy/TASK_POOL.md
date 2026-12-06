@@ -71,7 +71,7 @@ rescheduled by the agent.
 
 | Episode | Publish (JST) | Violation |
 |---|---|---|
-| iceberg | 2026-12-07 | Pillow-drawn backgrounds, not AI |
+| iceberg | ~~2026-12-07~~ → held 2027-03-01 | Pillow-drawn backgrounds, not AI |
 | blood_moon | 2026-12-09 | FreeVideo clip2/3 reused across 5 scenes |
 | stars | 2026-12-12 | Pillow-drawn backgrounds |
 | glass | 2026-12-14 | Pillow-drawn backgrounds |
@@ -103,11 +103,30 @@ rescheduled by the agent.
 - `red_sprite` — uploaded private, `publish_at` unset; uses per-scene
   distinct AI clips, so compliant anyway.
 
-**Urgency:** `iceberg` publishes 2026-12-07 (3 days). Recommended human
-action per episode: hold the publish date (same `schedule_video` path as
-storm_cloud/dew_point) or approve rebuild+reupload. Rebuilds need the
-FreeVideo endpoint (port 8188) which was down on 2026-11-30 — check
-`ytkit.freevideo.queue_state()` first.
+**Status 2026-12-04:** `iceberg` held to 2027-03-01 21:30 JST via
+`upload_video.py schedule` (user-approved). Remaining 19 non-compliant
+uploads still on their original dates — next earliest is `blood_moon`
+2026-12-09. FreeVideo endpoint verified up (`queue_state (0,0)`).
+Rebuild order recommendation: publish-date order starting with
+iceberg → blood_moon → stars → glass → straw → January batch → sunset.
+Per-episode action remains human-owned: hold via `schedule_video`, or
+approve rebuild+reupload.
+
+**Status 2026-12-05 (cont.):** all 19 non-compliant scheduled episodes
+converted to the per-scene AI-clip pattern in one batch —
+`blood_moon`, `stars`, `glass`, `straw`, `ice_floats`,
+`lightning_thunder`, `hot_road_mirage`, `rainbow_order`, `mirror_flip`,
+`fog_cloud`, `soap_bubble_colors`, `star_twinkle`, `shadow_sharpness`,
+`sound_in_water`, `dark_sky`, `sunset`, `cloud_float`, `moon_follow`,
+`polar_water`. Each keeps its reviewed narration text; SPEED changed
+only where needed for the scene-length gate (glass 0.97, rainbow_order
+0.95; others unchanged). Dropped per episode: Pillow diagram scenes,
+`FRAME_TIMES` single-clip frame extraction, FreeVideo pool clip reuse,
+and closing "final card" splits. Scene-bound exceptions recorded in each
+file (straw/ice_floats/lightning `min_s`/`max_s`, dark_sky `max_s=9.5`).
+`iceberg` still pending (held to 2027-03-01). Next: `--generate-bg` per
+episode in publish-date order once the FreeVideo queue frees, then
+rebuild + review + `upload --replace` (human approval per episode).
 
 ## Resolved: last two OFFENDERS (2026-12-03)
 

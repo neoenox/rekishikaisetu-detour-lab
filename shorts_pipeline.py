@@ -410,19 +410,42 @@ def check_background_gate(bg_dir, count):
     return clips
 
 
+def _clip_duration(clip):
+    """Duration of a background clip in seconds, or None if unmeasurable."""
+    try:
+        from detour_ffmpeg import ffprobe
+        from ytkit.ffmpeg_tools import probe_duration
+        return probe_duration(str(clip), ffprobe())
+    except Exception:
+        return None
+
+
 def render_scene(clip, overlay, length, out_path, *, ffmpeg=None, fps=FPS,
                  extra_vf=""):
     """Composite one scene: moving AI clip under the transparent overlay.
     ``extra_vf`` appends episode-specific filters (e.g. a color grade) to the
-    background chain before the overlay."""
+    background chain before the overlay.
+
+    A clip shorter than the scene is slowed (``setpts``) to fill it — never
+    looped, so the same footage cannot repeat inside one scene."""
     ffmpeg = ffmpeg or globals()["ffmpeg"]()
     grade = f",{extra_vf}" if extra_vf else ""
+    clip_dur = _clip_duration(clip)
+    if clip_dur is not None and length > clip_dur:
+        stretch = f"setpts=PTS*{length / clip_dur:.4f},"
+        input_args = ["-i", str(clip)]
+    elif clip_dur is not None:
+        stretch = ""
+        input_args = ["-i", str(clip)]
+    else:
+        stretch = ""
+        input_args = ["-stream_loop", "-1", "-i", str(clip)]
     cmd = [
-        ffmpeg, "-y", "-stream_loop", "-1", "-i", str(clip),
+        ffmpeg, "-y", *input_args,
         "-i", str(overlay),
         "-filter_complex",
         f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-        f"fps={fps},trim=duration={length:.3f}{grade}[bg];[bg][1:v]overlay=0:0[v]",
+        f"{stretch}fps={fps},trim=duration={length:.3f}{grade}[bg];[bg][1:v]overlay=0:0[v]",
         "-map", "[v]", "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p",
         "-r", str(fps), str(out_path),
     ]

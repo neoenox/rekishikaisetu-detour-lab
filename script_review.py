@@ -20,8 +20,10 @@ def run():
     ap = argparse.ArgumentParser(add_help=False)
     ap.add_argument('slug')
     ap.add_argument('--path', default=str(ROOT / 'SAMPLE_SCRIPT.md'))
+    ap.add_argument('--adapter', default='markdown',
+                    choices=['honnoji_json', 'rakuten_result', 'markdown'])
     args, rest = ap.parse_known_args()
-    return main(['run', args.path, '--adapter', 'markdown', '--project',
+    return main(['run', args.path, '--adapter', args.adapter, '--project',
                  'rekishikaisetu-detour-lab', '--slug', args.slug,
                  '--out-dir', str(ROOT / 'out_en')] + rest)
 

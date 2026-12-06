@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-04",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 cinematic view of faint golden neural tissue and tiny glowing cells inside a dark squid brain area, mysterious scientific mood, shallow depth of field, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120407,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "5f247cbc-76f1-43dd-b655-3c99baa8ffd1",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\a65c964955d4492eb879c81dc2fb6947\\video.mp4",
+      "scene_clip": "assets\\ai_squid_brain\\regen45\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 two small rounded hummingbird bobtail squid side by side in dark laboratory water, compact rounded bodies with side fins, one seen from the front and one from the side, cool blue clinical tones, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120408,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "8149ccd6-9ea9-4832-862e-77f5d85596f6",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\acbe7dedfc7d4e0291c23fe61c552e8a\\video.mp4",
+      "scene_clip": "assets\\ai_squid_brain\\regen45\\clip2.mp4"
+    }
+  ],
+  "result": "success"
+}

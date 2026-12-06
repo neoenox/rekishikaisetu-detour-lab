@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 clean scientific 3D medical illustration of a simplified translucent squid head in side view, two small oval organs highlighted glowing softly beside the large eye, dark navy background, educational anatomy diagram mood, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120409,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "37b7d32e-b9cb-48d6-8689-c6a0f6165316",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\788d344f7ccd40ce83fbebcc527aaa60\\video.mp4",
+      "scene_clip": "assets\\ai_squid_brain\\regen4\\clip1.mp4"
+    }
+  ],
+  "result": "success"
+}
