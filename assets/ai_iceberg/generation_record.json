@@ -15,21 +15,68 @@
       ],
       "prompt_id": "dd6536d3-683b-4c04-9c8e-7090c6f662cb",
       "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\56cd60d738b44c0aad3af08ff52f75e3\\video.mp4",
-      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_iceberg\\pending\\clip1.mp4"
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_iceberg\\clip1.mp4"
     },
     {
       "index": 2,
       "prompt": "vertical 9:16 close-up of ice with trapped air bubbles, bubbles visible inside clear ice, blue tint, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
       "seed": 2026120802,
-      "source": null,
-      "status": "error",
-      "error": "ClipFailed: FreeVideo e66370cf: error (['execution_start', {'prompt_id': 'e66370cf-bae1-45b5-b46f-7f2be225416c', 'timestamp': 1796564436011}], ['execution_cached', {'nodes': [], 'prompt_id': 'e66370cf-bae1-45b5-b46f-7f2be225416c', 'timestamp': 1796564436012}], ['execution_interrupted', {'prompt_id': 'e66370cf-bae1-45b5-b46f-7f2be225416c')",
+      "source": "generated",
+      "status": "success",
+      "error": null,
       "queue_before": [
         0,
         0
       ],
-      "prompt_id": "e66370cf-bae1-45b5-b46f-7f2be225416c"
+      "prompt_id": "5024238b-3c29-40e8-bb5e-29598c6f80fa",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\a29fc061eddf471db46e23ea6da32b50\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_iceberg\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 sunlight hitting white snow surface, all colors reflected equally, bright white glare, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120803,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "34893663-dcba-4289-9d40-3ea21321289a",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\8d5f18a943d44fbcbd3e0a606be57a18\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_iceberg\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 dense deep blue glacier ice, light passing through thick ice, blue glow, red light absorbed, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120804,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "a5bae29b-58bd-42e1-bd64-cf02ab8b8e60",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\195c7f90cb63440fa7c9a5c76498de48\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_iceberg\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 iceberg in ocean, white snow top and blue ice below waterline, contrast, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120805,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "6f6aa3c5-aee3-43a9-999b-90237313c0c0",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\76a8d14d9d9f4e61b70877f32180fcf6\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_iceberg\\clip5.mp4"
     }
   ],
-  "result": "stopped"
+  "result": "success"
 }
