@@ -13,6 +13,9 @@ Files: `build_blood_moon.py`, `out_en/blood_moon_fv.mp4` (canonical), `out_en/bl
 
 No original paper was checked. Failed URLs are recorded in `out_en/blood_moon_script.md`.
 
+## Rebuild (2026-12-06)
+PR #8 の Google AI レビュー修正を反映し再ビルド。出力: out_en/blood_moon.mp4 (5.26 MB)。背景: assets/ai_blood_moon/ (clip1-5.mp4)。
+
 ## Build details
 
 Command: `PYTHONPATH=E:\yt-shorts-kit C:/Users/neoen/AppData/Local/Programs/Python/Python312/python.exe build_blood_moon.py` (exit 0; `soundfile` and `kokoro-onnx` were installed into Python 3.12 because they were absent from this environment).

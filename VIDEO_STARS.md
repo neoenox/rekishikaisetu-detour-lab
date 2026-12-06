@@ -82,3 +82,7 @@ Result: 35.50 s is inside the 30–45 s specification; 1080x1920 at 24 fps; full
 
 The agent performed build and verification only; parent performed review and upload.
 API verification: `videos.list` returned `privacyStatus=private`, `publishAt=2026-12-12T12:30:00Z`, `uploadStatus=processed`. The video ID is recorded in `out_en/upload_ids.json`.
+
+
+## Rebuild (2026-12-06)
+PR #8 の Google AI レビュー修正を反映し再ビルド。出力: out_en/stars.mp4 (5.15 MB)。

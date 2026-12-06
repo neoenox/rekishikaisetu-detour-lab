@@ -36,3 +36,7 @@ Not performed: a human listen-through of the narration and a real-device check f
 - Build: `build_rainbow.py` now uses seven distinct moving clips, a 1.2 s rain-to-bow cut, and `shorts_pipeline` for audio, SRT, scene lengths and final mux. The old `out_en/rainbow_fv.mp4` is preserved as `out_en/rainbow_fv_before_hook_fix.mp4`.
 - Upload: `jT_c7yoGSgU`, private, `publishAt=2026-12-11T12:30:00Z`, `uploadStatus=processed`; API read-back confirmed the title and the AI-disclosure sentence in the description.
 - Old upload: `TtA1aMXxEIM` was private and still scheduled for 2026-12-11; it was deleted only after the replacement was processed. API read-back after deletion returned zero items.
+
+
+## Rebuild (2026-12-06)
+PR #8 の Google AI レビュー修正を反映し再ビルド。出力: out_en/rainbow_fv.mp4 (4.65 MB)。
