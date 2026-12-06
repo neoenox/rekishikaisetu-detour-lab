@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-04",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 clear ice cubes floating in a glass of cold water, cube tops above the surface line, condensation on the glass, soft light, cinematic macro, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120522,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "c2720aba-8148-4049-8818-0b510ea7a616",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\9dc45b6672ff495c9cd3143aa47ad232\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_ice_floats\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 extreme macro of a cut ice crystal, geometric frozen structure catching light, deep blue interior, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120523,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "5d2259d3-c48c-4d41-9e39-00104e69d3b4",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\4f7246b6002e4f3292e841b1e6112a18\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_ice_floats\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 water freezing into ice on a dark surface, crystalline patterns spreading outward, frost feathers growing, cinematic macro, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120524,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "7b75eb2c-79df-4b8f-8012-cb906b114060",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\43a10cc9e883435799643d3937741a6f\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_ice_floats\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 macro of a snowflake crystal, intricate hexagonal lattice structure, delicate branches, dark background, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120525,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "085b9234-15b2-4704-8b24-5d9daf703d70",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\1e6d9861d2cc4aa89edaa46db10ccde2\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_ice_floats\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 a single ice cube floating alone in dark still water, minimal composition, soft rim light, calm mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120526,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "44c41a7f-02cf-46a1-993e-1baf702e2df7",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\c1d151c963b34946afd67c78aa7919cb\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_ice_floats\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 a pale blue ice floe drifting in calm arctic water at dusk, low horizon, quiet cold mood, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120527,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "5fa45897-7f14-482c-9a6c-8992ac8c0651",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\6273a49144264a518bd80765a5fcf5dd\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_ice_floats\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

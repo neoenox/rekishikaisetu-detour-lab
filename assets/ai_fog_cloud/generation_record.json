@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 dense fog rolling over a rural road, visibility barely reaching the next field, white grey mist, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "72fe48f1-7b34-4dbd-aaea-a5941f16d098",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\502556576f4b4e6fa217fe73765ce0a2\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_fog_cloud\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 a low fog bank sitting on green fields like a cloud touching the ground, soft diffused light, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "b69c2920-f4e9-4f1b-9f4f-d07043a541ae",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\ab0cf1b19b474b169592808715abc9a7\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_fog_cloud\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 extreme macro of tiny water droplets suspended in air, fog particles drifting slowly, dark blurred background, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "fcf6badb-213b-432f-bac7-d990a61547e8",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\5359b6bb6a7d47db9e27dacb95177fb5\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_fog_cloud\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 fog hovering motionless just above the ground, no rain falling, still white mist over grass, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "4084c430-3ffc-4763-9de4-4270240975aa",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\6ce605434071455eb61285ced6ebb65b\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_fog_cloud\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 a foggy forest path, soft white cloud at ground level between dark tree trunks, quiet mysterious mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "a2c40ee5-64d8-41de-b04e-5ec4ee398b48",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\47c471e132e448d29548496d3f2f3d25\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_fog_cloud\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 fog slowly lifting to reveal dark bare trees and a pale sky, the mist thinning, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "e597cc15-be15-43e2-a76e-8edb7fde46ec",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\4df447587f814449a95694ae8e41c7a4\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_fog_cloud\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

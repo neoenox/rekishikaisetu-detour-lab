@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 a huge pale Moon hanging in a dark night sky, distant and small in the frame, stars around it, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "297e6868-285e-4198-976d-a3e160b5c34c",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\0327bd7897454f6b8237b4d9751e1322\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_moon_follow\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 trees passing close to the camera at night while the Moon stays fixed in the sky beyond, depth contrast, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "4c57ec7e-7acc-495b-8ae3-29b4c11e2a25",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\40af1db069e145f58336456ecbff522d\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_moon_follow\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 the Moon seen over a distant city skyline at night, small and far away, urban lights below, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "6fb88f0f-1bc5-4705-bdaf-c7b8b7ece7e1",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\a2f0d3de33824110a1f69f5032708c87\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_moon_follow\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 a foreground fence post close to camera versus the distant Moon in the night sky, parallax perspective, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "a3dea9b1-fa32-41cf-aeec-3945d2031b30",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\2bd6eadfe86f49189f032ffbc0358627\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_moon_follow\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 close objects blurring past in the foreground while the Moon stays steady far in the night sky, motion contrast, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "3b0bb40c-bbbd-418d-9078-73fee695b11c",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\74f0a8f2f8d74684b6547ccdcc447ca1\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_moon_follow\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 the Moon high in a starry night sky, calm and unmoving, wide quiet composition, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "272c1ba2-ba99-4369-bb39-e2270f1a6856",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\ea0050f09cac4ab8b9ff4d71f4b85212\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_moon_follow\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

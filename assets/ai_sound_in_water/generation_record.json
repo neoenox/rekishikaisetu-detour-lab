@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 an underwater scene in deep blue water, a diver's silhouette far below with bubbles rising, light rays from the surface, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "c8dc9b81-c672-4c64-a42f-6b3f76886326",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\6242594fb93f4b4a8dfe8e25440ae26a\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sound_in_water\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 split view, calm air above a still lake surface and blue water below, the boundary line sharp across the frame, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "f1338edb-d6e6-4985-994f-a2f4c3baf16f",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\42b013e8d23041d5b56cd40ead27ebec\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sound_in_water\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 the ocean surface at dusk seen from just above the water, dark blue swells stretching to a dim horizon, last warm light fading on the waves, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": null,
+      "error": null,
+      "queue_before": [
+        1,
+        3
+      ],
+      "fallback_asset": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sound_in_water\\fallback_pool\\01.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sound_in_water\\clip3.mp4",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\30cc9aab616a411394f1fd4bced92141\\video.mp4",
+      "regen_at": "2026-12-06T17:39:42.710556+09:00"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 macro view of water molecules packed tightly together in a dense liquid, incompressible structure, scientific visualization mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "740919eb-fee2-47ba-9b73-9aceed148d6b",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\9acfe97f993e41298716a2e41a8d4318\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sound_in_water\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 a small fish in clear water with visible vibration ripples spreading outward, sound traveling fast through liquid, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "8809f0dc-95b4-4dd3-bacd-7480f9a3bfb1",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\cc94668fa3ae435fa0341fdcb72268ec\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sound_in_water\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 quiet underwater scene, soft blue light rays filtering down through calm water, peaceful deep mood, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "248ea0bb-187a-4820-8776-d798664f6257",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\0ecd7f09426a46b49e49a9bf9d1373e9\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sound_in_water\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

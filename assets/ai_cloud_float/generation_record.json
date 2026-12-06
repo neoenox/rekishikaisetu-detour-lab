@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 a large white cumulus cloud floating in a deep blue sky, puffy and massive yet suspended, sunlight on its edges, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "8c17bc02-5c35-4463-80f4-131fbe2ba17d",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\561da7c76ec5462fa20b2edd24342b61\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_cloud_float\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 the lower edge of a cloud releasing fine mist and small droplets, raindrops beginning to fall, soft grey light, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "b27e55d1-6632-4936-8332-c7478d83d57d",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\cae3e4a8ef394369b459b0a5884c8494\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_cloud_float\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 warm air rising invisibly beneath a cloud, tiny droplets suspended and drifting upward inside the cloud body, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "5172b2af-a4c0-45e9-8da3-1f4920bb4ec3",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\6a35b4156e7744b2a3025f8b0e1fcb7f\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_cloud_float\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 a heavy dark rain cloud with rain shafts falling from its base, droplets too large to stay suspended, dramatic sky, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "cc4cda44-4e65-47a6-bf67-6c0e94495a97",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\f78c3a735e8a4c58aea360cb2e5d46c7\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_cloud_float\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 a fluffy cumulus cloud drifting slowly, soft sunlight catching its rounded top, droplets glowing faintly, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "3105ae46-6b43-4833-88f1-c75953d852e0",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\45aefe04eba54968b2a7dfd692af0ddb\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_cloud_float\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 a towering white cumulus cloud in bright sunlight, massive and weighty yet floating, blue sky behind, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "23a5eb0c-3d1d-4775-8b01-f67e71201d39",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\6d7c7673049c407f8068e6adc72710c9\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_cloud_float\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

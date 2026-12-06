@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 a single bright star shining steadily in a dark night sky, one clear point of light among faint stars, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "0990ce7c-a531-4923-a5fc-13cf7c5ec7b5",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\46263e7aca124c1cbe3338717107ea37\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_star_twinkle\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 a starry night sky viewed through subtle air shimmer, starlight wobbling and bending in turbulent air, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "286c25aa-7110-42e2-bd49-7fb382795c33",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\f22383544a4847ce848e8fbde8684cf8\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_star_twinkle\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 night sky above a warm city horizon, rising heat haze distorting the starlight, warm and cool air mixing, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "28b49dac-659b-40ed-80d5-6a582b74ee1e",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\603c48fe02fc4f5ba0d1dca255c42680\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_star_twinkle\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 view from high above the atmosphere, Earth's curved limb glowing faintly blue at the bottom of the frame, one single steady brilliant star in the black sky above the horizon, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": null,
+      "error": null,
+      "queue_before": [
+        1,
+        3
+      ],
+      "fallback_asset": "E:\\rekishikaisetu-detour-lab\\assets\\ai_star_twinkle\\fallback_pool\\01.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_star_twinkle\\clip4.mp4",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\86662e4b848048119abf08e6e8a80c65\\video.mp4",
+      "regen_at": "2026-12-06T17:48:58.523241+09:00"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 twinkling stars reflected in a calm dark lake at night, the reflections shimmering gently, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "a9b6dc78-54d6-4413-9514-a044074e6993",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\b49fc71e1d054e1196cd1c3f88dafdce\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_star_twinkle\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 night sky with thin drifting cloud wisps crossing a field of stars, the stars shimmering and disappearing behind moving cloud edges, moody dark blue, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": null,
+      "error": null,
+      "queue_before": [
+        1,
+        3
+      ],
+      "fallback_asset": "E:\\rekishikaisetu-detour-lab\\assets\\ai_star_twinkle\\fallback_pool\\02.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_star_twinkle\\clip6.mp4",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\02c9c3b349584e2a8ee5bdc72e57629a\\video.mp4",
+      "regen_at": "2026-12-06T17:52:44.432893+09:00"
+    }
+  ],
+  "result": "success"
+}

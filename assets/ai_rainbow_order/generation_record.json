@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 a double rainbow over a green valley after rain, primary and secondary bows with reversed color order, dramatic sky, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "1a8edc7b-0fcf-4404-b830-77b6802f60ab",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\41a71d689bea4c188814a53e57c5e296\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow_order\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 close view of a rainbow arc, smooth color bands running red on the outer edge to violet on the inner edge, soft clouds, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "e9551773-5002-40b2-99b0-2391b2c6e8b7",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\912ad2cf748046bd9c1ce91ef21a84fd\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow_order\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 macro of water droplets on a window splitting sunlight into tiny rainbows, refraction and dispersion, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "ce645286-a059-4999-ae63-5014d32e7a77",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\f117c3be0c844d90b9444657fcc803a5\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow_order\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 a full rainbow arc over dark mountains, continuous smooth bands of color without hard edges, moody sky, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "7df75283-b353-4272-9637-9999fd483423",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\922509263d684bce8cb7dc7b9f830458\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow_order\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 two faint rainbow arcs side by side in a cloudy sky, the same color order repeating, subtle light, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "ec615791-7e50-4a75-a50b-f4588233a35d",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\1922fbeb97d94b2eb4d3ace7f5d87f0b\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow_order\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 a fading rainbow dissolving into grey clouds, soft indistinct colors, quiet unresolved mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "93cd6e47-10f6-497e-9699-21dc5e55b968",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\7625469d4bda49818445dbb4c7fa9da1\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_rainbow_order\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

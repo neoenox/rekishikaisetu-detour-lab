@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-04",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 a clear glass of water on a table with a striped drinking straw inside, the straw appearing bent where it crosses the water surface, soft daylight, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120516,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "1bef1f75-e6aa-49ac-9a73-4b3c2b344367",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\95e3e665124544dca94bb185ff46698c\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_straw\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 side view of the water surface inside a clear drinking glass, the boundary line sharp and bright, gentle ripples, cinematic macro, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120517,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "67eea14c-936f-4225-a3af-4661065ddf28",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\fdb4695ec77543df9cfe2368d944ad33\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_straw\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 underwater view looking up at the bright water surface from below, sun rays bending and shimmering through the surface, deep blue water, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120518,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "84316a38-41e6-42dd-9b0d-4b965e52a662",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\9af3a45f4e7c40a2b18a3baec046619f\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_straw\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 a small goldfish swimming in a clear fish tank seen from above at a shallow angle, water surface line crossing the frame, soft aquarium light, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120519,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "96e15f67-c76f-4f51-9190-213e132ec001",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\ea679d5724954347956388488f2428b0\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_straw\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 calm water surface seen at a low angle, sky reflection on top and submerged plants below the boundary, split view at the surface line, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120520,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "c42f40c3-06b4-4882-8b6e-355e7ab26a3f",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\bca07e6fcd1246ffab9eaa8d141b1a43\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_straw\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 still life of a glass of water with a straight striped straw beside it on a wooden table, soft window light, quiet mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120521,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "11398bce-5519-4a03-b740-06e50937a00f",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\2947694a57554c088032bd08180ecdb8\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_straw\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

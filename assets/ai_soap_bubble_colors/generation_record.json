@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 extreme macro of a soap film surface, iridescent colors shifting and swirling in thin rainbow bands, dark background, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "e98cc4ac-3568-47ad-ad6d-77e2457b8c9d",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\281d5dfc094041ff978cd05381cf4f11\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_soap_bubble_colors\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 macro view of a soap bubble wall, light waves interfering and overlapping inside the thin film, vivid shifting colors, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "25704aeb-b18c-46ae-a7e0-b68de2071a74",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\ccf59c87739a42d492b44b766a5195b9\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_soap_bubble_colors\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 a soap bubble with vertical colored bands, the colors slowly shifting as the film thins and drains under gravity, macro, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "7a0ea5fc-718d-4d19-98d0-d481ce0c7c4b",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\0c02f7c1ef2b4c889e1fbf186522de02\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_soap_bubble_colors\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 patch of soap film showing thin-film interference, concentric swirls of rainbow color on black background, cinematic macro, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "9bba65e2-978b-44a8-a099-799376976058",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\fb1e5a4ba24343edb4b223dd8f26d134\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_soap_bubble_colors\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 a single soap bubble floating against a dark background, iridescent surface shimmering gently, minimal composition, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "34d8085d-934f-4b6b-a9ee-c11a69bbca44",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\40663672be2a489eb15515fc74b7cf6d\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_soap_bubble_colors\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 a cluster of soap bubbles rising slowly, each surface flashing different interference colors, playful but calm mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "c58dd3e3-ca86-4504-b3d7-021801b4312b",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\42a4a31eedc640288ff8f72620a2fc5a\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_soap_bubble_colors\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 a hand mirror on a stand reflecting a bright room, the reflection showing the scene back-to-front, soft daylight, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "7ecffb5e-63e1-4845-8125-617f733252b6",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\390cb899227b4caaa945ec06b1a436b8\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_mirror_flip\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 a finger pointing toward a mirror, the reflected finger in the glass pointing back, minimal composition, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "8f2ebe21-5232-4e59-8c41-564a4a3874f9",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\a10ced4a3bc34f6f878ac9f0baf01d51\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_mirror_flip\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 a tall mirror leaning against a white wall, its reflection perfectly symmetrical, soft shadows, calm mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "4b048ee5-40d8-4cde-9be3-c6dd77873c90",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\714caa3c99d542fab5b96b3118cd32ae\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_mirror_flip\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 an open book held up close to a mirror, the pages and text appearing reversed in the reflection, shallow depth of field, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "017e4890-6a3c-4b2e-8c04-de5f6b657937",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\116ad0bce4f84c68aae62c18a94cb1b3\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_mirror_flip\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 a round mirror reflecting an analog clock, the clock hands appearing swapped in the glass, dark wall background, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "cdfc4df9-e43f-471c-b68c-106a5d8651a0",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\d02ec328973b443aa49125dafdd9ebbf\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_mirror_flip\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 extreme close-up of a mirror edge, the reflection meeting the real object at the boundary line, abstract minimal composition, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "32da36a0-708b-468e-908f-3a5a93e444bb",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\5aa71141438c40c388cfe572fe98ed7a\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_mirror_flip\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

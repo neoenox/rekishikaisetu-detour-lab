@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 a long empty desert highway under a blazing sun, heat shimmer rising off the asphalt making the road look wet, heat-haze mirage, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120535,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "60cfb4ac-892d-4c2f-8f6e-3b4140267aa7",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\616bd6294e3c423bbaa1cd35df4a9785\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_hot_road_mirage\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 close view of a hot road surface with heat waves distorting the view, the blue sky appearing reflected in the shimmering pavement like water, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120536,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "0c0f3bcc-3775-4995-b363-f4e066a8c623",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\6f864a83727b44cba20cd0f5601ea526\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_hot_road_mirage\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 rising columns of hot air above sun-baked asphalt, visible heat distortion waves bending the view of the sky, cinematic macro, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120537,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "613f20f7-7d4d-41ca-907b-30fb912ddec0",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\c70f1af81aa048b2945ad779fa13ee1d\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_hot_road_mirage\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 a desert highway mirage, the road ahead looking like a sheet of reflective water under the sky, shimmering illusion, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120538,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "9c7b978e-1e62-48c9-9884-378d368a28f1",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\415a199b6099466c86ab1b02c1e7b906\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_hot_road_mirage\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 blue sky and clouds reflected in what appears to be a wet road surface but is only hot air shimmer, low camera near the asphalt, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120539,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "56f5a226-e273-4863-95e2-ca93032dfebd",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\72e28d6954484316bf7d6d726343ab30\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_hot_road_mirage\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 an empty straight desert road stretching to the horizon under a white-hot sun, faint heat haze, quiet desolate mood, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120540,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "b43b8615-e26b-4ef4-8d1a-f276b5a5f103",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\1924316c912f4e5da0e9f9bf980f51c1\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_hot_road_mirage\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

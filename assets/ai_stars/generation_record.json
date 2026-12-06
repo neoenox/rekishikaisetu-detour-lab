@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-04",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 split composition, left half a starry night sky full of stars, right half a bright blue daytime sky with a pale sun, clean vertical divide, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120506,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "ceeec14e-2fa0-4953-a7ad-502b33045bdd",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\5f2fbaa7e42245b9b3fac61ba72a6700\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_stars\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 sun rising over a distant horizon at dawn, bright warm light scattering across a blue sky, last faint stars fading, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120507,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "29bddb53-8b2d-4c97-9133-6c79415f832c",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\458f9df47439432e852bef71d8a7be2e\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_stars\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 bright blue daytime sky seen from the ground, a few tiny faint stars barely visible as pinpoints of light, washed out by daylight, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120508,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "9d40883c-ab05-4297-afbc-6149a20c1d73",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\28de92e510ca427eae335233208c0bcc\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_stars\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 astronomical telescope on a tripod aimed at a fading dusk sky, first faint stars emerging as light fades, cool blue tones, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120509,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "6987c2f8-c6ce-496f-8fea-92a8ffbafc9c",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\c704a21b085f4e548e85ce0a54bcc493\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_stars\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 wide starry night sky, a single bright planet low on the horizon, calm dark mood, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120510,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "340c54bc-76bc-42ed-8e98-4ba452504879",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\9ef292625e9c4b1e9a2d6d2b2fd60e20\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_stars\\clip5.mp4"
+    }
+  ],
+  "result": "success"
+}

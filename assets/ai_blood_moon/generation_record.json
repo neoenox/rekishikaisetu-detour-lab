@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-04",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 total lunar eclipse, deep red blood moon rising above a dark horizon at night, thin clouds at the edge, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120501,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "fd6750b2-7764-46c3-a7d2-e8daa9045d06",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\8b7a83efbb1e4bb9a8141098ed58ae37\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_blood_moon\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 view from deep space of Sun, Earth and Moon aligned in a straight line during a lunar eclipse, Earth's dark shadow cone reaching the Moon, faint blue Earth glow, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120502,
+      "source": "generated",
+      "status": "error",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "2945177d-4675-4bdd-9e50-2a16132b9e69",
+      "fallback_asset": "E:\\rekishikaisetu-detour-lab\\assets\\ai_blood_moon\\fallback_pool\\01.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_blood_moon\\clip2.mp4",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-05\\d289efb251ba404fac28f16b0637ceea\\video.mp4",
+      "regen_at": "2026-12-06T00:34:23.432023+09:00"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 close view of sunlight bending through the thin glowing rim of Earth's atmosphere at the edge of the planet, warm red-orange light refracting around the curve, dark space background, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120503,
+      "source": "generated",
+      "status": "error",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "00bed942-a998-49de-bc87-9b61865eddf9",
+      "fallback_asset": "E:\\rekishikaisetu-detour-lab\\assets\\ai_blood_moon\\fallback_pool\\02.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_blood_moon\\clip3.mp4",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-05\\02e829812a70458992af327fb38115ec\\video.mp4",
+      "regen_at": "2026-12-06T00:40:11.833957+09:00"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 vivid red sunset over a calm ocean horizon, the sun a flattened red disk half sunk below the water, orange and crimson sky, silhouette of distant waves, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120504,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "b3d12968-40f8-4ed0-a054-4506efdd3787",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\1453e8c83e3140dd8238b3aba43618c1\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_blood_moon\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 quiet night sky, the eclipsed moon slowly emerging from Earth's shadow, partial red lunar disk in dark clouds, calm unresolved mood, cinematic, photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120505,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "b7f7a815-fe75-427a-bcc0-34c94d237340",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\33ea978b3c2c4e5aa8bbf8734075294e\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_blood_moon\\clip5.mp4"
+    }
+  ],
+  "result": "success"
+}

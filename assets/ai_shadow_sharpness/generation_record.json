@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 the bright Sun low in a pale sky with crisp sharp shadows stretching across the ground, strong directional light, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "5ee4c8ad-2d1b-47cc-ac21-8dd0392c99a5",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\7c59922d95d74c508a4e1107b01276c9\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_shadow_sharpness\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 a small bright point light source casting a razor-sharp shadow of a simple object on a wall, dark room, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "27e9463f-127e-468e-9579-7353f9010963",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\15274a73c66445569059041ca93d7f31\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_shadow_sharpness\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 a large diffuse glowing panel casting a soft blurry shadow with fuzzy edges, bright even light, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "dadfa2d6-f26c-46fd-984c-0eb3ddc0fbda",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\7ae3e71184a247bdb7c0bc7932e65343\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_shadow_sharpness\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 a bare light bulb wrapped in aluminum foil with a tiny pinhole, a sharp beam and crisp shadow emerging through the hole, dark room, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "57959a75-ce6c-4ef5-b9ed-91e88c7e6405",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\3a38571a4ce54e79a8c3b472021290a3\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_shadow_sharpness\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 two shadows side by side on a wall, one razor sharp and one soft and blurry, same object, dramatic comparison, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "ccb23ba1-f007-45bf-952e-0d2326a45e61",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\46d886a4b9654074a9c90e760caad477\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_shadow_sharpness\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 a tiny bright light source casting a crisp shadow with perfectly defined edges on a smooth surface, minimal composition, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "a89ed5e0-0cd5-44fd-a352-3fad9bd31558",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\a23e225909854839bb91c989fd9b906c\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_shadow_sharpness\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

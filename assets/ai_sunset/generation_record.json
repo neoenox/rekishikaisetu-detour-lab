@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 a sunset horizon glowing deep red and orange under a pale blue sky above, the sun a flattened disk at the edge, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "f01e3460-2540-49b9-aa62-d788eb8e520d",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\5617bbfb01f349e096a2992f3faa5fc9\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sunset\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 the sun sitting very low at the horizon, its light taking a long path through warm hazy air, golden glow, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "ae32f277-4730-4ad3-afe3-e4e1d6e9024c",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\4b393faceb844f9882a2ef4d9dba5cf1\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sunset\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 clear blue sky overhead with sunlight scattering, tiny atmospheric particles glowing in the light, fresh daytime mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "1de49108-8345-4aae-afc0-7b8463b5a67e",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\9d65a04592004422aa7ff66a1b13ad91\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sunset\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 a red and yellow sunset sky near the horizon, warm colors intensifying toward the sun, dramatic clouds, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "452dcf5a-0e00-4d97-8e77-042fa3157d30",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\b77ef5747ff84c4e9cc3449d51aaf1a7\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sunset\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 a hazy sunset sky with dust particles glowing in the fading light, muted warm tones, quiet unresolved mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "aef66b5b-3727-43c4-9cc8-ea3c791e1e92",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\7a2eb67d4faf456ca96326b49d41a99e\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sunset\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 the same sun seen twice, once high in a blue daytime sky and once low in a red sunset sky, split comparison, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "11f8679b-5bde-4978-adce-6db829607cc7",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\0302fee6755f4c85953fc3d569652725\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_sunset\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

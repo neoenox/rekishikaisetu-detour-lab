@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-04",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 a clear glass window pane in a bright room, sunlight passing through it and casting a soft bright patch on the floor, minimal modern interior, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120511,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "08bcdf5e-0d9f-4e41-a117-e24e137715f3",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\92dedf3800034bd2adbfa959e35ef35e\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_glass\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 abstract scientific visualization of a disordered amorphous atomic network, glowing nodes and bonds in dark blue space, slow drift, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120512,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "38d3322e-e80d-4649-ab25-f008f2882ed5",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\5fb601530f80475a843ae7b59ced5006\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_glass\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 abstract glowing electron energy bands in dark space, wide separated horizontal bands of light, a small photon wave too weak to cross the gap, cinematic scientific mood, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120513,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "54806cab-eeb8-4b6d-a02a-937c1c71b0d1",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\33161a4ce93f4e6ab9174d65e0404f11\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_glass\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 sunlight streaming through a clear glass pane, a warm object behind the glass reflecting back toward the viewer, glass edges catching light, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120514,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "4e7921e4-20e3-47d0-ba9a-0690907bd5d1",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\c9dda52e23624afaa6cf6ea0069bff24\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_glass\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 a clear drinking glass on a dark table, soft light refracting through its curves and edges, calm minimal mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120515,
+      "source": "generated",
+      "status": null,
+      "error": null,
+      "queue_before": [
+        1,
+        3
+      ],
+      "fallback_asset": "E:\\rekishikaisetu-detour-lab\\assets\\ai_glass\\fallback_pool\\01.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_glass\\clip5.mp4",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\8a0d285640d24750a146e86c06d5d34e\\video.mp4",
+      "regen_at": "2026-12-06T17:35:41.649676+09:00"
+    }
+  ],
+  "result": "success"
+}

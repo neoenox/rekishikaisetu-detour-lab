@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 dark arctic ocean water with a thin skin of ice forming at the edges, below freezing temperature, cold blue tones, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120601,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "9d3fc99c-5ec4-4816-9e10-1b3fc1b7f7a6",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\fb78b2605653481c8d6c6bcf5d62d0fc\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_polar_water\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 split view of fresh water and seawater freezing, ice crystals forming differently in each, laboratory cold mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120602,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "8959ea79-5a05-4b1b-874d-92e10adce015",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\bb3944332b5042489b348af84f882ff5\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_polar_water\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 arctic sea with frazil ice crystals suspended in near-freezing water, pale sun low on horizon, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120603,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "39a40894-a4e7-4774-aa92-69d113e1191c",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\455926a654e24d669b10742b372d6948\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_polar_water\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 clear sea ice surface showing brine channels and trapped salt, crystalline structure macro, dark blue tones, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120604,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "5411f1f5-62af-49d5-88e4-7f83c9cf7269",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\7cc746bd1ca64da983dca44df26c6521\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_polar_water\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 cold seawater with tiny ice crystals suspended throughout, supercooled liquid barely below zero, cinematic macro, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120605,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "cb8e1029-27f8-4ddf-8db2-0a1c1546a52f",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\af1fe3b2f5ae4f11b2ccdfe92ac6cab9\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_polar_water\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 dark liquid ocean water beneath a shelf of ice, liquid persisting below freezing point, cold mysterious mood, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120606,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "b12ec83f-5e66-445d-b057-791ae508297b",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\4c093bcdc4184075a0a362b9bdeff598\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_polar_water\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}

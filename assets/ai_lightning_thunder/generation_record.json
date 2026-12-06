@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-05",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 a powerful lightning bolt striking the horizon at night, intense white flash illuminating dark storm clouds, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120528,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "799e117f-1e4d-4a3e-b905-8d290f10e9a5",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\6a108e06804b4775b02504f8b2eb0cdd\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_thunder\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 lightning flash frozen in a night sky, the bolt a blinding instant of light inside towering storm clouds, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120529,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "57d7055b-fb03-49fe-acb1-914a8cb974e1",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\2dbad83f576d423cbaf4974f66bc459c\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_thunder\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 lightning bolt hitting the ground, a shockwave of dust and debris exploding outward at the strike point, dramatic, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120530,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "3201530c-f775-48dd-aee9-8f78808384e5",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\95f0ffa58e71425b9c7e34f6ae98c45e\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_thunder\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 dark storm clouds at dusk with distant lightning flickers deep inside, rain shafts in the distance, moody, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120531,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "83407556-ca06-46ac-91c4-e553ea2f0c3a",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\71b0daa2fb334ec3b945ffa645ce7694\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_thunder\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 a single bright lightning flash over a distant city skyline at night, brief illumination then darkness, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120532,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "5d59178e-c974-4e22-baaa-97dd4703e584",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\8db7a0bd42384d8e8c667bfce2004aed\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_thunder\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 heavy storm clouds rolling slowly across a dark sky, muted grey and deep blue tones, no lightning visible yet, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120533,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "9c2db666-4383-4089-870b-c0100690c015",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\4ca8f9cb36a84713a3620e998fca5793\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_thunder\\clip6.mp4"
+    },
+    {
+      "index": 7,
+      "prompt": "vertical 9:16 one isolated lightning strike over a dark open sea at night, the flash reflecting briefly on black water, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120534,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "61121b0a-f3f3-457d-951e-48b7a79efb2b",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-04\\8ba03434ec524de994704bbac2556842\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_thunder\\clip7.mp4"
+    }
+  ],
+  "result": "success"
+}
