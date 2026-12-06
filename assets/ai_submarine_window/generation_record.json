@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-07",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 deep ocean water, dark blue, pressure gauge reading extreme, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120901,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "c7f75832-2829-4cf2-aefe-35e4d31541dc",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\0ce48af3b9b5475c91f79d5f77216aa9\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_submarine_window\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 ocean surface at sea level, sunlight on water, calm blue sea, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120902,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "10963cd8-0599-40e7-b986-056534cf37da",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\88eba01ae59c406fa11bf530edb64d1e\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_submarine_window\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 titanium sphere pressure hull of a deep-sea submersible, thick metal, industrial, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120903,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "ab483d70-831d-40f1-82c6-2b5687c7c518",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\64319cf92f3043b98ee460bb86b92e67\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_submarine_window\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 deep-sea submersible viewport window, thick frame, ocean outside, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120904,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "082cfc25-2be0-4b7a-865c-f23d4c5c1a38",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\d33384947a8e4ffead438b3937da84bb\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_submarine_window\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 split composition: submersible window on left, data panel showing pressure on right, deep ocean background, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120905,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "3d61a293-995b-4645-98be-d29477ce2dc1",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\0684624683c64129b79bd2dc83f4b0fd\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_submarine_window\\clip5.mp4"
+    },
+    {
+      "index": 6,
+      "prompt": "vertical 9:16 deep ocean at 4500 meters, darkness, faint submersible silhouette, atmospheric, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120906,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "3de96da5-33d2-4a1a-b374-c04f636baa9b",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\7613cbd3d3eb409cb770d14c40abb126\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_submarine_window\\clip6.mp4"
+    }
+  ],
+  "result": "success"
+}
