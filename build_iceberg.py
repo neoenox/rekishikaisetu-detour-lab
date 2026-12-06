@@ -100,7 +100,7 @@ def build(force=False):
     else:
         audio, starts, duration = audio_result
     sp.make_srt(SCENES, starts, duration, OUT / "iceberg.srt")
-    lengths = sp.check_scene_lengths(starts, duration)
+    lengths = sp.check_scene_lengths(starts, duration, max_s=12.0)
     clips = ensure_backgrounds()
     scene_videos = []
     for i, scene in enumerate(SCENES):
