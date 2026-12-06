@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-06",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 bright white snow surface on a glacier, sparkling ice crystals, soft daylight, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120801,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "dd6536d3-683b-4c04-9c8e-7090c6f662cb",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\56cd60d738b44c0aad3af08ff52f75e3\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_iceberg\\pending\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 close-up of ice with trapped air bubbles, bubbles visible inside clear ice, blue tint, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026120802,
+      "source": null,
+      "status": "error",
+      "error": "ClipFailed: FreeVideo e66370cf: error (['execution_start', {'prompt_id': 'e66370cf-bae1-45b5-b46f-7f2be225416c', 'timestamp': 1796564436011}], ['execution_cached', {'nodes': [], 'prompt_id': 'e66370cf-bae1-45b5-b46f-7f2be225416c', 'timestamp': 1796564436012}], ['execution_interrupted', {'prompt_id': 'e66370cf-bae1-45b5-b46f-7f2be225416c')",
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "e66370cf-bae1-45b5-b46f-7f2be225416c"
+    }
+  ],
+  "result": "stopped"
+}
