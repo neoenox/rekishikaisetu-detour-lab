@@ -3,10 +3,11 @@
 ## Result
 
 - Title: **"Dew Forms When Air Hits Its Dew Point #Shorts"** — suggested title used verbatim, no question mark.
-- Uploaded and private, scheduled for 2027-01-11 21:30 JST; video ID `cMay7_cKSvI` (https://www.youtube.com/shorts/cMay7_cKSvI).
+- Uploaded and private, publication held at 2027-03-01 21:30 JST since 2026-11-30; video ID `cMay7_cKSvI` (https://www.youtube.com/shorts/cMay7_cKSvI). The original slot was 2027-01-11 21:30 JST.
 - File: `out_en/dew_point_fv.mp4`. Build: `build_dew_point.py`. Script: `out_en/dew_point_script.md`. Description / disclosure drafts: `out_en/dew_point_description.md`, `out_en/dew_point_disclosure.md`.
 - Narration: 93 words, local Kokoro-82M `af_heart` at speed 0.90. Music: 魔王魂 "Piano 12" at 0.06 volume, not synthetic.
 - Background: seven frames from a purpose-made AI-generated FreeVideo / MiniMax H3 macro dew-on-grass clip in `assets/ai_dew_point/`; the earlier fog clip was removed after review. Heading/source cards, droplet markers, arrows, labels, the can-say split and two-line keyword captions are overlays on those frames. No vector artwork, hand-drawn scenery, photo, stock image or real footage is background.
+- 2026-11-30 監査で、7枚が同一クリップのフレームであることが判明。このビルドは「同じ背景を使わない」条項を満たさず、準拠ビルドへ差し替える必要がある。公開は 2027-03-01 21:30 JST まで保留。FreeVideo は起動済みで、storm cloud の生成完了後に別背景を生成する予定。
 
 ## Sources opened directly with `read`
 
@@ -31,6 +32,7 @@ Six scenes, 93 narration words, at most three sourced claims: National Weather S
 - One job only: 320x576, 4.0 s, one pass, `quality='fastest'` (4 steps), seed 20270112, prompt id `c5de36a1-c52a-4c09-b190-af39df23497f`. `freevideo.queue_state()` was `(0, 0)` before submission and the status was `success`; the record is `assets/ai_dew_point/generation_record.json`.
 - Review correction: the previous fog-derived clip was rejected as off-topic. Its clip, seven frames and generation record were deleted from `assets/ai_dew_point/` before this job; the earlier RAM-guard failure and its fog fallback were both superseded. No vector art, photo, stock image or real footage was used at any point.
 - Seven frames at 0.2, 0.7, 1.2, 1.7, 2.2, 2.7 and 3.2 s were extracted at 1080x1920 to `assets/ai_dew_point/bg1-7.png` and are the only background media. Frames were inspected: macro green grass blades with clear dew droplets, no people, animals, text artifacts, logos or rain. The droplet markers are overlays, not a claim that the markers are part of the generated frame. The clip is a visual illustration only, not evidence; the claims come from the checked pages. FreeVideo code and MiniMax H3 weight licences are recorded in `SPEC.md` §5.
+- 2026-11-30 監査: 7枚は1クリップ由来で静止領域もほぼ同一。厳格ルールでは不合格。FreeVideo が停止中で別背景プールも無いため、再ビルドと差し替えアップロードは例外記録まで保留。
 
 ## Build details
 
