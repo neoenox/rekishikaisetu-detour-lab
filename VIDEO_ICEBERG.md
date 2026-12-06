@@ -69,3 +69,7 @@ Known deviation: scene 4 runs 11.23 s, above the 3–9 s scene target in `SPEC.m
 
 Review: `out_en/review_google_video_iceberg.md` (verdict 修正必要). Findings adjudicated: keyword-only captions need not mirror full narration per SPEC §2; the small yellow-arrow/diagram overlap is cosmetic; UI overlap needs a real-device check, not a rebuild. Audio, diagrams, BGM and timing fixes from earlier reviews are in this build. No blocking change; upload permitted.
 API verification: `videos.list` returned `privacyStatus=private`, `publishAt=2026-12-07T12:30:00Z`, `uploadStatus=processed`. The video ID is recorded in `out_en/upload_ids.json`.
+
+
+## Rebuild (2026-12-06, SPEC 4 compliant)
+PR #8 の Google AI レビュー修正を反映し、背景を AI 動画 (FreeVideo/MiniMax H3) に変換して再ビルド。出力: out_en/iceberg_fv.mp4 (5 scenes, 35.9s)。背景: assets/ai_iceberg/ (clip1-5.mp4)。ナレーション・タイミングは既存のものを再利用。
