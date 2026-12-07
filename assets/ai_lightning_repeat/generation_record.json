@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-07",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 storm clouds with a single lightning bolt striking a city skyline at night, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026121001,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "5177b1d3-8b0d-4ea8-8c2e-42d686318a5e",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\c569d919c9a24c6ab47c4a99b546b36d\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_repeat\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 close-up of a lightning bolt hitting a tall tower, bright flash, dark sky, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026121002,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "f2ad2d0c-ee09-4dfb-acf3-deee26692395",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\856edb3a561c461ca98de89b52db4319\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_repeat\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 tall skyscraper during a thunderstorm, upward lightning channel from the spire, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026121003,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "9b15d7cc-35a0-49c7-91dc-2036f7623f13",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\68a0ede2b0b744b4b0f585483356ee5b\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_repeat\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 wet ground and metal pipes during a storm, puddles reflecting lightning, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026121004,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "fa17b8b4-a503-48ba-b17a-ae4cc0412db6",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\077f01a553704e48912ad61542fa0e8e\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_repeat\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 dark storm clouds clearing after lightning, calm night sky, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026121005,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "8b5957d8-496f-4999-bf1c-0ecd49fde09e",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-06\\edf3bd0302424253ab3ffcdccc70cd45\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_lightning_repeat\\clip5.mp4"
+    }
+  ],
+  "result": "success"
+}
