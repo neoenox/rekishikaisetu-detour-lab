@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-07",
+  "profile": "320x576, 4.0 s, one pass, quality=fastest, base_steps=4",
+  "entries": [
+    {
+      "index": 1,
+      "prompt": "vertical 9:16 commercial airplane flying through dark storm clouds with distant lightning, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026121101,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "b96e45cb-a80c-48b4-b375-ec058fc03085",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-07\\20ab8f25a55c465c9cda2830966911dc\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_plane_lightning\\clip1.mp4"
+    },
+    {
+      "index": 2,
+      "prompt": "vertical 9:16 cutaway diagram style airplane cabin with glowing metal shell, electricity on the outside, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026121102,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "3f835286-e1fe-4e7a-81b9-187d919ece2c",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-07\\6234a7a0007f40589a9eebd5ba0c052c\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_plane_lightning\\clip2.mp4"
+    },
+    {
+      "index": 3,
+      "prompt": "vertical 9:16 close-up of metal aircraft fuselage with electrical current flowing around the outside, dark storm background, cinematic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026121103,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "c7384b6d-22af-477c-b78b-68e867aee1e7",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-07\\05f0ac13188840e0909fc3b07951316b\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_plane_lightning\\clip3.mp4"
+    },
+    {
+      "index": 4,
+      "prompt": "vertical 9:16 aircraft avionics equipment with protective metal shielding, cockpit instruments, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026121104,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "0cc094b7-100e-4261-8ae5-32325327ee24",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-07\\08e6735bcd784846a266474926852f04\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_plane_lightning\\clip4.mp4"
+    },
+    {
+      "index": 5,
+      "prompt": "vertical 9:16 airplane emerging from storm into clear sky, calm blue, cinematic photorealistic, no people, no text, no letters, no watermark, no logos",
+      "seed": 2026121105,
+      "source": "generated",
+      "status": "success",
+      "error": null,
+      "queue_before": [
+        0,
+        0
+      ],
+      "prompt_id": "cc01f9ff-7e8c-4f7b-8e80-8d0b018f5deb",
+      "clip": "E:\\FreeVideo\\runtime\\ComfyUI\\output\\FreeVideo\\2026-12-07\\33539d022fa4483595b477aee22517db\\video.mp4",
+      "scene_clip": "E:\\rekishikaisetu-detour-lab\\assets\\ai_plane_lightning\\clip5.mp4"
+    }
+  ],
+  "result": "success"
+}
